@@ -1,18 +1,29 @@
-import type { Match } from './types';
+import type { InputFrame, Match } from './types';
 import { decide } from './ai';
 import { movePlayer } from './player';
-import { pass, shoot } from './actions';
+import { pass, shoot, slide, jump, pickAction, switchPlayer } from './actions';
 
-// Aplica la IA a todos los jugadores un paso. Los jugadores controlados por el usuario
-// llegan en Task 12; por ahora todos juegan con IA.
-export function stepPlayers(m: Match): void {
+const NO_INPUT: InputFrame = { dx: 0, dy: 0, pass: false, shoot: false, slide: false, jump: false, switchPlayer: false };
+
+// Un paso de jugadores. El equipo 0 usa `input` para el jugador controlado;
+// el resto de los jugadores usa la IA. `input` debe tener flancos (solo true en el frame
+// en que se presionó): lo calcula el bucle en App.
+export function stepPlayers(m: Match, input: InputFrame = NO_INPUT): void {
+  if (input.switchPlayer) switchPlayer(m, 0);
   for (const team of m.teams) {
     for (let i = 0; i < team.length; i++) {
       const p = team[i];
-      const input = decide(m, p);
-      team[i] = movePlayer(p, input.dx, input.dy);
-      if (input.shoot) shoot(m, team[i], 0.6);
-      else if (input.pass) pass(m, team[i]);
+      const human = team === m.teams[0] && i === m.controlled[0];
+      const cmd = human ? input : decide(m, p);
+      team[i] = movePlayer(p, cmd.dx, cmd.dy);
+      if (human) {
+        const act = pickAction({ pass: cmd.pass, shoot: cmd.shoot, slide: cmd.slide, jump: cmd.jump, header: false });
+        if (act === 'pass') pass(m, team[i]);
+        else if (act === 'shoot') shoot(m, team[i], 0.6);
+        else if (act === 'slide') slide(m, team[i]);
+        else if (act === 'jump') jump(m, team[i]);
+      } else if (cmd.shoot) shoot(m, team[i], 0.6);
+      else if (cmd.pass) pass(m, team[i]);
     }
   }
 }
