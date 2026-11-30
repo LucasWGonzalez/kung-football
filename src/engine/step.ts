@@ -2,6 +2,8 @@ import type { InputFrame, Match } from './types';
 import { decide } from './ai';
 import { movePlayer } from './player';
 import { pass, shoot, slide, jump, pickAction, switchPlayer } from './actions';
+import { updateGoalkeeper, catchOrDeflect } from './goalkeeper';
+import { FIELD } from './field';
 
 const NO_INPUT: InputFrame = { dx: 0, dy: 0, pass: false, shoot: false, slide: false, jump: false, switchPlayer: false };
 
@@ -13,6 +15,15 @@ export function stepPlayers(m: Match, input: InputFrame = NO_INPUT): void {
   for (const team of m.teams) {
     for (let i = 0; i < team.length; i++) {
       const p = team[i];
+      if (p.role === 'GK') {
+        const goalX = p.team === 0 ? 40 : FIELD.width - 40;
+        team[i] = updateGoalkeeper(p, m.ball, goalX);
+        if (catchOrDeflect(team[i], m.ball) === 'catch') {
+          m.ball.vx = 0;
+          m.ball.vy = 0;
+        }
+        continue;
+      }
       const human = team === m.teams[0] && i === m.controlled[0];
       const cmd = human ? input : decide(m, p);
       team[i] = movePlayer(p, cmd.dx, cmd.dy);

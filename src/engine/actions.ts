@@ -8,6 +8,10 @@ const KICK_RANGE = 14;
 
 export type ActionName = 'pass' | 'shoot' | 'slide' | 'jump' | 'header';
 
+function nearBall(m: Match, p: Player): boolean {
+  return Math.hypot(m.ball.x - p.x, m.ball.y - p.y) <= KICK_RANGE;
+}
+
 // Prioridad fija: si llegan dos acciones en el mismo frame, gana la primera de la lista.
 export function pickAction(flags: Record<ActionName, boolean>): ActionName | null {
   const order: ActionName[] = ['pass', 'shoot', 'slide', 'jump', 'header'];
@@ -19,6 +23,7 @@ function dirOf(p: Player): number {
 }
 
 export function pass(m: Match, from: Player): void {
+  if (!nearBall(m, from)) return;
   m.ball.vx = dirOf(from) * PASS_SPEED;
   m.ball.vy = 0;
   m.ball.x = from.x + dirOf(from) * 8;
@@ -26,6 +31,7 @@ export function pass(m: Match, from: Player): void {
 }
 
 export function shoot(m: Match, from: Player, power: number): void {
+  if (!nearBall(m, from)) return;
   // El equipo 0 ataca hacia la derecha; el equipo 1, hacia la izquierda.
   const dir = from.team === 0 ? 1 : -1;
   m.ball.vx = dir * (SHOT_MIN + power * SHOT_RANGE);
@@ -33,10 +39,6 @@ export function shoot(m: Match, from: Player, power: number): void {
   m.ball.vz = power * 2;
   m.ball.x = from.x + dir * 8;
   m.ball.y = from.y;
-}
-
-function nearBall(m: Match, p: Player): boolean {
-  return Math.hypot(m.ball.x - p.x, m.ball.y - p.y) <= KICK_RANGE;
 }
 
 export function slide(m: Match, from: Player): void {

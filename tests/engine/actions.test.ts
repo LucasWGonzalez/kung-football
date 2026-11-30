@@ -18,12 +18,14 @@ function fixtureMatch(): Match {
 
 test('un pase le da velocidad a la pelota en la dirección del jugador', () => {
   const m = fixtureMatch();
+  m.ball = { x: m.teams[0][3].x, y: m.teams[0][3].y, z: 0, vx: 0, vy: 0, vz: 0 };
   pass(m, m.teams[0][3]);
   expect(m.ball.vx).toBeGreaterThan(0);
 });
 
 test('un tiro del equipo 1 va hacia la izquierda', () => {
   const m = fixtureMatch();
+  m.ball = { x: m.teams[1][5].x, y: m.teams[1][5].y, z: 0, vx: 0, vy: 0, vz: 0 };
   shoot(m, m.teams[1][5], 0.5);
   expect(m.ball.vx).toBeLessThan(0);
 });
