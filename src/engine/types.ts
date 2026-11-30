@@ -30,3 +30,13 @@ export interface Match {
   paused: boolean;
   controlled: [number, number];
 }
+
+export interface InputFrame {
+  dx: -1 | 0 | 1;
+  dy: -1 | 0 | 1;
+  pass: boolean;
+  shoot: boolean;
+  slide: boolean;
+  jump: boolean;
+  switchPlayer: boolean;
+}
