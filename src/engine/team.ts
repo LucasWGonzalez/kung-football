@@ -27,6 +27,8 @@ export function createTeam(team: 0 | 1, formation: '2-2-1'): Player[] {
       vy: 0,
       facing: team === 0 ? 'R' : 'L',
       state: 'idle',
+      z: 0,
+      busy: 0,
     };
   });
 }

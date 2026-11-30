@@ -19,6 +19,8 @@ export interface Player {
   vy: number;
   facing: 'L' | 'R';
   state: PlayerState;
+  z: number;
+  busy: number;
 }
 
 export interface Match {

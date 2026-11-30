@@ -3,6 +3,8 @@ import type { Camera } from './camera';
 import { drawField } from './drawField';
 import { drawSprite } from './drawSprite';
 import { SPRITES } from './sprites';
+import { poseFor } from './pose';
+import { clockText } from './hud';
 import { teamKit } from './palette';
 
 const BALL_COLOR = '#ffffff';
@@ -14,8 +16,7 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
   ctx.translate(-cam.x, -cam.y);
   for (const team of m.teams) {
     for (const p of team) {
-      const pose = p.state === 'fall' ? SPRITES.fall : m.clockTicks % 20 < 10 ? SPRITES.runA : SPRITES.runB;
-      drawSprite(ctx, pose, p.x - 4, p.y - 12, p.facing === 'L', teamKit(p.team));
+      drawSprite(ctx, SPRITES[poseFor(p, m.clockTicks)], p.x - 4, p.y - 12, p.facing === 'L', teamKit(p.team));
     }
   }
   ctx.fillStyle = BALL_COLOR;
@@ -28,5 +29,5 @@ export function drawHud(ctx: CanvasRenderingContext2D, m: Match, viewW: number):
   ctx.fillStyle = '#ffffff';
   ctx.font = '8px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText(`${m.score[0]} - ${m.score[1]}`, viewW / 2, 9);
+  ctx.fillText(`${m.score[0]} - ${m.score[1]}   ${clockText(m)}`, viewW / 2, 9);
 }

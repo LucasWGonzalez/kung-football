@@ -16,5 +16,19 @@ export function drawField(ctx: CanvasRenderingContext2D, cam: Camera, _viewW: nu
   const goalTop = (FIELD.height - FIELD.goalWidth) / 2;
   ctx.strokeRect(-1, goalTop, 2, FIELD.goalWidth);
   ctx.strokeRect(FIELD.width - 1, goalTop, 2, FIELD.goalWidth);
+  // Línea de mitad de cancha y círculo central, como en Goal 3.
+  ctx.beginPath();
+  ctx.moveTo(FIELD.width / 2, 0);
+  ctx.lineTo(FIELD.width / 2, FIELD.height);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(FIELD.width / 2, FIELD.height / 2, 30, 0, Math.PI * 2);
+  ctx.stroke();
+  // Áreas de cada arco.
+  const boxH = 90;
+  const boxW = 60;
+  const boxTop = (FIELD.height - boxH) / 2;
+  ctx.strokeRect(0, boxTop, boxW, boxH);
+  ctx.strokeRect(FIELD.width - boxW, boxTop, boxW, boxH);
   ctx.restore();
 }

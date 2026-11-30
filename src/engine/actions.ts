@@ -22,8 +22,17 @@ function dirOf(p: Player): number {
   return p.facing === 'R' ? 1 : -1;
 }
 
+// Tiempo de recuperación después de patear: el jugador no vuelve a patear mientras dura.
+const KICK_RECOVERY = 15;
+
+function kickRecovery(p: Player): void {
+  p.state = 'kick';
+  p.busy = KICK_RECOVERY;
+}
+
 export function pass(m: Match, from: Player): void {
-  if (!nearBall(m, from)) return;
+  if (!nearBall(m, from) || from.busy > 0) return;
+  kickRecovery(from);
   m.ball.vx = dirOf(from) * PASS_SPEED;
   m.ball.vy = 0;
   m.ball.x = from.x + dirOf(from) * 8;
@@ -31,7 +40,8 @@ export function pass(m: Match, from: Player): void {
 }
 
 export function shoot(m: Match, from: Player, power: number): void {
-  if (!nearBall(m, from)) return;
+  if (!nearBall(m, from) || from.busy > 0) return;
+  kickRecovery(from);
   // El equipo 0 ataca hacia la derecha; el equipo 1, hacia la izquierda.
   const dir = from.team === 0 ? 1 : -1;
   m.ball.vx = dir * (SHOT_MIN + power * SHOT_RANGE);
@@ -43,16 +53,36 @@ export function shoot(m: Match, from: Player, power: number): void {
 
 export function slide(m: Match, from: Player): void {
   from.state = 'slide';
+  from.busy = 10;
   if (nearBall(m, from)) m.ball.vx = dirOf(from) * 3;
 }
 
-export function jump(m: Match, p: Player): void {
+export function jump(_m: Match, p: Player): void {
+  if (p.z > 0) return;
   p.state = 'jump';
+  p.z = 14;
+  p.busy = 20;
 }
 
 export function header(m: Match, p: Player): void {
+  if (p.z <= 0) return;
   p.state = 'header';
+  p.busy = 12;
   if (nearBall(m, p) && m.ball.z < 20) m.ball.vz = 3;
+}
+
+// Pase dirigido a un compañero: la pelota va hacia su posición.
+export function passTo(m: Match, from: Player, target: Player): void {
+  if (!nearBall(m, from) || from.busy > 0) return;
+  kickRecovery(from);
+  const dx = target.x - from.x;
+  const dy = target.y - from.y;
+  const d = Math.hypot(dx, dy) || 1;
+  m.ball.vx = (dx / d) * PASS_SPEED;
+  m.ball.vy = (dy / d) * PASS_SPEED;
+  m.ball.vz = 0;
+  m.ball.x = from.x + (dx / d) * 8;
+  m.ball.y = from.y + (dy / d) * 8;
 }
 
 export function switchPlayer(m: Match, team: 0 | 1): void {

@@ -1,7 +1,7 @@
 import type { Ball, Player } from './types';
 
 const KEEPER_SPEED = 1.5;
-const REACH = 10;
+const REACH = 14;
 const CATCH_HEIGHT = 8;
 
 // El arquero se queda sobre la línea de su arco y sigue la pelota en Y.

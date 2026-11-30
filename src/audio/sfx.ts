@@ -1,4 +1,4 @@
-export type SfxName = 'pass' | 'shoot' | 'goal' | 'whistle';
+export type SfxName = 'pass' | 'shoot' | 'goal' | 'whistle' | 'slide' | 'jump' | 'header';
 
 // Tono (Hz), duración (s) y onda cuadrada, como los chips de la época.
 const TONES: Record<SfxName, { freq: number; dur: number }> = {
@@ -6,6 +6,9 @@ const TONES: Record<SfxName, { freq: number; dur: number }> = {
   shoot: { freq: 320, dur: 0.12 },
   goal: { freq: 880, dur: 0.4 },
   whistle: { freq: 1200, dur: 0.25 },
+  slide: { freq: 200, dur: 0.08 },
+  jump: { freq: 500, dur: 0.07 },
+  header: { freq: 420, dur: 0.07 },
 };
 
 let ctx: AudioContext | null = null;

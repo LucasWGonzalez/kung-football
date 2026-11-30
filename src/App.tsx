@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { newMatch, tick } from './engine/match';
 import { stepPlayers } from './engine/step';
+import { playSfx } from './audio/sfx';
 import { followBall, type Camera } from './render/camera';
 import { renderFrame } from './render/scene';
 import { installKeyboard, readInput, setTouchKey } from './input';
@@ -52,6 +53,8 @@ export function App() {
     let acc = 0;
     let last = performance.now();
     let raf = 0;
+    let lastScore = '0-0';
+    let lastHalf = match.half;
     let prev: InputFrame = { dx: 0, dy: 0, pass: false, shoot: false, slide: false, jump: false, switchPlayer: false };
     const removeKeys = installKeyboard();
 
@@ -72,8 +75,11 @@ export function App() {
           switchPlayer: held.switchPlayer && !prev.switchPlayer,
         };
         prev = held;
-        stepPlayers(match, edge);
+        for (const e of stepPlayers(match, edge)) playSfx(e);
         tick(match, edge);
+        const score = `${match.score[0]}-${match.score[1]}`;
+        if (score !== lastScore) { playSfx('goal'); lastScore = score; }
+        if (match.half !== lastHalf) { playSfx('whistle'); lastHalf = match.half; }
         acc -= FRAME_MS;
       }
       cam = followBall(cam, match.ball, VIEW_W, VIEW_H);
@@ -90,7 +96,7 @@ export function App() {
   return (
     <main style={{ background: '#111', minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
       <div>
-        <canvas ref={canvasRef} width={VIEW_W} height={VIEW_H} style={{ width: '100%', maxWidth: 864, imageRendering: 'pixelated' }} />
+        <canvas ref={canvasRef} width={VIEW_W} height={VIEW_H} style={{ height: 'min(60vh, calc(100vw * 162 / 288))', width: 'auto', imageRendering: 'pixelated' }} />
         <TouchPad />
       </div>
     </main>
