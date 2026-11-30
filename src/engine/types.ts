@@ -20,3 +20,13 @@ export interface Player {
   facing: 'L' | 'R';
   state: PlayerState;
 }
+
+export interface Match {
+  teams: [Player[], Player[]];
+  ball: Ball;
+  score: [number, number];
+  clockTicks: number;
+  half: 1 | 2 | 'end';
+  paused: boolean;
+  controlled: [number, number];
+}
