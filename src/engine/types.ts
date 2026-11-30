@@ -6,3 +6,17 @@ export interface Ball {
   vy: number;
   vz: number;
 }
+
+export type PlayerState = 'idle' | 'run' | 'kick' | 'slide' | 'fall' | 'jump' | 'header';
+
+export interface Player {
+  id: string;
+  team: 0 | 1;
+  role: 'GK' | 'DEF' | 'MID' | 'FWD';
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  facing: 'L' | 'R';
+  state: PlayerState;
+}
