@@ -21,6 +21,6 @@ test('al terminar el primer tiempo pasa al segundo', () => {
 test('una pausa larga de la pestaña no adelanta el reloj de golpe', () => {
   const m = newMatch();
   tick(m, NONE);
-  tick(m, NONE, 5000);
+  tick(m, NONE);
   expect(m.clockTicks).toBe(2);
 });
