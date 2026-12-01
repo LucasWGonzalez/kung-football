@@ -1,5 +1,5 @@
 import type { Ball } from './types';
-import { FIELD, inGoalMouth } from './field';
+import { FIELD, GOAL_MAX_HEIGHT, inGoalMouth } from './field';
 
 const FRICTION = 0.98;
 const GRAVITY = 0.5;
@@ -20,10 +20,12 @@ export function stepBall(b: Ball): Ball {
   }
   vx *= FRICTION;
   vy *= FRICTION;
-  if (x < 0 && !inGoalMouth(y)) {
+  // Por la boca del arco sólo sale una pelota baja (gol). Una pelota alta rebota en el fondo.
+  const throughMouth = inGoalMouth(y) && z < GOAL_MAX_HEIGHT;
+  if (x < 0 && !throughMouth) {
     x = -x;
     vx = -vx * WALL_BOUNCE;
-  } else if (x > FIELD.width && !inGoalMouth(y)) {
+  } else if (x > FIELD.width && !throughMouth) {
     x = 2 * FIELD.width - x;
     vx = -vx * WALL_BOUNCE;
   }

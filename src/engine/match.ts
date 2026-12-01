@@ -1,10 +1,9 @@
 import type { InputFrame, Match } from './types';
 import { createTeam } from './team';
 import { stepBall } from './ball';
-import { FIELD, inGoalMouth } from './field';
+import { FIELD, GOAL_MAX_HEIGHT, inGoalMouth } from './field';
 
 export const HALF_TICKS = 2 * 60 * 60; // 2 minutos a 60 Hz
-const GOAL_MAX_HEIGHT = 20;
 
 export function newMatch(): Match {
   return {

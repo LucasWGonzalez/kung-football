@@ -22,3 +22,10 @@ test('la gravedad y el piso devuelven la pelota al suelo', () => {
   expect(b.z).toBeLessThan(10);
   expect(b.z).toBeGreaterThanOrEqual(0);
 });
+
+test('una pelota alta que pasa sobre el arco no sale del campo', () => {
+  let b = { x: 778, y: 115, z: 30, vx: 3, vy: 0, vz: 0 };
+  for (let i = 0; i < 600; i++) b = stepBall(b);
+  expect(b.x).toBeLessThanOrEqual(780);
+  expect(b.x).toBeGreaterThanOrEqual(0);
+});
