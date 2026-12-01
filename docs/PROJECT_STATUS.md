@@ -1,6 +1,6 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.2.0 (base Goal 3)** · Actualizado: 30 de noviembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.2.1 (base Goal 3)** · Actualizado: 30 de noviembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
@@ -40,6 +40,12 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 - Sensación de juego: nadie jugó todavía un partido completo.
 - Teléfono real: solo se probó la emulación táctil.
 - Sonido: programado, sin comprobar que suene.
+
+## Diseño del modo parodia (documentos, no implementado)
+
+- [Canchas y clásicos](CANCHAS_Y_CLASICOS.md): 18 estadios parodia aprobados; 9 clásicos con versión de local y de visitante.
+- [Estrellas y especiales](ESTRELLAS_Y_ESPECIALES.md): una estrella por equipo con supertiro y especial (la pelota se transforma), movimiento de equipo y balance por puntos.
+- Decisiones: 18 equipos por ahora; no hay cambio de jugador (verificado en la ROM y en la guía); el pedido de pase con A va al capitán.
 
 ## Pendiente
 
