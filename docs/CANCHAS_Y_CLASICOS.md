@@ -45,8 +45,8 @@ Los 18 equipos forman 9 clásicos. Cada clásico tiene **dos versiones**, según
 | Superclásico | River | El Monumentazo | Serpentinas y viento del río que desvía los globos | Toque de media vuelta más rápido; pases largos más precisos en cancha grande |
 | Avellaneda | Independiente | El Libertador | Lluvia: charcos que aparecen durante el partido | Contragolpe con rebote: sale más rápido del área |
 | Avellaneda | Racing | El Cilindrón | Remolino que cambia de dirección; mini tornado en el segundo tiempo | Carrera sostenida más larga |
-| Platense | Estudiantes | El Uno y Medio | Barro pesado en toda la cancha | Presión y quite más efectivos en el barro |
-| Platense | Gimnasia | El Bosquecito | Viento con hojas que tapan la vista | Cambio de frente con el viento a favor |
+| La Plata | Estudiantes | El Uno y Medio | Barro pesado en toda la cancha | Presión y quite más efectivos en el barro |
+| La Plata | Gimnasia | El Bosquecito | Viento con hojas que tapan la vista | Cambio de frente con el viento a favor |
 | Rosarino | Newell's | El Colosito | Calor: el visitante se cansa y corre menos | Presión alta sin perder velocidad |
 | Rosarino | Central | El Gigantito | Tormenta de verano con rayos | Remate desde afuera más fuerte |
 | Cordobés | Talleres | La Butiquita | Viento serrano con polvo | Contraataque en bloque más rápido |
