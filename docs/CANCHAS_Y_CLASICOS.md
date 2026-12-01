@@ -37,24 +37,33 @@ Nombres de estadios: parodias, no los nombres reales.
 
 ## Clásicos (propuesta)
 
-Los 18 equipos forman 9 clásicos.
+Los 18 equipos forman 9 clásicos. Cada clásico tiene **dos versiones**, según quién sea local: la cancha, el evento de la hinchada y la ventaja cambian. En cada versión, el local potencia el movimiento de su equipo (ver `MOVIMIENTOS_EQUIPOS.md`) y sufre menos el efecto de su cancha; el visitante lo sufre completo.
 
-| Clásico | Equipos | Dónde se juega | Condimento único |
-|---|---|---|---|
-| Superclásico | Boca – River | Cancha del local (alterna) | Lluvia de papelitos al salir que tapa la vista los primeros segundos; la hinchada local carga más rápido el supertiro |
-| Clásico de Avellaneda | Independiente – Racing | 1.er tiempo en El Libertador, 2.º en El Cilindrón (las canchas son vecinas) | Cambia el clima en el entretiempo: de lluvia a remolino |
-| Clásico platense | Estudiantes – Gimnasia | El Uno y Medio o El Bosquecito | Barro y hojas a la vez; pelota pesada |
-| Clásico rosarino | Newell's – Central | El Colosito o El Gigantito | Calor el primer tiempo y tormenta con rayos el segundo |
-| Clásico cordobés | Talleres – Belgrano | La Butiquita o El Gigante del Barrio | Viento serrano fuerte y polvo en cada barrida |
-| Clásico del Sur | Banfield – Lanús | El Sur Florido o La Fortalezita | Mitad de cancha con rocío y mitad con peladas |
-| Clásico de barrio | San Lorenzo – Huracán | El Gasometrito o Palacio Dukó | Un globo cruza el cielo y su sombra tapa parte de la cancha |
-| Clásico del Oeste | Vélez – Ferro | El Fortinazo o El Tablón | Pasa un tren detrás de la tribuna: ruido y temblor |
-| Clásico de los semilleros | Argentinos – Platense | El Semillero o La Pecera | Cancha chica con niebla: juego corto y de sorpresa |
+| Clásico | Local | Cancha | Evento de la hinchada | Ventaja del local |
+|---|---|---|---|---|
+| Superclásico | Boca | La Bombonchera | Lluvia de papelitos al salir y la cancha "late" más seguido | Pared rápida más precisa; supertiro de las estrellas se carga más rápido |
+| Superclásico | River | El Monumentazo | Serpentinas y viento del río que desvía los globos | Toque de media vuelta más rápido; pases largos más precisos en cancha grande |
+| Avellaneda | Independiente | El Libertador | Lluvia: charcos que aparecen durante el partido | Contragolpe con rebote: sale más rápido del área |
+| Avellaneda | Racing | El Cilindrón | Remolino que cambia de dirección; mini tornado en el segundo tiempo | Carrera sostenida más larga |
+| Platense | Estudiantes | El Uno y Medio | Barro pesado en toda la cancha | Presión y quite más efectivos en el barro |
+| Platense | Gimnasia | El Bosquecito | Viento con hojas que tapan la vista | Cambio de frente con el viento a favor |
+| Rosarino | Newell's | El Colosito | Calor: el visitante se cansa y corre menos | Presión alta sin perder velocidad |
+| Rosarino | Central | El Gigantito | Tormenta de verano con rayos | Remate desde afuera más fuerte |
+| Cordobés | Talleres | La Butiquita | Viento serrano con polvo | Contraataque en bloque más rápido |
+| Cordobés | Belgrano | El Gigante del Barrio | Nubes de polvo en cada barrida | Pelota parada más peligrosa |
+| Del Sur | Banfield | El Sur Florido | Zonas peladas que frenan al visitante | Centros desde las bandas más precisos |
+| Del Sur | Lanús | La Fortalezita | Rocío: pelota resbaladiza | Salida rápida después de recuperar |
+| De barrio | San Lorenzo | El Gasometrito | Pasto alto que frena los pases rasantes del visitante | Toque al primer contacto sin freno |
+| De barrio | Huracán | Palacio Dukó | Un globo cruza el cielo y su sombra tapa parte de la cancha; pozos | Tenencia con pausa: el rival pierde la marca |
+| Del Oeste | Vélez | El Fortinazo | Pique alto en toda la cancha | Triangulación de tres pases más rápida |
+| Del Oeste | Ferro | El Tablón | Pasa un tren: ruido y tribunas de madera que tiemblan; arena en las áreas | Presión en bloque más fuerte |
+| De los semilleros | Argentinos | El Semillero | Cancha chica de potrero | Caño y regate más efectivos |
+| De los semilleros | Platense | La Pecera | Niebla del río y charcos | Bloque bajo y contragolpe más rápido |
 
 ### Reglas comunes de los clásicos
 
-- Pantalla de presentación "CLÁSICO" con los dos escudos parodia y música propia.
-- La IA juega más fuerte (más barridas y embestidas) y las estrellas cargan el supertiro más rápido.
+- Pantalla de presentación "CLÁSICO" con los dos escudos parodia, el estadio del local y música propia.
+- La IA juega más fuerte (más barridas y embestidas).
 - Festejo de gol más largo y especial.
 - Empate en liga: definición por penales, como en Goal 3.
 - Humor sin violencia real: solo efectos de juego.
