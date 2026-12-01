@@ -105,3 +105,25 @@ test('el supertiro derriba al rival que toca', () => {
   run(m, 12);
   expect(['fall', 'down']).toContain(rival.state);
 });
+
+test('con A, el compañero que tiene la pelota se la pasa al capitán', () => {
+  const m = openPlay();
+  const mate = m.players.find((p) => p.team === 0 && p.id !== 0 && p.role !== 'GK')!;
+  const free = m.players.find((p) => p.team === 0 && p.id !== 0 && p.id !== mate.id && p.role !== 'GK')!;
+  Object.assign(mate, { x: 520, y: 220, state: 'stand' });
+  Object.assign(free, { x: 640, y: 200 }); // otro compañero más adelantado y libre
+  Object.assign(m.players[0], { x: 440, y: 300 });
+  m.ball = { ...m.ball, owner: mate.id };
+  step(m, btn({ a: true }));
+  run(m, 6);
+  // La pelota sale hacia el capitán.
+  const toCap = Math.atan2(m.players[0].y - m.ball.y, m.players[0].x - m.ball.x);
+  const dir = Math.atan2(m.ball.vy, m.ball.vx);
+  expect(m.ball.owner === 0 || Math.abs(dir - toCap) < 0.5).toBe(true);
+  let got = false;
+  for (let i = 0; i < 180 && !got; i++) {
+    step(m, btn());
+    got = m.ball.owner === 0;
+  }
+  expect(got).toBe(true);
+});

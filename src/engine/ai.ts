@@ -63,7 +63,12 @@ export function think(m: Match, p: Player, order: Order | null): Order | null {
   // Con pelota
   if (owner?.id === p.id) {
     if (order && (order.kind === 'pass' || order.kind === 'shoot')) {
-      if (order.kind === 'pass') pass(m, p, passTarget(m, p, m.players.find((q) => q.team === p.team && q.captain)));
+      // Pedido del capitán (A): el pase va directo a él, como en Goal 3.
+      if (order.kind === 'pass') {
+        const cap = m.players.find((q) => q.team === p.team && q.captain)!;
+        if (cap.id !== p.id && !isDown(cap)) pass(m, p, cap);
+        else pass(m, p, passTarget(m, p));
+      }
       else shoot(m, p);
       return null;
     }

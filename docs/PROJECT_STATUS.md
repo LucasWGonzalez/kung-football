@@ -14,14 +14,14 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 | Qué | Cómo |
 |---|---|
-| 18/18 pruebas automáticas | `npx vitest run` |
+| 19/19 pruebas automáticas | `npx vitest run` |
 | Tipos y compilación | `npx tsc --noEmit -p .` y `npx vite build` |
 | Formación de saque medida (6 contra 6) y el saque espera al jugador | `tests/engine/match.test.ts` |
 | Gol, pelota alta sobre el travesaño, lateral | `tests/engine/match.test.ts` |
 | Reloj de 2:00 por tiempo a 69 cuadros por segundo; entretiempo y final | `tests/engine/match.test.ts` |
 | Caminar 0,62 px/cuadro con respuesta en el primer cuadro; correr con doble toque | `tests/engine/controls.test.ts` |
 | Salto A+B de ~18 px y ~32 cuadros | `tests/engine/controls.test.ts` |
-| Pase (A), tiro recto (B), supertiro al patear en el punto más alto, derribo por supertiro | `tests/engine/controls.test.ts` |
+| Pase (A), pedido de pase al capitán (A cuando la tiene un compañero), tiro recto (B), supertiro al patear en el punto más alto, derribo por supertiro | `tests/engine/controls.test.ts` |
 | Tres partidos IA contra IA completos: con goles, sin trabas, sin NaN, menos de 10 derribos por minuto | `tests/engine/ai.test.ts` |
 | Sprites 16×32, cabeza y cuerpo con 4 colores cada uno, carrera de dos poses | `tests/render/sprites.test.ts` |
 | La cámara nunca muestra la cancha completa | `tests/render/sprites.test.ts` |
