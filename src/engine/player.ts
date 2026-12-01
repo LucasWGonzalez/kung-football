@@ -1,28 +1,89 @@
 import type { Player } from './types';
-import { FIELD } from './field';
+import { DIAG, DOWN_FRAMES, FIELD, PLAYER_GRAVITY, RUN_SPEED, WALK_SPEED } from './constants';
+import { clamp } from './util';
 
-const ACCEL = 0.4;
-const MAX_SPEED = 2;
-const FRICTION = 0.8;
-const FALL_PER_TICK = 1;
+/** Intención de movimiento para un jugador libre (cruceta o IA). Respuesta en el mismo cuadro. */
+export function steer(p: Player, mx: number, my: number, run: boolean): void {
+  if (p.state !== 'stand' && p.state !== 'run') return;
+  if (mx === 0 && my === 0) {
+    p.vx = 0;
+    p.vy = 0;
+    p.state = 'stand';
+    p.running = false;
+    return;
+  }
+  const diag = mx !== 0 && my !== 0 ? DIAG : 1;
+  const speed = (run ? RUN_SPEED : WALK_SPEED) * (0.85 + 0.3 * p.stats.speed);
+  p.vx = mx * diag * speed;
+  p.vy = my * diag * speed;
+  p.dirX = mx * diag;
+  p.dirY = my * diag;
+  if (mx !== 0) p.fx = mx > 0 ? 1 : -1;
+  p.state = 'run';
+  p.running = run;
+}
 
-// Estados que duran varios ticks (salto, barrida, cabezazo, patada).
-const TIMED: Player['state'][] = ['jump', 'slide', 'header', 'kick'];
-
-export function movePlayer(p: Player, dx: number, dy: number): Player {
-  const clamp = (v: number) => Math.max(-MAX_SPEED, Math.min(MAX_SPEED, v));
-  // Sin entrada en un eje, la velocidad se frena en vez de mantenerse.
-  const vx = dx !== 0 ? clamp(p.vx + dx * ACCEL) : p.vx * FRICTION;
-  const vy = dy !== 0 ? clamp(p.vy + dy * ACCEL) : p.vy * FRICTION;
-  const x = Math.max(0, Math.min(FIELD.width, p.x + vx));
-  const y = Math.max(0, Math.min(FIELD.height, p.y + vy));
-  const z = Math.max(0, p.z - FALL_PER_TICK);
-  const busy = Math.max(0, p.busy - 1);
-  let facing = p.facing;
-  if (dx > 0) facing = 'R';
-  else if (dx < 0) facing = 'L';
-  let state: Player['state'];
-  if (busy > 0 && TIMED.includes(p.state)) state = p.state;
-  else state = dx !== 0 || dy !== 0 ? 'run' : 'idle';
-  return { ...p, x, y, vx, vy, z, busy, facing, state };
+/** Avanza un cuadro el cuerpo del jugador: posición, altura y fin de los estados con tiempo. */
+export function stepBody(p: Player): void {
+  if (p.cooldown > 0) p.cooldown--;
+  p.x += p.vx;
+  p.y += p.vy;
+  if (p.z > 0 || p.vz > 0) {
+    p.z += p.vz;
+    p.vz -= PLAYER_GRAVITY;
+    if (p.z <= 0) {
+      p.z = 0;
+      p.vz = 0;
+      if (p.state === 'jump') {
+        p.state = 'stand';
+        p.withBallJump = false;
+        p.vx = 0;
+        p.vy = 0;
+      }
+    }
+  }
+  switch (p.state) {
+    case 'kick':
+    case 'celebrate':
+      if (--p.timer <= 0) p.state = 'stand';
+      break;
+    case 'slide':
+    case 'tackle':
+      p.vx *= 0.94;
+      p.vy *= 0.94;
+      if (--p.timer <= 0) {
+        p.state = 'stand';
+        p.vx = 0;
+        p.vy = 0;
+      }
+      break;
+    case 'fall':
+      p.vx *= 0.92;
+      if (--p.timer <= 0 && p.z <= 0) {
+        p.state = 'down';
+        p.timer = DOWN_FRAMES;
+        p.vx = 0;
+        p.vy = 0;
+      }
+      break;
+    case 'dive':
+      p.vx *= 0.9;
+      p.vy *= 0.9;
+      if (--p.timer <= 0) {
+        p.state = 'down';
+        p.timer = 16;
+        p.vx = 0;
+        p.vy = 0;
+      }
+      break;
+    case 'down':
+      if (--p.timer <= 0) p.state = 'stand';
+      break;
+    case 'hold':
+      p.vx = 0;
+      p.vy = 0;
+      break;
+  }
+  p.x = clamp(p.x, FIELD.goalL - 48, FIELD.goalR + 48);
+  p.y = clamp(p.y, FIELD.top - 14, FIELD.bottom + 14);
 }

@@ -1,33 +1,31 @@
 import { expect, test } from 'vitest';
-import { newMatch, tick } from '../../src/engine/match';
-import { decide } from '../../src/engine/ai';
-import { movePlayer } from '../../src/engine/team';
-import { pass, shoot } from '../../src/engine/actions';
+import { newMatch, step } from '../../src/engine/match';
 
-test('el jugador más cercano a la pelota corre hacia ella', () => {
-  const m = newMatch();
-  const p = m.teams[0][1]; // (150, 80)
-  m.ball = { x: p.x + 30, y: p.y, z: 0, vx: 0, vy: 0, vz: 0 };
-  const input = decide(m, p);
-  expect(input.dx).toBe(1);
-  expect(input.dy).toBe(0);
-});
-
-test('dos minutos de IA contra IA no producen NaN', () => {
-  const m = newMatch();
-  for (let t = 0; t < 2 * 60 * 60; t++) {
-    for (const team of m.teams) {
-      for (let i = 0; i < team.length; i++) {
-        const p = team[i];
-        const input = decide(m, p);
-        team[i] = movePlayer(p, input.dx, input.dy);
-        if (input.shoot) shoot(m, team[i], 0.6);
-        else if (input.pass) pass(m, team[i]);
-      }
+function sim(seed: number) {
+  const m = newMatch({ humanTeam: null, seed });
+  let knock = 0, stuck = 0, maxStuck = 0, last = { x: 0, y: 0 }, playFrames = 0;
+  let guard = 0;
+  while (m.phase !== 'end' && guard++ < 40000) {
+    step(m);
+    for (const e of m.events) if (e.type === 'knockdown') knock++;
+    if (m.phase === 'play') {
+      playFrames++;
+      const moved = Math.hypot(m.ball.x - last.x, m.ball.y - last.y) > 0.05;
+      stuck = moved ? 0 : stuck + 1;
+      maxStuck = Math.max(maxStuck, stuck);
     }
-    tick(m, decide(m, m.teams[0][0]));
+    last = { x: m.ball.x, y: m.ball.y };
+    for (const p of [...m.players, m.ball]) if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) throw new Error('NaN');
   }
-  const all = [...m.teams[0], ...m.teams[1]];
-  for (const p of all) expect(Number.isFinite(p.x) && Number.isFinite(p.y)).toBe(true);
-  expect(Number.isFinite(m.ball.x) && Number.isFinite(m.ball.y)).toBe(true);
+  return { m, knock, maxStuck, minutes: playFrames / 3600 };
+}
+
+test('tres partidos IA contra IA terminan, con goles, sin trabas ni NaN y sin exceso de derribos', () => {
+  const runs = [1, 2, 3].map(sim);
+  for (const r of runs) {
+    expect(r.m.phase).toBe('end');
+    expect(r.maxStuck).toBeLessThan(300);
+    expect(r.knock / r.minutes).toBeLessThan(10);
+  }
+  expect(runs.reduce((n, r) => n + r.m.score[0] + r.m.score[1], 0)).toBeGreaterThanOrEqual(2);
 });

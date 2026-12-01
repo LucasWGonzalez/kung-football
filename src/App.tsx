@@ -1,103 +1,124 @@
-import { useEffect, useRef } from 'react';
-import { newMatch, tick } from './engine/match';
-import { stepPlayers } from './engine/step';
-import { playSfx } from './audio/sfx';
-import { followBall, type Camera } from './render/camera';
+import { useEffect, useRef, useState } from 'react';
+import { newMatch, step } from './engine/match';
+import type { Match } from './engine/types';
 import { renderFrame } from './render/scene';
-import { installKeyboard, readInput, setTouchKey } from './input';
-import type { InputFrame } from './engine/types';
+import { type Camera, SCREEN_H, VIEW_W, follow } from './render/project';
+import { clearTouch, installKeyboard, readButtons, setTouch } from './input/keys';
+import { playEvents, unlockAudio } from './audio/sfx';
 
-const VIEW_W = 288;
-const VIEW_H = 162;
 const FRAME_MS = 1000 / 60;
-const MAX_CATCHUP_MS = 100;
+const params = new URLSearchParams(location.search);
+const DEMO = params.has('demo'); // IA contra IA
+const SPEED = Math.max(1, Number(params.get('speed')) || 1);
+const makeMatch = () => newMatch({ seed: Number(params.get('seed')) || Date.now() & 0xffff, humanTeam: DEMO ? null : 0 });
+const MAX_CATCHUP_MS = 100; // una pestaña en segundo plano no adelanta el partido de golpe
 
-const TOUCH_BUTTONS: { label: string; code: string }[] = [
-  { label: '←', code: 'ArrowLeft' },
-  { label: '→', code: 'ArrowRight' },
-  { label: '↑', code: 'ArrowUp' },
-  { label: '↓', code: 'ArrowDown' },
-  { label: 'A', code: 'KeyA' },
-  { label: 'B', code: 'KeyB' },
-  { label: 'CAMBIO', code: 'KeyL' },
-  { label: 'SALTO', code: 'Space' },
-];
-
-function TouchPad() {
+function DPad() {
+  const ref = useRef<HTMLDivElement>(null);
+  const update = (e: React.PointerEvent) => {
+    const r = ref.current!.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    clearTouch('t:');
+    const dead = r.width * 0.14;
+    const ang = Math.atan2(dy, dx);
+    if (Math.hypot(dx, dy) < dead) return;
+    const oct = Math.round(ang / (Math.PI / 4));
+    const dirs: Record<number, string[]> = { 0: ['right'], 1: ['right', 'down'], 2: ['down'], 3: ['left', 'down'], 4: ['left'], [-4]: ['left'], [-3]: ['left', 'up'], [-2]: ['up'], [-1]: ['right', 'up'] };
+    for (const d of dirs[oct] ?? []) setTouch('t:' + d, true);
+  };
+  const end = () => clearTouch('t:');
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginTop: 8 }}>
-      {TOUCH_BUTTONS.map((b) => (
-        <button
-          key={b.code}
-          onPointerDown={() => setTouchKey(b.code, true)}
-          onPointerUp={() => setTouchKey(b.code, false)}
-          onPointerLeave={() => setTouchKey(b.code, false)}
-          onPointerCancel={() => setTouchKey(b.code, false)}
-          style={{ minWidth: 48, minHeight: 40, touchAction: 'none' }}
-        >
-          {b.label}
-        </button>
-      ))}
+    <div
+      ref={ref}
+      className="dpad"
+      onPointerDown={(e) => { (e.target as HTMLElement).setPointerCapture(e.pointerId); unlockAudio(); update(e); }}
+      onPointerMove={(e) => { if (e.buttons || e.pointerType === 'touch') update(e); }}
+      onPointerUp={end}
+      onPointerCancel={end}
+    >
+      <span className="arrow up">▲</span>
+      <span className="arrow down">▼</span>
+      <span className="arrow left">◀</span>
+      <span className="arrow right">▶</span>
     </div>
+  );
+}
+
+function Btn({ name, label, cls }: { name: string; label: string; cls: string }) {
+  const on = (v: boolean) => () => { if (v) unlockAudio(); setTouch(name, v); };
+  return (
+    <button className={`pad-btn ${cls}`} onPointerDown={on(true)} onPointerUp={on(false)} onPointerLeave={on(false)} onPointerCancel={on(false)}>
+      {label}
+    </button>
   );
 }
 
 export function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  pausedRef.current = paused;
 
   useEffect(() => {
-    const canvas = canvasRef.current!;
-    const ctx = canvas.getContext('2d')!;
-    const match = newMatch();
-    let cam: Camera = { x: 0, y: 0 };
+    const ctx = canvasRef.current!.getContext('2d')!;
+    let m: Match = makeMatch();
+    let cam: Camera = follow({ x: 0, y: 0 }, m.ball, true);
     let acc = 0;
     let last = performance.now();
     let raf = 0;
-    let lastScore = '0-0';
-    let lastHalf = match.half;
-    let prev: InputFrame = { dx: 0, dy: 0, pass: false, shoot: false, slide: false, jump: false, switchPlayer: false };
-    const removeKeys = installKeyboard();
+    let prevA = false;
+    const removeKeys = installKeyboard(unlockAudio);
+    const onKey = (e: KeyboardEvent) => { if (e.code === 'KeyP' || e.code === 'Escape' || e.code === 'Enter') setPaused((p) => !p); };
+    window.addEventListener('keydown', onKey);
 
     const loop = (now: number) => {
-      // Tope: una pestaña en segundo plano no suma más de 100 ms de golpe.
-      acc += Math.min(now - last, MAX_CATCHUP_MS);
+      acc += Math.min(now - last, MAX_CATCHUP_MS) * SPEED;
       last = now;
       while (acc >= FRAME_MS) {
-        const held = readInput();
-        // Flancos: pase, tiro, barrida, salto y cambio solo cuentan en el frame en que se presionan.
-        const edge: InputFrame = {
-          dx: held.dx,
-          dy: held.dy,
-          pass: held.pass && !prev.pass,
-          shoot: held.shoot && !prev.shoot,
-          slide: held.slide && !prev.slide,
-          jump: held.jump && !prev.jump,
-          switchPlayer: held.switchPlayer && !prev.switchPlayer,
-        };
-        prev = held;
-        for (const e of stepPlayers(match, edge)) playSfx(e);
-        tick(match, edge);
-        const score = `${match.score[0]}-${match.score[1]}`;
-        if (score !== lastScore) { playSfx('goal'); lastScore = score; }
-        if (match.half !== lastHalf) { playSfx('whistle'); lastHalf = match.half; }
         acc -= FRAME_MS;
+        if (pausedRef.current) continue;
+        const btn = readButtons();
+        if (m.phase === 'end' && DEMO && m.phaseTimer > 300) m = makeMatch();
+        if (m.phase === 'end') {
+          if (btn.a && !prevA && m.phaseTimer > 60) {
+            m = makeMatch();
+            cam = follow(cam, m.ball, true);
+          }
+          prevA = btn.a;
+        }
+        step(m, btn);
+        playEvents(m.events);
+        cam = follow(cam, m.ball);
       }
-      cam = followBall(cam, match.ball, VIEW_W, VIEW_H);
-      renderFrame(ctx, match, cam, VIEW_W, VIEW_H);
+      renderFrame(ctx, m, cam);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
       removeKeys();
+      window.removeEventListener('keydown', onKey);
     };
   }, []);
 
   return (
-    <main style={{ background: '#111', minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
-      <div>
-        <canvas ref={canvasRef} width={VIEW_W} height={VIEW_H} style={{ height: 'min(60vh, calc(100vw * 162 / 288))', width: 'auto', imageRendering: 'pixelated' }} />
-        <TouchPad />
+    <main className="shell">
+      <div className="side left">
+        <DPad />
+      </div>
+      <div className="screen">
+        <canvas ref={canvasRef} width={VIEW_W} height={SCREEN_H} />
+        {paused && <div className="pause">PAUSA</div>}
+        <p className="help">Flechas: mover (doble toque: correr) · X: pase · Z: tiro · Espacio o X+Z: salto · P: pausa</p>
+      </div>
+      <div className="side right">
+        <button className="pad-btn small" onClick={() => setPaused((p) => !p)}>II</button>
+        <div className="ab">
+          <Btn name="t:b" label="B" cls="b" />
+          <Btn name="t:a" label="A" cls="a" />
+        </div>
+        <Btn name="t:jump" label="A+B" cls="jump" />
       </div>
     </main>
   );

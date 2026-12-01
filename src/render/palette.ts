@@ -1,14 +1,24 @@
-// Paleta de 16 colores propios, de tono parecido a los 8 bits de la época.
-export const PALETTE: string[] = [
-  '#000000', '#ffffff', '#f8b878', '#e45c10',
-  '#3cbcfc', '#0058f8', '#00a800', '#005800',
-  '#fcfcfc', '#bcbcbc', '#747474', '#b80000',
-  '#f83800', '#fce0a8', '#6888fc', '#58d854',
-];
+// Colores propios con el tono limitado de la NES.
+export const SKINS = ['#f8b888', '#e09058', '#a85c30'];
+export const HAIRS = ['#402010', '#c86c18', '#101010'];
+export const KITS = ['#e40028', '#f8f8f8', '#2050e0', '#181818', '#f8b800', '#40c040'];
 
-// Cada equipo usa 4 colores: 0 contorno, 1 piel, 2 camiseta, 3 short y botines.
-export function teamKit(team: 0 | 1): string[] {
-  return team === 0
-    ? [PALETTE[0], PALETTE[2], PALETTE[5], PALETTE[1]]
-    : [PALETTE[0], PALETTE[2], PALETTE[11], PALETTE[8]];
-}
+// Cancha de tierra, uno de los terrenos de Goal 3 (tonos propios).
+export const GRASS = [
+  [0xe0, 0x98, 0x38],
+  [0xd8, 0x88, 0x30],
+  [0xa8, 0x58, 0x18],
+  [0xf8, 0xc8, 0x70],
+] as const;
+export const LINE = [0xf8, 0xe0, 0xa8] as const;
+export const OUTSIDE = [0xd0, 0x80, 0x28] as const;
+export const CROWD = [
+  [0xe0, 0x50, 0x30],
+  [0xf8, 0xd0, 0x80],
+  [0x30, 0x50, 0xc0],
+  [0xf0, 0xf0, 0xf0],
+  [0x70, 0x30, 0x80],
+] as const;
+export const WALL = [0x30, 0x30, 0x50] as const;
+export const HUD_BG = '#0c1c58';
+export const HUD_LINE = '#f8f8f8';

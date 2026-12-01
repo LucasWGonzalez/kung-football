@@ -1,68 +1,147 @@
-import type { InputFrame, Match, Player } from './types';
-import { FIELD } from './field';
-import { createTeam } from './team';
+import type { Match, Order, Player } from './types';
+export type { Order } from './types';
+import { FIELD } from './constants';
+import { airKick, attackDir, goalXFor, isDown, jump, pass, passTarget, shoot, shoulder, slide } from './actions';
+import { landingPoint, ownerOf } from './ball';
+import { steer } from './player';
+import { HOME_LEFT } from './teams';
+import { chance, clamp, dist, rand, sign } from './util';
 
-const KICK_RANGE = 14;
-const HOME_DEADZONE = 6;
-// Cuánto se corre la zona de cada jugador siguiendo a la pelota (0 = sin cambio).
-const SHIFT_X = 0.4;
-const SHIFT_Y = 0.6;
 
-function neutral(): InputFrame {
-  return { dx: 0, dy: 0, pass: false, shoot: false, slide: false, jump: false, switchPlayer: false };
-}
-
-function sign(v: number): -1 | 0 | 1 {
-  return v > 0 ? 1 : v < 0 ? -1 : 0;
-}
-
-// Sólo un jugador de campo por equipo persigue la pelota: el más cercano.
-function chaserId(m: Match, team: 0 | 1): string {
-  const ball = m.ball;
-  let best: Player | undefined;
-  let bestD = Infinity;
-  for (const p of m.teams[team]) {
-    if (p.role === 'GK') continue;
-    const d = Math.hypot(ball.x - p.x, ball.y - p.y);
-    if (d < bestD) {
-      bestD = d;
+/** Jugador de campo de un equipo más cercano a un punto (sin contar caídos ni arqueros). */
+export function nearest(m: Match, team: 0 | 1, x: number, y: number, skipCaptain = false): Player | null {
+  let best: Player | null = null;
+  let bd = Infinity;
+  for (const p of m.players) {
+    if (p.team !== team || p.role === 'GK' || isDown(p)) continue;
+    if (skipCaptain && p.captain) continue;
+    const d = dist(p.x, p.y, x, y);
+    if (d < bd) {
+      bd = d;
       best = p;
     }
   }
-  return best ? best.id : '';
+  return best;
 }
 
-// Zona de cada jugador: su posición inicial corrida hacia donde está la pelota.
-function homeOf(m: Match, p: Player): { x: number; y: number } {
-  const index = Number(p.id.split('-')[1]);
-  const base = createTeam(p.team, '2-2-1')[index];
-  const x = base.x + (m.ball.x - FIELD.width / 2) * SHIFT_X;
-  const y = base.y + (m.ball.y - FIELD.height / 2) * SHIFT_Y;
+function home(m: Match, p: Player): { x: number; y: number } {
+  const slot = m.players.filter((q) => q.team === p.team).indexOf(p);
+  const [bx, by] = HOME_LEFT[slot] ?? [400, 192];
+  const dir = attackDir(m, p);
+  const baseX = dir > 0 ? bx : FIELD.width - bx;
+  const b = m.ball;
+  const owner = ownerOf(m);
+  const attacking = owner ? owner.team === p.team : b.lastTouch === p.team;
+  const push = attacking ? 70 * dir : -30 * dir;
   return {
-    x: Math.max(10, Math.min(FIELD.width - 10, x)),
-    y: Math.max(10, Math.min(FIELD.height - 10, y)),
+    x: clamp(baseX + (b.x - FIELD.cx) * 0.55 + push, FIELD.goalL + 30, FIELD.goalR - 30),
+    y: clamp(by + (b.y - FIELD.cy) * 0.45, FIELD.top + 8, FIELD.bottom - 8),
   };
 }
 
-export function decide(m: Match, p: Player): InputFrame {
-  const input = neutral();
-  if (p.role === 'GK') return input;
-  if (chaserId(m, p.team) === p.id) {
-    input.dx = sign(m.ball.x - p.x);
-    input.dy = sign(m.ball.y - p.y);
-    const dist = Math.hypot(m.ball.x - p.x, m.ball.y - p.y);
-    if (dist <= KICK_RANGE && p.busy === 0) {
-      const attacking = p.team === 0 ? p.x > FIELD.width * 0.6 : p.x < FIELD.width * 0.4;
-      input.shoot = attacking;
-      input.pass = !attacking;
-    }
-    return input;
+function goTo(p: Player, x: number, y: number, run: boolean, dead = 3): void {
+  const dx = x - p.x;
+  const dy = y - p.y;
+  steer(p, Math.abs(dx) > dead ? sign(dx) : 0, Math.abs(dy) > dead ? sign(dy) : 0, run);
+}
+
+/** Decide y aplica la intención de un jugador de campo manejado por la IA. */
+export function think(m: Match, p: Player, order: Order | null): Order | null {
+  const b = m.ball;
+  const owner = ownerOf(m);
+  const dir = attackDir(m, p);
+  const aggr = m.teams[p.team].aggression;
+
+  // En el aire: patear si la pelota está cerca (supertiro en el punto más alto).
+  if (p.state === 'jump') {
+    const near = dist(b.x, b.y, p.x, p.y) < 16 && Math.abs(b.z - (p.z + 14)) < 16;
+    if ((p.withBallJump && Math.abs(p.vz) < 0.5) || (!p.withBallJump && near && Math.abs(p.vz) < 0.8)) airKick(m, p);
+    return order;
   }
-  // Sin pelota: vuelve a su zona.
-  const home = homeOf(m, p);
-  const dxh = home.x - p.x;
-  const dyh = home.y - p.y;
-  if (Math.abs(dxh) > HOME_DEADZONE) input.dx = sign(dxh);
-  if (Math.abs(dyh) > HOME_DEADZONE) input.dy = sign(dyh);
-  return input;
+  if (p.state !== 'stand' && p.state !== 'run') return order;
+
+  // Con pelota
+  if (owner?.id === p.id) {
+    if (order && (order.kind === 'pass' || order.kind === 'shoot')) {
+      if (order.kind === 'pass') pass(m, p, passTarget(m, p, m.players.find((q) => q.team === p.team && q.captain)));
+      else shoot(m, p);
+      return null;
+    }
+    const gx = goalXFor(m, p);
+    const gd = Math.abs(gx - p.x);
+    let threat = 999;
+    for (const o of m.players) {
+      if (o.team === p.team || isDown(o)) continue;
+      const ahead = (o.x - p.x) * dir;
+      if (ahead > -8) threat = Math.min(threat, dist(o.x, o.y, p.x, p.y));
+    }
+    if (--p.aiTimer <= 0) {
+      p.aiTimer = 8 + Math.floor(rand(m) * 8);
+      if (gd < 180 && Math.abs(p.y - FIELD.cy) < 110) {
+        if (chance(m, 0.25 + p.stats.shoot * 0.2) && p.running && gd > 70 && chance(m, 0.35)) {
+          jump(m, p); // carrera con salto para el supertiro
+          return order;
+        }
+        if (chance(m, 0.3 + p.stats.shoot * 0.3)) {
+          shoot(m, p, sign(FIELD.cy - p.y) * 0.5);
+          return order;
+        }
+      }
+      if (threat < 30 && chance(m, 0.55)) {
+        const captain = p.team === 0 ? m.players.find((q) => q.team === 0 && q.captain) : undefined;
+        pass(m, p, passTarget(m, p, captain));
+        return order;
+      }
+    }
+    // Conducir hacia el arco esquivando al rival más cercano.
+    let ty = FIELD.cy + Math.sin((m.frame + p.id * 40) / 50) * 50;
+    if (threat < 40) ty = p.y + (p.y < FIELD.cy ? -30 : 30);
+    goTo(p, gx, clamp(ty, FIELD.top + 16, FIELD.bottom - 16), threat > 50, 6);
+    return order;
+  }
+
+  // Sin pelota: ¿soy el que va a buscarla?
+  const target = owner ? { x: owner.x, y: owner.y, frames: 0 } : landingPoint(b);
+  const human = m.teams[p.team].human;
+  const chaser = nearest(m, p.team, target.x, target.y, false);
+  const isChaser = chaser?.id === p.id && !(human && p.captain);
+  const forcedTackle = order && (order.kind === 'slide' || order.kind === 'tackle') && chaser?.id === p.id;
+
+  if (owner && owner.team !== p.team) {
+    if (isChaser || forcedTackle || (chaser?.captain && human && nearest(m, p.team, target.x, target.y, true)?.id === p.id)) {
+      const d = dist(p.x, p.y, owner.x, owner.y);
+      // Ponerse entre el rival y el propio arco.
+      goTo(p, owner.x - dir * 6, owner.y, d > 24);
+      if (d < 18 && p.cooldown === 0) {
+        if (forcedTackle) {
+          if (order!.kind === 'slide') slide(m, p);
+          else shoulder(m, p);
+          return null;
+        }
+        if (--p.aiTimer <= 0) {
+          p.aiTimer = 10;
+          if (chance(m, 0.12 + aggr * 0.25)) {
+            p.dirX = sign(owner.x - p.x) || dir;
+            p.dirY = (owner.y - p.y) / Math.max(d, 1);
+            if (chance(m, 0.6)) slide(m, p);
+            else shoulder(m, p);
+          }
+        }
+      }
+      return order;
+    }
+  } else if (!owner && isChaser) {
+    // Pelota suelta: ir al punto de caída; cabecear si viene alta.
+    const d = dist(p.x, p.y, b.x, b.y);
+    if (b.z > 14 && b.z < 40 && d < 20 && b.vz < 0 && chance(m, 0.25)) {
+      jump(m, p);
+      return order;
+    }
+    goTo(p, target.x, target.y, true, 1);
+    return order;
+  }
+
+  const h = home(m, p);
+  goTo(p, h.x, h.y, dist(p.x, p.y, h.x, h.y) > 60, 6);
+  return order;
 }

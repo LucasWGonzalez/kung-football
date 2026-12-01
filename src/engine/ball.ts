@@ -1,40 +1,133 @@
-import type { Ball } from './types';
-import { FIELD, GOAL_MAX_HEIGHT, inGoalMouth } from './field';
+import type { Ball, Match, Player, Team } from './types';
+import {
+  AIR_FRICTION,
+  BALL_BOUNCE,
+  BALL_GRAVITY,
+  DRIBBLE_OFFSET,
+  FIELD,
+  ROLL_FRICTION,
+} from './constants';
 
-const FRICTION = 0.98;
-const GRAVITY = 0.5;
-const GROUND_BOUNCE = 0.5;
-const WALL_BOUNCE = 0.8;
-const MIN_BOUNCE_VZ = 0.5;
+export function newBall(): Ball {
+  return { x: FIELD.cx, y: FIELD.cy, z: 0, vx: 0, vy: 0, vz: 0, owner: -1, flat: 0, special: '', lastTouch: 0, lastKicker: -1, noPickup: 0 };
+}
 
-export function stepBall(b: Ball): Ball {
+export function ownerOf(m: Match): Player | null {
+  return m.ball.owner >= 0 ? m.players[m.ball.owner] : null;
+}
+
+/** La pelota sigue a los pies de quien la conduce. */
+export function attachToOwner(m: Match): void {
+  const p = ownerOf(m);
+  if (!p) return;
+  const b = m.ball;
+  const lead = p.running ? DRIBBLE_OFFSET + 2 : DRIBBLE_OFFSET;
+  const len = Math.hypot(p.dirX, p.dirY) || 1;
+  const dx = p.state === 'hold' ? p.fx * 4 : (p.dirX / len) * lead;
+  const dy = p.state === 'hold' ? 0 : (p.dirY / len) * lead * 0.6;
+  b.x = p.x + dx;
+  b.y = p.y + dy + 1;
+  b.z = p.state === 'hold' ? 10 : p.withBallJump ? p.z + 6 : 0;
+  b.vx = p.vx;
+  b.vy = p.vy;
+  b.vz = 0;
+  b.flat = 0;
+  b.special = '';
+}
+
+export function release(m: Match): void {
+  m.ball.owner = -1;
+}
+
+export type BallResult = { goal: Team | null; out: 'side' | 'endL' | 'endR' | null; bounced: boolean };
+
+/** Un cuadro de física de la pelota suelta. */
+export function stepBall(m: Match): BallResult {
+  const b = m.ball;
+  const res: BallResult = { goal: null, out: null, bounced: false };
+  if (b.noPickup > 0) b.noPickup--;
+  if (b.owner >= 0) return res;
+
+  // Efectos de supertiros mientras vuela recto.
+  if (b.flat > 0) {
+    b.flat--;
+    const age = 1000 - b.flat;
+    if (b.special === 'curva') b.vy += Math.sin(age / 9) * 0.09;
+    else if (b.special === 'zigzag') b.vy = Math.sin(age / 4) * 1.6;
+    else if (b.special === 'pique') b.z = 6 + Math.abs(Math.sin(age / 7)) * 26;
+    if (b.flat === 0) b.special = '';
+  } else {
+    b.vz -= BALL_GRAVITY;
+  }
+
+  const px = b.x;
+  b.x += b.vx;
+  b.y += b.vy;
+  b.z += b.vz;
+
+  if (b.z <= 0) {
+    b.z = 0;
+    if (b.vz < -1) res.bounced = true;
+    b.vz = b.vz < -0.8 ? -b.vz * BALL_BOUNCE : 0;
+  }
+  const f = b.z === 0 ? ROLL_FRICTION : AIR_FRICTION;
+  b.vx *= f;
+  b.vy *= f;
+  if (Math.abs(b.vx) < 0.02) b.vx = 0;
+  if (Math.abs(b.vy) < 0.02) b.vy = 0;
+
+  // Arcos: postes, travesaño y red.
+  for (const side of [-1, 1] as const) {
+    const lineX = side < 0 ? FIELD.goalL : FIELD.goalR;
+    const backX = lineX + side * FIELD.netDepth;
+    const inMouthY = b.y > FIELD.goalTop && b.y < FIELD.goalBottom;
+    const crossed = side < 0 ? px >= lineX && b.x < lineX : px <= lineX && b.x > lineX;
+    if (crossed) {
+      if (inMouthY && b.z < FIELD.crossbar) {
+        res.goal = side < 0 ? 1 : 0;
+      } else if (Math.abs(b.y - FIELD.goalTop) < 4 || Math.abs(b.y - FIELD.goalBottom) < 4 || (inMouthY && Math.abs(b.z - FIELD.crossbar) < 4)) {
+        // Palo o travesaño: rebota.
+        b.x = lineX - side * 1;
+        b.vx = -b.vx * 0.6;
+        b.flat = 0;
+        b.special = '';
+        res.bounced = true;
+      }
+    }
+    // Dentro de la red: se frena contra el fondo y los costados.
+    const insideNet = side < 0 ? b.x < lineX && b.x > backX - 8 : b.x > lineX && b.x < backX + 8;
+    if (insideNet && inMouthY && b.z < FIELD.crossbar + 2) {
+      if ((side < 0 && b.x < backX) || (side > 0 && b.x > backX)) {
+        b.x = backX;
+        b.vx = -b.vx * 0.15;
+        b.flat = 0;
+        b.special = '';
+      }
+      if (b.z > FIELD.crossbar - 2) b.vz = Math.min(b.vz, 0);
+    }
+  }
+
+  // Fuera de la cancha.
+  if (b.y < FIELD.top - 6 || b.y > FIELD.bottom + 6) res.out = 'side';
+  else if (b.x < FIELD.goalL - 6 && !(b.y > FIELD.goalTop && b.y < FIELD.goalBottom && b.z < FIELD.crossbar)) res.out = 'endL';
+  else if (b.x > FIELD.goalR + 6 && !(b.y > FIELD.goalTop && b.y < FIELD.goalBottom && b.z < FIELD.crossbar)) res.out = 'endR';
+  return res;
+}
+
+/** Dónde caerá la pelota (aproximado), para que la IA se ubique. */
+export function landingPoint(b: Ball): { x: number; y: number; frames: number } {
+  if (b.owner >= 0 || (b.z <= 0 && b.vz <= 0)) return { x: b.x, y: b.y, frames: 0 };
   let { x, y, z, vx, vy, vz } = b;
-  vz -= GRAVITY;
-  x += vx;
-  y += vy;
-  z += vz;
-  if (z < 0) {
-    z = 0;
-    vz = -vz * GROUND_BOUNCE;
-    if (Math.abs(vz) < MIN_BOUNCE_VZ) vz = 0;
+  let flat = b.flat;
+  for (let t = 1; t < 240; t++) {
+    if (flat > 0) flat--;
+    else vz -= BALL_GRAVITY;
+    x += vx;
+    y += vy;
+    z += vz;
+    vx *= AIR_FRICTION;
+    vy *= AIR_FRICTION;
+    if (z <= 0) return { x, y, frames: t };
   }
-  vx *= FRICTION;
-  vy *= FRICTION;
-  // Por la boca del arco sólo sale una pelota baja (gol). Una pelota alta rebota en el fondo.
-  const throughMouth = inGoalMouth(y) && z < GOAL_MAX_HEIGHT;
-  if (x < 0 && !throughMouth) {
-    x = -x;
-    vx = -vx * WALL_BOUNCE;
-  } else if (x > FIELD.width && !throughMouth) {
-    x = 2 * FIELD.width - x;
-    vx = -vx * WALL_BOUNCE;
-  }
-  if (y < 0) {
-    y = -y;
-    vy = -vy * WALL_BOUNCE;
-  } else if (y > FIELD.height) {
-    y = 2 * FIELD.height - y;
-    vy = -vy * WALL_BOUNCE;
-  }
-  return { x, y, z, vx, vy, vz };
+  return { x, y, frames: 240 };
 }

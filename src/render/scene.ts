@@ -1,33 +1,280 @@
-import type { Match } from '../engine/types';
-import type { Camera } from './camera';
-import { drawField } from './drawField';
-import { drawSprite } from './drawSprite';
-import { SPRITES } from './sprites';
-import { poseFor } from './pose';
-import { clockText } from './hud';
-import { teamKit } from './palette';
+import type { Match, Player } from '../engine/types';
+import { FIELD } from '../engine/constants';
+import { clockSeconds } from '../engine/match';
+import { drawField } from './field';
+import { drawText, textWidth } from './font';
+import { HAIRS, HUD_BG, HUD_LINE, KITS, SKINS } from './palette';
+import { type Camera, SCREEN_H, VIEW_H, VIEW_W, toScreen } from './project';
+import { type Grid, type PoseKey, ballSprite, head, playerSprite, poseFor } from './sprites';
 
-const BALL_COLOR = '#ffffff';
+type Img = HTMLCanvasElement;
 
-export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera, viewW: number, viewH: number): void {
-  ctx.clearRect(0, 0, viewW, viewH);
-  drawField(ctx, cam, viewW, viewH);
-  ctx.save();
-  ctx.translate(-cam.x, -cam.y);
-  for (const team of m.teams) {
-    for (const p of team) {
-      drawSprite(ctx, SPRITES[poseFor(p, m.clockTicks)], p.x - 4, p.y - 12, p.facing === 'L', teamKit(p.team));
+function toCanvas(g: Grid, colors: (string | null)[], flip: boolean): Img {
+  const c = document.createElement('canvas');
+  c.width = g.w;
+  c.height = g.h;
+  const ctx = c.getContext('2d')!;
+  for (let y = 0; y < g.h; y++)
+    for (let x = 0; x < g.w; x++) {
+      const v = g.px[y * g.w + x];
+      if (!v || !colors[v]) continue;
+      ctx.fillStyle = colors[v]!;
+      ctx.fillRect(flip ? g.w - 1 - x : x, y, 1, 1);
     }
-  }
-  ctx.fillStyle = BALL_COLOR;
-  ctx.fillRect(m.ball.x - 1, m.ball.y - 1 - m.ball.z, 2, 2);
-  ctx.restore();
-  drawHud(ctx, m, viewW);
+  return c;
 }
 
-export function drawHud(ctx: CanvasRenderingContext2D, m: Match, viewW: number): void {
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '8px monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText(`${m.score[0]} - ${m.score[1]}   ${clockText(m)}`, viewW / 2, 9);
+const cache = new Map<string, Img>();
+
+function playerColors(m: Match, p: Player): (string | null)[] {
+  const t = m.teams[p.team];
+  const shirt = p.role === 'GK' ? KITS[t.gkShirt] : KITS[t.shirt];
+  const shorts = KITS[t.shorts];
+  const hair = p.look.hair === 5 ? shirt : HAIRS[p.look.hairColor % HAIRS.length];
+  return [null, '#000000', SKINS[p.look.skin % SKINS.length], hair, '#f8f8f8', shirt, shorts];
+}
+
+function spriteFor(m: Match, p: Player, pose: PoseKey, flip: boolean): Img {
+  const key = `${p.team}:${p.id}:${pose}:${flip ? 1 : 0}`;
+  let img = cache.get(key);
+  if (!img) {
+    img = toCanvas(playerSprite(p.look, pose), playerColors(m, p), flip);
+    cache.set(key, img);
+  }
+  return img;
+}
+
+function ballImg(phase: number, special: boolean, blink: boolean): Img {
+  const key = `ball:${phase}:${special ? (blink ? 2 : 1) : 0}`;
+  let img = cache.get(key);
+  if (!img) {
+    const colors = special ? [null, blink ? '#f8f800' : '#b80000', null, null, blink ? '#f83800' : '#f8b800'] : [null, '#000000', null, null, '#f8f8f8'];
+    img = toCanvas(ballSprite(phase), colors, false);
+    cache.set(key, img);
+  }
+  return img;
+}
+
+function portrait(m: Match, p: Player): Img {
+  const key = `face:${p.id}`;
+  let img = cache.get(key);
+  if (!img) {
+    img = toCanvas(head(p.look), playerColors(m, p), false);
+    cache.set(key, img);
+  }
+  return img;
+}
+
+let fieldImage: ImageData | null = null;
+
+function drawGoal(ctx: CanvasRenderingContext2D, cam: Camera, side: -1 | 1): void {
+  const lineX = side < 0 ? FIELD.goalL : FIELD.goalR;
+  const backX = lineX + side * FIELD.netDepth;
+  const H = FIELD.crossbar;
+  const BH = H - 10;
+  const P = (x: number, y: number, z: number) => toScreen(cam, x, y, z);
+  const poly = (pts: [number, number][], fill: string) => {
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+  };
+  const yT = FIELD.goalTop;
+  const yB = FIELD.goalBottom;
+  const net = 'rgba(80,48,16,0.55)';
+  // Red: fondo, techo y costados.
+  poly([P(backX, yT, 0), P(backX, yB, 0), P(backX, yB, BH), P(backX, yT, BH)], net);
+  poly([P(lineX, yT, H), P(lineX, yB, H), P(backX, yB, BH), P(backX, yT, BH)], net);
+  poly([P(lineX, yT, 0), P(backX, yT, 0), P(backX, yT, BH), P(lineX, yT, H)], net);
+  poly([P(lineX, yB, 0), P(backX, yB, 0), P(backX, yB, BH), P(lineX, yB, H)], net);
+  // Trama de la red.
+  ctx.strokeStyle = 'rgba(248,232,184,0.9)';
+  ctx.lineWidth = 1;
+  for (let k = 0; k <= 16; k++) {
+    const y = yT + ((yB - yT) * k) / 16;
+    const a = P(backX, y, 0);
+    const b = P(backX, y, BH);
+    const c = P(lineX, y, H);
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.lineTo(c[0], c[1]);
+    ctx.stroke();
+  }
+  for (let k = 1; k <= 9; k++) {
+    const z = (BH * k) / 10;
+    const a = P(backX, yT, z);
+    const b = P(backX, yB, z);
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.stroke();
+  }
+  // Postes y travesaño con sombra.
+  const posts = () => {
+    ctx.beginPath();
+    const p1 = P(lineX, yT, 0);
+    const p2 = P(lineX, yT, H);
+    const p3 = P(lineX, yB, H);
+    const p4 = P(lineX, yB, 0);
+    ctx.moveTo(p1[0], p1[1]);
+    ctx.lineTo(p2[0], p2[1]);
+    ctx.lineTo(p3[0], p3[1]);
+    ctx.lineTo(p4[0], p4[1]);
+    ctx.stroke();
+  };
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#000000';
+  posts();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#f8f8f8';
+  posts();
+}
+
+function shadow(ctx: CanvasRenderingContext2D, x: number, y: number, w: number): void {
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.fillRect(Math.round(x - w / 2), Math.round(y - 1), w, 2);
+  ctx.fillRect(Math.round(x - w / 2 + 1), Math.round(y - 2), w - 2, 4);
+}
+
+export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera): void {
+  ctx.imageSmoothingEnabled = false;
+  if (!fieldImage) fieldImage = ctx.createImageData(VIEW_W, VIEW_H);
+  const camI = { x: Math.round(cam.x), y: Math.round(cam.y) };
+  drawField(fieldImage.data, camI);
+  ctx.putImageData(fieldImage, 0, 0);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, VIEW_W, VIEW_H);
+  ctx.clip();
+  drawGoal(ctx, camI, -1);
+  drawGoal(ctx, camI, 1);
+
+  // Sombras, después jugadores y pelota ordenados por profundidad.
+  const items: { y: number; draw: () => void }[] = [];
+  const b = m.ball;
+  for (const p of m.players) {
+    const [sx, sy] = toScreen(camI, p.x, p.y, 0);
+    if (sx < -40 || sx > VIEW_W + 40 || sy < -10 || sy > VIEW_H + 50) continue;
+    shadow(ctx, sx, sy, 12);
+    const moving = Math.abs(p.vx) + Math.abs(p.vy) > 0.05;
+    const pose = poseFor(p.state, moving, m.frame + p.id * 3, p.running);
+    const flip = p.fx < 0;
+    items.push({
+      y: p.y,
+      draw: () => {
+        const img = spriteFor(m, p, pose, flip);
+        const top = sy - p.z - img.height;
+        ctx.drawImage(img, Math.round(sx - img.width / 2), Math.round(top));
+        if (p.captain && m.teams[p.team].human) drawText(ctx, '1', Math.round(sx - 2), Math.round(top - 9), '#f8f8f8', 1, '#000000');
+      },
+    });
+  }
+  const [bx, by] = toScreen(camI, b.x, b.y, 0);
+  shadow(ctx, bx, by, 6);
+  items.push({
+    y: b.y + 0.5,
+    draw: () => {
+      const special = b.special !== '';
+      const spin = Math.floor((m.frame * Math.hypot(b.vx, b.vy)) / 6) % 2;
+      if (special) {
+        // Estela del supertiro.
+        for (let k = 3; k >= 1; k--) {
+          const [tx, ty] = toScreen(camI, b.x - b.vx * k * 3, b.y - b.vy * k * 3, b.z);
+          ctx.globalAlpha = 0.18 * (4 - k);
+          ctx.drawImage(ballImg(spin, true, true), Math.round(tx - 4), Math.round(ty - 8));
+        }
+        ctx.globalAlpha = 1;
+      }
+      ctx.drawImage(ballImg(spin, special, Math.floor(m.frame / 3) % 2 === 0), Math.round(bx - 4), Math.round(by - b.z - 8));
+    },
+  });
+  items.sort((a, c) => a.y - c.y);
+  for (const it of items) it.draw();
+  ctx.restore();
+
+  drawBanner(ctx, m);
+  drawHud(ctx, m);
+}
+
+function center(ctx: CanvasRenderingContext2D, s: string, y: number, color: string, scale: number): void {
+  drawText(ctx, s, Math.round((VIEW_W - textWidth(s) * scale) / 2), y, color, scale, '#000000');
+}
+
+function drawBanner(ctx: CanvasRenderingContext2D, m: Match): void {
+  const blink = Math.floor(m.frame / 20) % 2 === 0;
+  if (m.phase === 'kickoff') center(ctx, 'SAQUE', 140, '#f8b800', 3);
+  else if (m.phase === 'goal') {
+    center(ctx, 'GOL!', 60, blink ? '#f8f800' : '#f83800', 5);
+    center(ctx, m.teams[m.lastGoal ?? 0].name, 104, '#f8f8f8', 2);
+  } else if (m.phase === 'halftime') center(ctx, 'ENTRETIEMPO', 70, '#f8f8f8', 2);
+  else if (m.phase === 'end') {
+    center(ctx, 'FINAL', 50, '#f8b800', 4);
+    center(ctx, `${m.teams[0].short} ${m.score[0]} - ${m.score[1]} ${m.teams[1].short}`, 90, '#f8f8f8', 2);
+    if (blink) center(ctx, 'A PARA JUGAR OTRA VEZ', 124, '#f8f8f8', 1);
+  } else if (m.phase === 'restart' && m.restart && m.phaseTimer < 60) {
+    const t = { throw: 'LATERAL', goalkick: 'SAQUE DE ARCO', corner: 'CORNER' }[m.restart.kind];
+    center(ctx, t, 150, '#f8f8f8', 2);
+  }
+}
+
+function drawHud(ctx: CanvasRenderingContext2D, m: Match): void {
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, VIEW_H, VIEW_W, SCREEN_H - VIEW_H);
+  const box = (x: number, w: number) => {
+    ctx.fillStyle = HUD_BG;
+    ctx.fillRect(x, VIEW_H + 3, w, 58);
+    ctx.strokeStyle = HUD_LINE;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, VIEW_H + 3.5, w - 1, 57);
+  };
+  box(2, 86);
+  box(92, 72);
+  box(168, 86);
+  for (const t of [0, 1] as const) {
+    const x0 = t === 0 ? 6 : 172;
+    const info = m.teams[t];
+    drawText(ctx, info.name, x0, VIEW_H + 7, '#f8f8f8');
+    const cap = m.players.find((p) => p.team === t && p.captain)!;
+    ctx.fillStyle = KITS[info.shirt];
+    ctx.fillRect(x0, VIEW_H + 17, 20, 18);
+    ctx.drawImage(portrait(m, cap), x0 + 2, VIEW_H + 20);
+    ctx.strokeStyle = '#f8f8f8';
+    ctx.strokeRect(x0 + 0.5, VIEW_H + 17.5, 19, 17);
+    drawText(ctx, `${cap.name}`, x0 + 24, VIEW_H + 19, '#f8f8f8');
+    drawText(ctx, `MF ${cap.number}`, x0 + 24, VIEW_H + 28, '#58d8f8');
+    drawText(ctx, String(m.score[t]), x0 + 34, VIEW_H + 39, '#f8b800', 2);
+    const owner = m.ball.owner >= 0 ? m.players[m.ball.owner] : null;
+    if (owner && owner.team === t) drawText(ctx, owner.name, x0, VIEW_H + 53, '#f8f8f8');
+  }
+  // Reloj y minimapa.
+  const secs = clockSeconds(m);
+  const clock = m.phase === 'end' ? 'FIN' : `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  drawText(ctx, clock, 128 - Math.floor(textWidth(clock) / 2), VIEW_H + 7, '#f8f8f8');
+  drawText(ctx, m.half === 1 ? '1T' : '2T', 96, VIEW_H + 7, '#58d8f8');
+  const mx = 98;
+  const my = VIEW_H + 20;
+  const mw = 60;
+  const mh = 36;
+  ctx.fillStyle = '#e0a838';
+  ctx.fillRect(mx, my, mw, mh);
+  ctx.strokeStyle = '#f8f8f8';
+  ctx.strokeRect(mx + 0.5, my + 0.5, mw - 1, mh - 1);
+  ctx.beginPath();
+  ctx.moveTo(mx + mw / 2 + 0.5, my);
+  ctx.lineTo(mx + mw / 2 + 0.5, my + mh);
+  ctx.stroke();
+  const map = (x: number, y: number): [number, number] => [
+    mx + ((x - FIELD.goalL) / (FIELD.goalR - FIELD.goalL)) * mw,
+    my + ((y - FIELD.top) / (FIELD.bottom - FIELD.top)) * mh,
+  ];
+  for (const p of m.players) {
+    const [x, y] = map(p.x, p.y);
+    ctx.fillStyle = KITS[m.teams[p.team].shirt];
+    ctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2);
+  }
+  const [bx, by] = map(m.ball.x, m.ball.y);
+  ctx.fillStyle = Math.floor(m.frame / 8) % 2 ? '#f8f8f8' : '#000000';
+  ctx.fillRect(Math.round(bx) - 1, Math.round(by) - 1, 3, 3);
 }
