@@ -2,6 +2,7 @@
 // Parado es su dibujo tal cual; las demás poses (render/poses.ts) usan su cabeza con cuerpos en su estilo.
 import type { PoseKey } from './sprites';
 import { LAMINA, type LaminaSprite } from './lamina-data';
+import { POSES_DATA } from './lamina-poses-data';
 
 export type Img = HTMLCanvasElement;
 
@@ -15,8 +16,12 @@ function at(s: LaminaSprite, x: number, y: number): number {
   return s.px.charCodeAt(y * s.w + x) - 48;
 }
 
-/** Poses dibujadas por Lucas, si las hay (clave "equipo:puesto:pose", poses de POSE_KEYS). Vacío por ahora. */
-export const LAMINA_POSES: Record<string, LaminaSprite> = {};
+/** Poses dibujadas por Lucas (clave "equipo:puesto:pose", poses de POSE_KEYS). Hoy: Boca. */
+export const LAMINA_POSES: Record<string, LaminaSprite> = POSES_DATA;
+
+/** Poses cuyo dibujo ya trae la pelota a los pies o en las manos: el juego no dibuja la suya encima. */
+export const POSES_WITH_BALL = new Set(['onball', 'dribble', 'hold']);
+export const hasOwnPose = (teamId: string | undefined, pos: string, pose: string) => !!teamId && !!LAMINA_POSES[`${teamId}:${pos}:${pose}`];
 
 /**
  * Mientras una pose no tenga su dibujo, se muestra el dibujo parado de la lámina transformado:

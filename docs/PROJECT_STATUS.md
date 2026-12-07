@@ -1,10 +1,17 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.6.0 (todas las jugadas de Goal 3; poses a dibujar por Lucas)** · Actualizado: 6 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.6.1 (jugadas de Goal 3; Boca con sus movimientos dibujados)** · Actualizado: 6 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.6.1
+
+- **Boca ya tiene sus movimientos dibujados por Lucas** (plantilla de 36 poses que mandó el 7/12). `tools/poses_import.py` recorta cada pose, la lleva al tamaño del juego con la misma escala para todas (la plantilla vino suavizada y a escala no entera) y pasa cada píxel al color más parecido de la paleta de ese jugador en la lámina v0.9, así quedan nítidas y con sus colores. 135 poses cargadas en `src/render/lamina-poses-data.ts`. Revisión: [movimientos-boca-cargados.png](movimientos-boca-cargados.png).
+- Cuando el dibujo ya trae la pelota (sobre la pelota, gambeta, arquero con la pelota), el juego no dibuja otra encima.
+- Quedaron afuera por ahora: mareado y electrocutado (traen una pelota que en esa jugada no está) y "sobre un compañero" / "con un compañero encima" (las dos filas vinieron casi iguales y con pelota). En esas se sigue viendo el dibujo parado.
+- Para que Lucas corrija en su plantilla: Palermo (DEL) en correr 1 y 2, chilena y palomita aparece con pelo oscuro y camiseta blanca; el DEF y el ENG cambian de colores de camiseta en correr 2.
 
 ## Qué cambió en 0.6.0
 
@@ -58,7 +65,8 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 | Qué | Cómo |
 |---|---|
-| 54/54 pruebas automáticas | `npx vitest run` |
+| 55/55 pruebas automáticas | `npx vitest run` |
+| Las poses cargadas de Boca son poses del juego, de jugadores de la lámina y de tamaño razonable | `tests/render/poses.test.ts` |
 | Cada jugada nueva (cabezazo, chilena, tornado, palomita, gambeta, patada voladora, sobre la pelota, sobre un compañero, rodar, agachado, arquero, bronca, lateral) y que la IA las use | `tests/engine/moves.test.ts` |
 | 90 jugadores × 12 poses, con la cabeza entera en cada cuadro | `tests/render/poses.test.ts` |
 | 18 equipos de 5 con un arquero, una estrella y un puesto de cada uno; colores válidos; perfiles con la misma suma; los 9 clásicos juegan un minuto sin trabarse | `tests/engine/planteles.test.ts` |
@@ -103,7 +111,7 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 ## Pendiente
 
 1. Que Lucas juegue y diga si el balance, los especiales y los personajes se ven y se sienten bien.
-1b. Movimientos dibujados por Lucas con la plantilla (un archivo por equipo); se cargan tal cual.
+1b. Movimientos dibujados por Lucas para los otros 17 equipos (Boca ya está); corregir en Boca las poses señaladas en 0.6.1.
 2. Especiales, movimientos de equipo y canchas de los otros 16 equipos.
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.

@@ -5,7 +5,7 @@ import { drawField } from './field';
 import { drawText, textWidth } from './font';
 import { HAIRS, HUD_BG, HUD_LINE, KITS, SKINS } from './palette';
 import { type Camera, SCREEN_H, VIEW_H, VIEW_W, toScreen } from './project';
-import { laminaCanvas, laminaFace, laminaFor } from './lamina';
+import { hasOwnPose, laminaCanvas, laminaFace, laminaFor, POSES_WITH_BALL } from './lamina';
 import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, HEAD_Y, head, playerSprite, poseFor } from './sprites';
 import { PLAY_SPECIALS, STADIUMS } from '../engine/specials';
 
@@ -210,8 +210,11 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
     });
   }
   const [bx, by] = toScreen(camI, b.x, b.y, 0);
-  shadow(ctx, bx, by, 6);
-  items.push({
+  // Si el dibujo del que la tiene ya trae la pelota (sobre la pelota, gambeta, arquero), no se dibuja otra.
+  const holder = b.owner >= 0 ? m.players[b.owner] : null;
+  const hideBall = !!holder && POSES_WITH_BALL.has(holder.state) && hasOwnPose(m.teams[holder.team].id, holder.pos, holder.state);
+  if (!hideBall) shadow(ctx, bx, by, 6);
+  if (!hideBall) items.push({
     y: b.y + 0.5,
     draw: () => {
       const special = b.special !== '';

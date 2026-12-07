@@ -23,3 +23,21 @@ describe('movimientos de los jugadores de la lámina', () => {
     }
   });
 });
+
+import { LAMINA_POSES } from '../../src/render/lamina';
+import { POSE_KEYS } from '../../src/render/sprites';
+
+describe('poses dibujadas por Lucas (Boca)', () => {
+  it('cada pose cargada es una pose del juego, de un jugador de la lámina, y de tamaño razonable', () => {
+    const keys = Object.keys(LAMINA_POSES);
+    expect(keys.length).toBeGreaterThan(100);
+    for (const k of keys) {
+      const [team, pos, pose] = k.split(':');
+      expect(LAMINA[`${team}:${pos}`], k).toBeDefined();
+      expect((POSE_KEYS as readonly string[]).includes(pose), k).toBe(true);
+      const s = LAMINA_POSES[k];
+      expect(s.px.length, k).toBe(s.w * s.h);
+      expect(s.w <= 44 && s.h <= 44 && s.w >= 10 && s.h >= 10, `${k} ${s.w}×${s.h}`).toBe(true);
+    }
+  });
+});
