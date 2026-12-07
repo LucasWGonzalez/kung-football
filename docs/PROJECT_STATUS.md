@@ -9,7 +9,7 @@ Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/spe
 ## Qué cambió en 0.5.1
 
 - Lucas dijo que los cuerpos armados por código de la 0.5.0 se veían "muy rotos". Se sacaron del juego: en todas las poses se ve su dibujo de la lámina tal cual (al correr rebota un píxel; caído se ve girado 90° exactos, sin deformar). El código de `src/render/poses.ts` queda guardado pero no se usa.
-- Plantilla para que Lucas dibuje los movimientos: [plantilla-movimientos-boca.png](plantilla-movimientos-boca.png) (13 poses × 5 jugadores, 24×32 de pie y 32×24 acostados, mirando a la derecha, ampliado 4×). Cuando mande cada equipo dibujado, se carga píxel por píxel en `LAMINA_POSES` (`src/render/lamina.ts`) y reemplaza a su dibujo parado en esa pose.
+- Plantilla para que Lucas dibuje los movimientos: [plantilla-movimientos-boca.png](plantilla-movimientos-boca.png), con la **lista completa de Goal 3: 36 poses** en 8 grupos (moverse, saltos, pelota, defensa, golpes, pelota parada, arquero y festejos). Detalle y qué falta programar: [MOVIMIENTOS_JUGADORES.md](MOVIMIENTOS_JUGADORES.md). De pie 24×32, acostado 32×24, rodando 16×16, mirando a la derecha, ampliado 4×. Cuando mande cada equipo dibujado, se carga píxel por píxel en `LAMINA_POSES` (`src/render/lamina.ts`) y reemplaza a su dibujo parado en esa pose.
 
 ## Qué cambió en 0.5.0 (descartado en 0.5.1)
 
@@ -94,6 +94,6 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 2. Especiales, movimientos de equipo y canchas de los otros 16 equipos.
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.
-5. Más poses: cabezazo, chilena, festejo, atajada en el aire.
+5. Programar las jugadas de Goal 3 que faltan (ver [MOVIMIENTOS_JUGADORES.md](MOVIMIENTOS_JUGADORES.md)): cabezazo, chilena, palomita, tornado, gambeta, patada voladora, pararse sobre la pelota o sobre un compañero, rodar, salto y puñetazo del arquero, bronca.
 6. Clima.
 7. Medir lo que falta en la ROM: velocidades de pase y supertiros, reanudación al salir la pelota, IA del arquero.
