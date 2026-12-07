@@ -11,7 +11,7 @@ import {
   PICKUP_RANGE,
   RESTART_PAUSE,
 } from './constants';
-import { KICKOFF_LEFT, KICKOFF_RIGHT, KUNG_FC, RIVALES, type TeamDef } from './teams';
+import { KICKOFF_SPOTS, KUNG_FC, RIVALES, type TeamDef } from './teams';
 import { attachToOwner, newBall, ownerOf, stepBall } from './ball';
 import { stepBody } from './player';
 import { addCharge, isDown, isFree, knockDown, pass, passTarget, stealBall } from './actions';
@@ -37,6 +37,7 @@ function makePlayers(defs: [TeamDef, TeamDef]): Player[] {
         id: players.length,
         team: team as Team,
         role: r.role,
+        pos: r.pos,
         captain: !!r.captain,
         name: r.name,
         number: r.number,
@@ -108,16 +109,16 @@ export const captainOf = (m: Match, t: Team) => m.players.find((p) => p.team ===
 export function setupKickoff(m: Match, team: Team): void {
   for (const t of [0, 1] as Team[]) {
     const left = m.teams[t].attackDir > 0;
-    const spots = left ? KICKOFF_LEFT : KICKOFF_RIGHT;
-    teamPlayers(m, t).forEach((p, i) => {
-      let [x, y] = spots[i];
+    for (const p of teamPlayers(m, t)) {
+      let [x, y] = KICKOFF_SPOTS[p.pos];
+      if (!left) x = FIELD.width - x; // el equipo de la derecha, en espejo
       // El equipo que no saca espera fuera del círculo central.
-      if (t !== team && i === 0) x = left ? 440 : 600;
-      Object.assign(p, { x, y, z: 0, vx: 0, vy: 0, vz: 0, state: 'stand', timer: 0, running: false, cooldown: 0, withBallJump: false });
+      if (t !== team && Math.hypot(x - FIELD.cx, y - FIELD.cy) < 60) x = FIELD.cx + (left ? -72 : 72);
+      Object.assign(p, { x, y, z: 0, vx: 0, vy: 0, vz: 0, state: 'stand', timer: 0, running: false, cooldown: 0, withBallJump: false, quickReturn: 0 });
       p.fx = left ? 1 : -1;
       p.dirX = p.fx;
       p.dirY = 0;
-    });
+    }
   }
   m.ball = newBall();
   const kicker = captainOf(m, team);
@@ -175,7 +176,10 @@ export function step(m: Match, btn: Buttons = NO_BUTTONS): void {
       go = aEdge || bEdge;
     } else go = m.phaseTimer >= AI_KICKOFF_DELAY;
     if (go) {
-      const side = teamPlayers(m, m.kickoffTeam)[1];
+      // Pase al compañero más cercano, como el saque de Goal 3.
+      const side = teamPlayers(m, m.kickoffTeam)
+        .filter((q) => q.id !== kicker.id && q.role !== 'GK')
+        .sort((a, b) => dist(a.x, a.y, kicker.x, kicker.y) - dist(b.x, b.y, kicker.x, kicker.y))[0];
       kicker.dirX = (side.x - kicker.x) / (dist(side.x, side.y, kicker.x, kicker.y) || 1);
       kicker.dirY = (side.y - kicker.y) / (dist(side.x, side.y, kicker.x, kicker.y) || 1);
       pass(m, kicker, side);

@@ -1,10 +1,20 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.3.0 (primeros equipos parodia)** · Actualizado: 6 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.4.0 (fútbol 5 y los 18 equipos)** · Actualizado: 6 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.4.0
+
+- **Fútbol 5**: cada equipo tiene arquero (ARQ), defensor (DEF), volante (VOL), enganche (ENG) y delantero (DEL). El saque y las posiciones de la IA van por puesto; el que no saca espera fuera del círculo y el saque va al compañero más cercano.
+- **Los 18 equipos de la lámina**, con los 90 jugadores, su puesto y su estrella ([planteles](PLANTELES.md)). Se eligen en el menú. Las camisetas siguen los colores de cada club: rayas (Racing, San Lorenzo, Estudiantes, Talleres, Central, Banfield), mitades (Newell's), V (Vélez, Huracán), franja (Boca, Gimnasia, Platense, Argentinos) y banda (River).
+- **Personajes rediseñados**: cabezas con 9 peinados (se sumaron rulos, pelado y colita), bigote, barba, vincha, pelo rubio y canoso y cuatro tonos de piel. Cada jugador toma rasgos del jugador en que se inspira (por ejemplo, la melena con vincha del arquero de La Ribera, el pelado del enganche de Los Diablos, los rulos del Pelusa). Son dibujos propios, no retratos. Lámina de revisión: [planteles-lamina.png](planteles-lamina.png).
+- El panel muestra el puesto de la estrella (ENG, DEL…).
+- `?demo&home=newells&away=central` juega cualquier cruce IA contra IA.
+- Cambios de nombre: el DEL de Banfield es "Ervitti" y el de San Lorenzo "El Gringo" (El Matador es la estrella de Central). Kung FC tiene a "Zarpa" para no repetir "Garra".
+- Los 16 equipos nuevos usan por ahora el supertiro genérico; sus especiales y canchas vienen después.
 
 ## Qué cambió en 0.3.0
 
@@ -25,11 +35,13 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 | Qué | Cómo |
 |---|---|
-| 31/31 pruebas automáticas | `npx vitest run` |
+| 36/36 pruebas automáticas | `npx vitest run` |
+| 18 equipos de 5 con un arquero, una estrella y un puesto de cada uno; colores válidos; perfiles con la misma suma; los 9 clásicos juegan un minuto sin trabarse | `tests/engine/planteles.test.ts` |
+| Menú recorre los 18 equipos; Lepra–Arroyito en Chrome sin errores | Chrome sin interfaz y capturas |
 | Especiales, barra, pared, canchas y menú de 0.3.0 | `tests/engine/parodia.test.ts` |
 | Menú, partido La Ribera–Nuñez y demo sin errores de consola | Chrome sin interfaz y capturas |
 | Tipos y compilación | `npx tsc --noEmit -p .` y `npx vite build` |
-| Formación de saque medida (6 contra 6) y el saque espera al jugador | `tests/engine/match.test.ts` |
+| Formación de saque de fútbol 5 por puesto y el saque espera al jugador | `tests/engine/match.test.ts` |
 | Gol, pelota alta sobre el travesaño, lateral | `tests/engine/match.test.ts` |
 | Reloj de 2:00 por tiempo a 69 cuadros por segundo; entretiempo y final | `tests/engine/match.test.ts` |
 | Caminar 0,62 px/cuadro con respuesta en el primer cuadro; correr con doble toque | `tests/engine/controls.test.ts` |
@@ -55,7 +67,7 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 - Teléfono real: solo se probó la emulación táctil.
 - Sonido: programado, sin comprobar que suene.
 
-## Diseño del modo parodia (documentos; implementados La Ribera y Nuñez)
+## Diseño del modo parodia (18 planteles cargados; especiales completos en La Ribera y Nuñez)
 
 - [Canchas y clásicos](CANCHAS_Y_CLASICOS.md): 18 estadios parodia aprobados; 9 clásicos con versión de local y de visitante.
 - [Estrellas y especiales](ESTRELLAS_Y_ESPECIALES.md): una estrella por equipo con supertiro y especial (la pelota se transforma), movimiento de equipo y balance por puntos.
@@ -63,8 +75,8 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 ## Pendiente
 
-1. Que Lucas juegue La Ribera–Nuñez y diga si el balance y los especiales se sienten bien.
-2. Sumar los otros 16 equipos con sus estrellas, especiales y canchas.
+1. Que Lucas juegue y diga si el balance, los especiales y los nuevos personajes se ven y se sienten bien.
+2. Especiales, movimientos de equipo y canchas de los otros 16 equipos.
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.
 5. Más poses: cabezazo, chilena, festejo, atajada en el aire.

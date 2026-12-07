@@ -13,7 +13,7 @@ const params = new URLSearchParams(location.search);
 const DEMO = params.has('demo'); // IA contra IA
 const SPEED = Math.max(1, Number(params.get('speed')) || 1);
 const demoMatch = () =>
-  newMatch({ seed: Number(params.get('seed')) || Date.now() & 0xffff, humanTeam: null, home: TEAMS.ribera, away: TEAMS.nunez, stadium: params.get('stadium') ?? 'bombonchera' });
+  newMatch({ seed: Number(params.get('seed')) || Date.now() & 0xffff, humanTeam: null, home: TEAMS[params.get('home') ?? ''] ?? TEAMS.ribera, away: TEAMS[params.get('away') ?? ''] ?? TEAMS.nunez, stadium: params.get('stadium') ?? (params.has('home') ? 'neutral' : 'bombonchera') });
 const MAX_CATCHUP_MS = 100; // una pestaña en segundo plano no adelanta el partido de golpe
 
 function DPad() {

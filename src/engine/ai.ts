@@ -4,7 +4,7 @@ import { FIELD } from './constants';
 import { airKick, atJumpPeak, attackDir, goalXFor, isDown, jump, pass, passTarget, playSpecial, shoot, shoulder, slide } from './actions';
 import { landingPoint, ownerOf } from './ball';
 import { steer } from './player';
-import { HOME_LEFT } from './teams';
+import { HOME_SPOTS } from './teams';
 import { chance, clamp, dist, rand, sign } from './util';
 
 
@@ -25,8 +25,7 @@ export function nearest(m: Match, team: 0 | 1, x: number, y: number, skipCaptain
 }
 
 function home(m: Match, p: Player): { x: number; y: number } {
-  const slot = m.players.filter((q) => q.team === p.team).indexOf(p);
-  const [bx, by] = HOME_LEFT[slot] ?? [400, 192];
+  const [bx, by] = HOME_SPOTS[p.pos];
   const dir = attackDir(m, p);
   const baseX = dir > 0 ? bx : FIELD.width - bx;
   const b = m.ball;

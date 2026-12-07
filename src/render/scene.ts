@@ -272,7 +272,7 @@ function drawHud(ctx: CanvasRenderingContext2D, m: Match): void {
   box(92, 72);
   box(168, 86);
   for (const t of [0, 1] as const) {
-    const x0 = t === 0 ? 6 : 172;
+    const x0 = t === 0 ? 6 : 171;
     const info = m.teams[t];
     drawText(ctx, info.name, x0, VIEW_H + 7, '#f8f8f8');
     const cap = m.players.find((p) => p.team === t && p.captain)!;
@@ -281,8 +281,9 @@ function drawHud(ctx: CanvasRenderingContext2D, m: Match): void {
     ctx.drawImage(portrait(m, cap), x0 + 2, VIEW_H + 20);
     ctx.strokeStyle = '#f8f8f8';
     ctx.strokeRect(x0 + 0.5, VIEW_H + 17.5, 19, 17);
-    drawText(ctx, `${cap.name}`, x0 + 24, VIEW_H + 19, '#f8f8f8');
-    drawText(ctx, `MF ${cap.number}`, x0 + 24, VIEW_H + 28, '#58d8f8');
+    // Hasta 10 letras entran en el recuadro.
+    drawText(ctx, cap.name.slice(0, 10), x0 + 22, VIEW_H + 19, '#f8f8f8');
+    drawText(ctx, `${cap.pos} ${cap.number}`, x0 + 22, VIEW_H + 28, '#58d8f8');
     drawText(ctx, String(m.score[t]), x0 + 34, VIEW_H + 39, '#f8b800', 2);
     if (cap.play) {
       // Barra del especial de juego; parpadea cuando está llena.

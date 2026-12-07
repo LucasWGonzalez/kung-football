@@ -6,8 +6,8 @@ import { btn, run } from '../helpers';
 test('el saque usa la formación medida de Goal 3 y espera al jugador', () => {
   const m = newMatch();
   const left = m.players.filter((p) => p.team === 0).map((p) => [p.x, p.y]);
-  expect(left).toEqual([[500, 192], [500, 152], [500, 232], [304, 128], [304, 256], [160, 192]]);
-  expect(m.players.filter((p) => p.team === 0)).toHaveLength(6);
+  expect(left).toEqual([[500, 192], [500, 232], [420, 140], [304, 192], [160, 192]]);
+  expect(m.players.filter((p) => p.team === 0)).toHaveLength(5);
   expect(m.players.filter((p) => p.role === 'GK')).toHaveLength(2);
   run(m, 600);
   expect(m.phase).toBe('kickoff');

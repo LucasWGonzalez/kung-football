@@ -54,9 +54,13 @@ function blit(dst: Grid, src: Grid, ox: number, oy: number): void {
     }
 }
 
-export const HAIR_STYLES = 6;
+export const HAIR_STYLES = 9;
 
-/** Cabeza de 16×13 en tres cuartos, mirando a la derecha (dos ojos, cejas marcadas). */
+/**
+ * Cabeza de 16×13 en tres cuartos, mirando a la derecha. Dibujo propio: cara ancha,
+ * cejas gruesas y ojos grandes. Peinados: 0 parado, 1 jopo, 2 corto con raya, 3 rapado,
+ * 4 melena, 5 gorra, 6 rulos, 7 pelado, 8 colita. Extras: bigote, barba y vincha.
+ */
 export function head(look: Look, tilt = 0): Grid {
   const g = grid(16, 13);
   // Cara ancha y redondeada.
@@ -85,27 +89,51 @@ export function head(look: Look, tilt = 0): Grid {
     case 3: // rapado
       rect(g, 4, 1, 11, 2, H);
       break;
-    case 4: // melena
+    case 4: // melena hasta el cuello
       rect(g, 2, 1, 13, 3, H);
-      rect(g, 1, 2, 4, 11, H);
+      rect(g, 1, 2, 4, 12, H);
+      rect(g, 12, 2, 13, 4, H);
       break;
-    default: // gorra de arquero
+    case 5: // gorra de arquero
       rect(g, 2, 0, 13, 3, H);
       rect(g, 9, 3, 15, 4, H);
       break;
+    case 6: // rulos con volumen
+      rect(g, 1, 0, 14, 3, H);
+      rect(g, 0, 2, 4, 9, H);
+      for (const x of [1, 4, 7, 10, 13]) set(g, x, 0, C.NONE);
+      for (const y of [4, 7]) set(g, 0, y, C.NONE);
+      rect(g, 11, 3, 13, 4, H);
+      break;
+    case 7: // pelado: solo los costados
+      rect(g, 2, 4, 4, 8, H);
+      rect(g, 3, 3, 4, 3, H);
+      break;
+    default: // colita: corto arriba y largo atrás
+      rect(g, 3, 1, 12, 3, H);
+      rect(g, 1, 3, 4, 12, H);
+      break;
   }
-  // Cejas gruesas, ojos (el cercano más grande), nariz, boca y oreja.
+  if (look.band) rect(g, 2, 3, 13, 3, C.WHITE); // vincha
+  // Cejas gruesas, ojos (el cercano más grande), nariz y oreja.
   rect(g, 5, 5, 7, 5, C.LINE);
   rect(g, 9, 5, 12, 5, C.LINE);
-  set(g, 9, 4 + 0, get(g, 9, 4) === C.SKIN ? C.LINE : get(g, 9, 4));
+  set(g, 9, 4, get(g, 9, 4) === C.SKIN ? C.LINE : get(g, 9, 4));
   rect(g, 5, 6, 6, 7, C.WHITE);
   set(g, 6, 6 + tilt, C.LINE);
   set(g, 6, 7, C.LINE);
   rect(g, 9, 6, 11, 7, C.WHITE);
   rect(g, 11, 6 + tilt, 11, 7, C.LINE);
   set(g, 12, 8, C.LINE);
-  rect(g, 8, 10, 11, 10, C.LINE);
   set(g, 2, 6, C.LINE);
+  if (look.face === 'barba') {
+    rect(g, 3, 8, 12, 11, H);
+    rect(g, 4, 11, 11, 11, H);
+    rect(g, 7, 9, 11, 9, H);
+  }
+  if (look.face === 'bigote' || look.face === 'barba') rect(g, 8, 9, 12, 9, H);
+  // Boca.
+  rect(g, 8, 10, 11, 10, C.LINE);
   outline(g);
   return g;
 }
@@ -144,7 +172,7 @@ function arm(g: Grid, sx: number, sy: number, hx: number, hy: number): void {
 }
 
 /** Cuerpo de 16×32 (la cabeza se dibuja aparte) mirando a la derecha. */
-export type Pattern = 'plain' | 'band' | 'sash';
+export type Pattern = 'plain' | 'band' | 'sash' | 'stripes' | 'halves' | 'vee';
 
 export function body(poseName: string, pattern: Pattern = 'plain'): Grid {
   const p = POSES[poseName] ?? POSES.stand;
@@ -156,6 +184,13 @@ export function body(poseName: string, pattern: Pattern = 'plain'): Grid {
   rect(g, 3 + t, 12, 12 + t, 19, C.SHIRT); // torso
   if (pattern === 'band') rect(g, 3 + t, 15, 12 + t, 16, C.TRIM); // franja horizontal
   if (pattern === 'sash') bar(g, 4 + t, 13, 10 + t, 18, 2, C.TRIM); // banda diagonal
+  if (pattern === 'stripes') for (let x = 4 + t; x <= 12 + t; x += 3) rect(g, x, 12, x, 19, C.TRIM); // bastones
+  if (pattern === 'halves') rect(g, 8 + t, 12, 12 + t, 19, C.TRIM); // mitad y mitad
+  if (pattern === 'vee') {
+    // V en el pecho.
+    bar(g, 3 + t, 12, 7 + t, 16, 1, C.TRIM);
+    bar(g, 12 + t, 12, 8 + t, 16, 1, C.TRIM);
+  }
   rect(g, 6 + t, 12, 9 + t, 12, C.SKIN); // cuello
   rect(g, 3, 19, 12, hy + 1, C.SHORTS); // pantalón
   leg(g, hx + 1, hy, p.feet[1][0], p.feet[1][1]);

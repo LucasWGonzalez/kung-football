@@ -1,5 +1,5 @@
 import type { Buttons, Team } from '../engine/types';
-import { TEAMS, type TeamDef } from '../engine/teams';
+import { TEAMS, TEAM_ORDER, type TeamDef } from '../engine/teams';
 import { STADIUMS } from '../engine/specials';
 import type { MatchOptions } from '../engine/match';
 import { drawText, textWidth } from './font';
@@ -7,7 +7,7 @@ import { KITS } from './palette';
 import { SCREEN_H, VIEW_W } from './project';
 
 // Pantalla de elección: equipo propio, rival y cancha. Cruceta para elegir, A para jugar.
-const TEAM_IDS = ['ribera', 'nunez', 'kung', 'tigres'];
+const TEAM_IDS = TEAM_ORDER;
 const STADIUM_IDS = ['bombonchera', 'monumentazo', 'neutral'];
 
 export interface MenuState {

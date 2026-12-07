@@ -20,7 +20,12 @@ export interface Look {
   hair: number; // índice de peinado
   skin: number; // índice de tono de piel
   hairColor: number;
+  face?: 'bigote' | 'barba'; // vello facial
+  band?: boolean; // vincha
 }
+
+/** Puesto en fútbol 5. */
+export type Pos = 'ARQ' | 'DEF' | 'VOL' | 'ENG' | 'DEL';
 
 export interface Stats {
   power: number; // 0–1: fuerza de tiro y aguante
@@ -33,6 +38,7 @@ export interface Player {
   id: number;
   team: Team;
   role: Role;
+  pos: Pos;
   captain: boolean;
   name: string;
   number: number;
@@ -87,7 +93,7 @@ export interface TeamInfo {
   shirt: number; // índices de paleta
   shorts: number;
   gkShirt: number;
-  pattern?: 'plain' | 'band' | 'sash'; // franja horizontal o banda diagonal
+  pattern?: 'plain' | 'band' | 'sash' | 'stripes' | 'halves' | 'vee'; // dibujo de la camiseta
   trim?: number; // color de la franja o banda
   teamMove?: string; // movimiento de equipo (ver specials.ts)
   attackDir: 1 | -1;
