@@ -1,4 +1,4 @@
-// Sprites originales dibujados por código, en la escala de Goal 3 (16×32, cabeza grande).
+// Sprites originales dibujados por código (16×32): cabezones de perfil, en el estilo de la lámina de Lucas.
 // Cada sprite se arma con dos partes, como en la NES: cabeza (4 colores) y cuerpo (4 colores).
 // Índices: 0 transparente, 1 contorno, 2 piel, 3 pelo, 4 blanco, 5 camiseta, 6 pantalón.
 
@@ -56,84 +56,93 @@ function blit(dst: Grid, src: Grid, ox: number, oy: number): void {
 
 export const HAIR_STYLES = 9;
 
+/** Alto de la cabeza; el cuerpo arranca debajo (proporción cabezona de la lámina de Lucas). */
+export const HEAD_H = 15;
+
 /**
- * Cabeza de 16×13 en tres cuartos, mirando a la derecha. Dibujo propio: cara ancha,
- * cejas gruesas y ojos grandes. Peinados: 0 parado, 1 jopo, 2 corto con raya, 3 rapado,
- * 4 melena, 5 gorra, 6 rulos, 7 pelado, 8 colita. Extras: bigote, barba y vincha.
+ * Cabeza cabezona de 16×15 de perfil, mirando a la derecha, en el estilo de la lámina
+ * de Lucas: pelo con volumen atrás, ceja gruesa inclinada, un ojo, nariz y mentón marcados.
+ * Peinados: 0 parado, 1 jopo, 2 corto con raya, 3 rapado, 4 melena, 5 gorra, 6 rulos,
+ * 7 pelado, 8 colita. Extras: bigote, barba y vincha.
  */
 export function head(look: Look, tilt = 0): Grid {
-  const g = grid(16, 13);
-  // Cara ancha y redondeada.
-  rect(g, 4, 1, 11, 1, C.SKIN);
-  rect(g, 3, 2, 12, 2, C.SKIN);
-  rect(g, 2, 3, 13, 9, C.SKIN);
-  rect(g, 3, 10, 12, 10, C.SKIN);
-  rect(g, 4, 11, 11, 11, C.SKIN);
+  const g = grid(16, 15);
+  const S = C.SKIN;
   const H = C.HAIR;
-  switch (look.hair % HAIR_STYLES) {
-    case 0: // pelo parado
-      rect(g, 2, 1, 13, 3, H);
-      rect(g, 2, 3, 4, 6, H);
-      for (const x of [3, 6, 9, 12]) rect(g, x, 0, x + 1, 0, H);
+  // Cráneo y cara de perfil: frente recta, nariz y mandíbula hacia adelante.
+  rect(g, 4, 1, 11, 1, S);
+  rect(g, 3, 2, 12, 2, S);
+  rect(g, 2, 3, 13, 9, S);
+  rect(g, 14, 6, 14, 8, S); // nariz
+  rect(g, 3, 10, 14, 11, S); // mandíbula ancha
+  rect(g, 5, 12, 13, 12, S); // mentón
+  rect(g, 7, 13, 11, 13, S); // cuello
+  const style = look.hair % HAIR_STYLES;
+  // Pelo: casquete arriba y un poco atrás (la cara queda grande y despejada, como en la lámina).
+  switch (style) {
+    case 0: // parado en puntas
+      rect(g, 2, 1, 12, 3, H);
+      rect(g, 1, 3, 4, 7, H);
+      for (const [x, y] of [[2, 0], [5, 0], [8, 0], [11, 0], [13, 1], [0, 4], [0, 6]]) set(g, x, y, H);
+      rect(g, 9, 4, 11, 4, H);
       break;
     case 1: // jopo al frente
-      rect(g, 3, 0, 12, 3, H);
-      rect(g, 2, 2, 4, 7, H);
-      rect(g, 10, 3, 14, 4, H);
+      rect(g, 2, 0, 12, 3, H);
+      rect(g, 12, 1, 14, 3, H);
+      rect(g, 1, 3, 4, 7, H);
       break;
-    case 2: // corto con raya
-      rect(g, 3, 1, 12, 3, H);
-      rect(g, 2, 3, 3, 6, H);
-      set(g, 8, 1, C.SKIN);
+    case 2: // corto, peinado al costado
+      rect(g, 2, 1, 12, 3, H);
+      rect(g, 1, 3, 4, 7, H);
+      rect(g, 10, 4, 12, 4, H);
       break;
     case 3: // rapado
-      rect(g, 4, 1, 11, 2, H);
+      rect(g, 3, 1, 11, 2, H);
+      rect(g, 2, 3, 4, 5, H);
       break;
-    case 4: // melena hasta el cuello
-      rect(g, 2, 1, 13, 3, H);
-      rect(g, 1, 2, 4, 12, H);
-      rect(g, 12, 2, 13, 4, H);
+    case 4: // melena con puntas hasta la nuca
+      rect(g, 1, 0, 13, 3, H);
+      rect(g, 1, 3, 4, 10, H);
+      for (const [x, y] of [[0, 4], [0, 7], [0, 10], [2, 11], [14, 1]]) set(g, x, y, H);
+      rect(g, 10, 4, 12, 4, H);
       break;
     case 5: // gorra de arquero
-      rect(g, 2, 0, 13, 3, H);
+      rect(g, 2, 0, 12, 3, H);
       rect(g, 9, 3, 15, 4, H);
+      rect(g, 1, 3, 4, 6, H);
       break;
     case 6: // rulos con volumen
-      rect(g, 1, 0, 14, 3, H);
-      rect(g, 0, 2, 4, 9, H);
-      for (const x of [1, 4, 7, 10, 13]) set(g, x, 0, C.NONE);
-      for (const y of [4, 7]) set(g, 0, y, C.NONE);
-      rect(g, 11, 3, 13, 4, H);
+      rect(g, 0, 0, 14, 3, H);
+      rect(g, 0, 3, 5, 9, H);
+      for (const [x, y] of [[1, 0], [4, 0], [7, 0], [10, 0], [13, 0], [0, 5], [0, 8]]) set(g, x, y, C.NONE);
+      rect(g, 9, 4, 12, 4, H);
       break;
-    case 7: // pelado: solo los costados
-      rect(g, 2, 4, 4, 8, H);
-      rect(g, 3, 3, 4, 3, H);
+    case 7: // pelado: pelo solo atrás y a los costados
+      rect(g, 1, 4, 4, 8, H);
+      rect(g, 2, 3, 3, 3, H);
       break;
     default: // colita: corto arriba y largo atrás
-      rect(g, 3, 1, 12, 3, H);
-      rect(g, 1, 3, 4, 12, H);
+      rect(g, 2, 1, 12, 3, H);
+      rect(g, 0, 3, 4, 12, H);
       break;
   }
-  if (look.band) rect(g, 2, 3, 13, 3, C.WHITE); // vincha
-  // Cejas gruesas, ojos (el cercano más grande), nariz y oreja.
-  rect(g, 5, 5, 7, 5, C.LINE);
-  rect(g, 9, 5, 12, 5, C.LINE);
-  set(g, 9, 4, get(g, 9, 4) === C.SKIN ? C.LINE : get(g, 9, 4));
-  rect(g, 5, 6, 6, 7, C.WHITE);
-  set(g, 6, 6 + tilt, C.LINE);
-  set(g, 6, 7, C.LINE);
-  rect(g, 9, 6, 11, 7, C.WHITE);
-  rect(g, 11, 6 + tilt, 11, 7, C.LINE);
-  set(g, 12, 8, C.LINE);
-  set(g, 2, 6, C.LINE);
+  if (look.band) rect(g, 1, 3, 13, 4, C.WHITE); // vincha
+  // Oreja.
+  rect(g, 6, 7, 7, 8, S);
+  set(g, 6, 9, C.LINE);
+  // Ceja gruesa inclinada hacia la nariz (cara de pocos amigos).
+  rect(g, 8, 5, 10, 5, C.LINE);
+  rect(g, 10, 6, 13, 6, C.LINE);
+  // Un ojo grande mirando adelante.
+  rect(g, 10, 7, 12, 8, C.WHITE);
+  rect(g, 12, 7 + tilt, 12, 8, C.LINE);
   if (look.face === 'barba') {
-    rect(g, 3, 8, 12, 11, H);
-    rect(g, 4, 11, 11, 11, H);
-    rect(g, 7, 9, 11, 9, H);
+    rect(g, 6, 10, 13, 12, H);
+    rect(g, 7, 13, 11, 13, H);
   }
-  if (look.face === 'bigote' || look.face === 'barba') rect(g, 8, 9, 12, 9, H);
+  if (look.face === 'bigote' || look.face === 'barba') rect(g, 11, 9, 14, 9, H);
   // Boca.
-  rect(g, 8, 10, 11, 10, C.LINE);
+  rect(g, 12, 10, 13, 10, C.LINE);
   outline(g);
   return g;
 }
@@ -146,22 +155,24 @@ interface PoseDef {
   headY: number;
 }
 
+// Cuerpo bajo y encorvado con los puños adelante, como en la lámina.
 const POSES: Record<string, PoseDef> = {
-  stand: { hip: [7, 22], feet: [[3, 29], [9, 29]], hands: [[1, 19], [13, 19]], lean: 0, headY: 0 },
-  runA: { hip: [7, 22], feet: [[2, 27], [11, 29]], hands: [[11, 16], [3, 18]], lean: 1, headY: 1 },
-  runB: { hip: [7, 22], feet: [[6, 28], [8, 26]], hands: [[4, 19], [11, 19]], lean: 1, headY: 0 },
-  kick: { hip: [7, 22], feet: [[5, 29], [13, 22]], hands: [[2, 16], [12, 17]], lean: -1, headY: 0 },
-  jump: { hip: [7, 20], feet: [[4, 24], [10, 25]], hands: [[2, 11], [13, 11]], lean: 0, headY: 0 },
-  celebrate: { hip: [7, 22], feet: [[4, 29], [10, 29]], hands: [[2, 9], [13, 9]], lean: 0, headY: 0 },
-  tackle: { hip: [7, 22], feet: [[3, 29], [10, 29]], hands: [[8, 17], [14, 16]], lean: 2, headY: 2 },
-  hold: { hip: [7, 22], feet: [[5, 29], [9, 29]], hands: [[11, 16], [13, 16]], lean: 0, headY: 0 },
+  stand: { hip: [7, 27], feet: [[3, 30], [9, 30]], hands: [[1, 24], [14, 23]], lean: 0, headY: 0 },
+  runA: { hip: [7, 27], feet: [[1, 29], [11, 30]], hands: [[14, 22], [1, 25]], lean: 1, headY: 1 },
+  runB: { hip: [7, 27], feet: [[6, 30], [9, 29]], hands: [[2, 24], [14, 24]], lean: 1, headY: 0 },
+  kick: { hip: [7, 27], feet: [[5, 30], [13, 27]], hands: [[0, 21], [13, 22]], lean: -1, headY: 0 },
+  jump: { hip: [7, 26], feet: [[4, 29], [10, 29]], hands: [[0, 19], [15, 19]], lean: 0, headY: -1 },
+  celebrate: { hip: [7, 27], feet: [[4, 30], [10, 30]], hands: [[0, 17], [15, 17]], lean: 0, headY: 0 },
+  tackle: { hip: [7, 27], feet: [[2, 30], [10, 30]], hands: [[10, 23], [15, 23]], lean: 2, headY: 2 },
+  hold: { hip: [7, 27], feet: [[5, 30], [9, 30]], hands: [[12, 22], [14, 22]], lean: 0, headY: 0 },
 };
 
+/** Fila donde empieza la cabeza: la figura ocupa las 23 filas de abajo, con la cabeza en dos tercios. */
+export const HEAD_Y = 8;
+const BODY_TOP = HEAD_Y + HEAD_H - 2; // el cuerpo arranca bajo el mentón
+
 function leg(g: Grid, hx: number, hy: number, fx: number, fy: number): void {
-  const kx = (hx + fx) / 2 + 0.5;
-  const ky = (hy + fy) / 2;
-  bar(g, hx, hy, kx, ky, 3, C.SKIN);
-  bar(g, kx, ky, fx, fy - 1, 3, C.SHIRT); // medias
+  bar(g, hx, hy, fx, fy - 1, 3, C.SKIN);
   rect(g, Math.round(fx), Math.round(fy), Math.round(fx) + 3, Math.round(fy) + 1, C.LINE); // botín
 }
 
@@ -179,22 +190,23 @@ export function body(poseName: string, pattern: Pattern = 'plain'): Grid {
   const g = grid(16, 32);
   const [hx, hy] = p.hip;
   const t = p.lean;
+  const top = BODY_TOP;
   leg(g, hx - 3, hy, p.feet[0][0], p.feet[0][1]);
-  arm(g, 2 + t, 13, p.hands[0][0], p.hands[0][1]);
-  rect(g, 3 + t, 12, 12 + t, 19, C.SHIRT); // torso
-  if (pattern === 'band') rect(g, 3 + t, 15, 12 + t, 16, C.TRIM); // franja horizontal
-  if (pattern === 'sash') bar(g, 4 + t, 13, 10 + t, 18, 2, C.TRIM); // banda diagonal
-  if (pattern === 'stripes') for (let x = 4 + t; x <= 12 + t; x += 3) rect(g, x, 12, x, 19, C.TRIM); // bastones
-  if (pattern === 'halves') rect(g, 8 + t, 12, 12 + t, 19, C.TRIM); // mitad y mitad
+  arm(g, 3 + t, top + 1, p.hands[0][0], p.hands[0][1]);
+  rect(g, 2 + t, top, 13 + t, top + 4, C.SHIRT); // torso ancho y corto
+  const y0 = top;
+  const y1 = top + 4;
+  if (pattern === 'band') rect(g, 2 + t, y0 + 2, 13 + t, y0 + 3, C.TRIM); // franja horizontal
+  if (pattern === 'sash') bar(g, 3 + t, y0, 11 + t, y1 - 1, 2, C.TRIM); // banda diagonal
+  if (pattern === 'stripes') for (let x = 3 + t; x <= 13 + t; x += 3) rect(g, x, y0, x, y1, C.TRIM); // bastones
+  if (pattern === 'halves') rect(g, 8 + t, y0, 13 + t, y1, C.TRIM); // mitad y mitad
   if (pattern === 'vee') {
-    // V en el pecho.
-    bar(g, 3 + t, 12, 7 + t, 16, 1, C.TRIM);
-    bar(g, 12 + t, 12, 8 + t, 16, 1, C.TRIM);
+    bar(g, 3 + t, y0, 7 + t, y0 + 3, 1, C.TRIM);
+    bar(g, 12 + t, y0, 8 + t, y0 + 3, 1, C.TRIM);
   }
-  rect(g, 6 + t, 12, 9 + t, 12, C.SKIN); // cuello
-  rect(g, 3, 19, 12, hy + 1, C.SHORTS); // pantalón
   leg(g, hx + 1, hy, p.feet[1][0], p.feet[1][1]);
-  arm(g, 11 + t, 13, p.hands[1][0], p.hands[1][1]);
+  rect(g, 2 + t, y1 + 1, 13 + t, hy, C.SHORTS); // pantalón
+  arm(g, 12 + t, top + 1, p.hands[1][0], p.hands[1][1]);
   outline(g);
   return g;
 }
@@ -273,7 +285,7 @@ export function playerSprite(look: Look, pose: PoseKey, pattern: Pattern = 'plai
   const g = grid(16, 32);
   blit(g, body(pose, pattern), 0, 0);
   const lean = POSES[pose]?.lean ?? 0;
-  blit(g, head(look), lean > 0 ? 1 : 0, (POSES[pose]?.headY ?? 0));
+  blit(g, head(look), lean > 0 ? 1 : 0, HEAD_Y + (POSES[pose]?.headY ?? 0));
   return g;
 }
 

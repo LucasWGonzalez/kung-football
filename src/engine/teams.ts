@@ -113,16 +113,16 @@ function club(c: ClubSpec): TeamDef {
 // Colores de camiseta (índices de KITS en render/palette.ts):
 // 0 rojo, 1 blanco, 2 azul, 3 negro, 4 amarillo, 5 verde, 6 celeste, 7 grana, 8 granate, 9 marrón, 10 azul marino, 11 verde oscuro.
 
-// Planteles de la lámina de Lucas (docs/PLANTELES.md). Rasgos dibujados a partir del
-// jugador en que se inspira cada uno; caras y nombres de club son propios.
+// Planteles de la lámina de Lucas (docs/PLANTELES.md). El aspecto sigue su lámina: pelo negro
+// y piel clara para casi todos; Palermo rubio y cuatro pelados. Cada uno con su peinado.
 export const LA_RIBERA = club({
-  id: 'ribera', name: 'LA RIBERA', short: 'RIB', kit: { shirt: 10, shorts: 10, gk: 5, pattern: 'band', trim: 4 },
+  id: 'ribera', name: 'LA RIBERA', short: 'RIB', kit: { shirt: 10, shorts: 10, gk: 4, pattern: 'band', trim: 4 },
   adtv: [3, 3, 2, 4], teamMove: 'pared', aggression: 0.55, star: { special: 'reloj', play: 'cano' },
   rows: [
-    ['RIQUELMO', 'ENG', 10, 2, 2, 1], // J. Riquelme
-    ['LOCO GATO', 'ARQ', 1, 4, 0, 0, { band: true }], // H. Gatti
-    ['PATRON', 'DEF', 2, 3, 2, 3], // J. Bermúdez
-    ['BATTA', 'VOL', 5, 0, 0, 0], // S. Battaglia
+    ['RIQUELMO', 'ENG', 10, 4, 2, 0], // J. Riquelme
+    ['LOCO GATO', 'ARQ', 1, 2, 2, 0], // H. Gatti
+    ['PATRON', 'DEF', 2, 0, 2, 0], // J. Bermúdez
+    ['BATTA', 'VOL', 5, 6, 2, 0], // S. Battaglia
     ['PALERMO', 'DEL', 9, 1, 3, 0], // M. Palermo
   ],
 });
@@ -131,11 +131,11 @@ export const NUNEZ = club({
   id: 'nunez', name: 'NUÑEZ', short: 'NUÑ', kit: { shirt: 1, shorts: 3, gk: 4, pattern: 'sash', trim: 0 },
   adtv: [3, 2, 3, 4], teamMove: 'mediavuelta', aggression: 0.45, star: { special: 'banda', play: 'globito' },
   rows: [
-    ['LABRONA', 'DEL', 9, 2, 2, 0, { face: 'bigote' }], // A. Labruna
+    ['LABRONA', 'DEL', 9, 2, 2, 0], // A. Labruna
     ['DON AMADEO', 'ARQ', 1, 2, 2, 0], // A. Carrizo
-    ['KAISER', 'DEF', 6, 0, 0, 0], // D. Passarella
-    ['BETITO', 'VOL', 8, 4, 1, 0, { face: 'bigote' }], // N. Alonso
-    ['BURRITO', 'ENG', 10, 4, 2, 1], // A. Ortega
+    ['KAISER', 'DEF', 6, 0, 2, 0], // D. Passarella
+    ['BETITO', 'VOL', 8, 1, 2, 0], // N. Alonso
+    ['BURRITO', 'ENG', 10, 0, 2, 0], // A. Ortega
   ],
 });
 
@@ -143,23 +143,23 @@ export const LOS_DIABLOS = club({
   id: 'indep', name: 'LOS DIABLOS', short: 'DIA', kit: { shirt: 0, shorts: 10, gk: 3 },
   adtv: [3, 2, 4, 3], teamMove: 'contragolpe', aggression: 0.5, star: { special: 'canon' },
   rows: [
-    ['BOCHIN', 'ENG', 10, 7, 0, 0], // R. Bochini
+    ['BOCHIN', 'ENG', 10, 4, 2, 0], // R. Bochini
     ['SANTO', 'ARQ', 1, 2, 2, 0], // M. Santoro
-    ['TOLO', 'DEF', 2, 0, 2, 1], // R. Funes
-    ['PEPE', 'VOL', 7, 6, 0, 0], // J. Burruchaga
-    ['YAGUI', 'DEL', 9, 1, 2, 1, { face: 'bigote' }], // J. Yazalde
+    ['TOLO', 'DEF', 2, 0, 2, 0], // R. Funes
+    ['PEPE', 'VOL', 7, 0, 2, 0], // J. Burruchaga
+    ['YAGUI', 'DEL', 9, 7, 2, 0], // J. Yazalde
   ],
 });
 
 export const LA_ACADEMIA = club({
-  id: 'racing', name: 'LA ACADEMIA', short: 'ACA', kit: { shirt: 6, shorts: 3, gk: 5, pattern: 'stripes', trim: 1 },
+  id: 'racing', name: 'LA ACADEMIA', short: 'ACA', kit: { shirt: 6, shorts: 3, gk: 10, pattern: 'stripes', trim: 1 },
   adtv: [3, 3, 4, 2], teamMove: 'carrera', aggression: 0.5, star: { special: 'canon' },
   rows: [
-    ['MILOTA', 'ENG', 22, 3, 2, 0, { face: 'barba' }], // D. Milito
-    ['FILLOLITO', 'ARQ', 1, 6, 0, 0], // U. Fillol
-    ['PERFUMO', 'DEF', 2, 2, 2, 0], // R. Perfumo
-    ['MOSTAZA', 'VOL', 5, 0, 0, 0], // R. Merlo
-    ['LOCO CORBATA', 'DEL', 7, 2, 2, 2], // O. Corbatta
+    ['MILOTA', 'ENG', 22, 0, 2, 0], // D. Milito
+    ['FILLOLITO', 'ARQ', 1, 2, 2, 0], // U. Fillol
+    ['PERFUMO', 'DEF', 2, 0, 2, 0], // R. Perfumo
+    ['MOSTAZA', 'VOL', 5, 1, 2, 0], // R. Merlo
+    ['LOCO CORBATA', 'DEL', 7, 2, 2, 0], // O. Corbatta
   ],
 });
 
@@ -167,11 +167,11 @@ export const EL_CICLON = club({
   id: 'sanlorenzo', name: 'EL CICLON', short: 'CIC', kit: { shirt: 10, shorts: 1, gk: 4, pattern: 'stripes', trim: 7 },
   adtv: [2, 3, 3, 4], teamMove: 'primertoque', aggression: 0.5, star: { special: 'canon' },
   rows: [
-    ['SANFELIPE', 'ENG', 10, 2, 2, 0], // J. Sanfilippo
-    ['ROMULO', 'ARQ', 1, 0, 0, 0], // R. Monges
-    ['CACHO', 'DEF', 6, 6, 2, 0, { face: 'bigote' }], // O. Ruggeri
-    ['PIPO', 'VOL', 8, 0, 0, 1], // A. Gómez
-    ['EL GRINGO', 'DEL', 9, 1, 3, 0], // H. Scotta
+    ['SANFELIPE', 'ENG', 10, 6, 2, 0], // J. Sanfilippo
+    ['ROMULO', 'ARQ', 1, 2, 2, 0], // R. Monges
+    ['CACHO', 'DEF', 6, 0, 2, 0], // O. Ruggeri
+    ['PIPO', 'VOL', 8, 2, 2, 0], // A. Gómez
+    ['EL GRINGO', 'DEL', 9, 4, 2, 0], // H. Scotta
   ],
 });
 
@@ -179,23 +179,23 @@ export const EL_GLOBO = club({
   id: 'huracan', name: 'EL GLOBO', short: 'GLO', kit: { shirt: 1, shorts: 0, gk: 3, pattern: 'vee', trim: 0 },
   adtv: [3, 2, 3, 4], teamMove: 'pausa', aggression: 0.45, star: { special: 'canon' },
   rows: [
-    ['JAUSEMAN', 'ENG', 7, 4, 2, 1], // R. Houseman
-    ['DIDA', 'ARQ', 1, 0, 0, 0], // H. Baley
-    ['SPOSITO', 'DEF', 2, 2, 0, 0], // M. Spósito
-    ['BRINDISI', 'VOL', 10, 6, 0, 0, { face: 'bigote' }], // M. Brindisi
-    ['BALDOMERO', 'DEL', 9, 0, 2, 1], // D. Baldomero
+    ['JAUSEMAN', 'ENG', 7, 1, 2, 0], // R. Houseman
+    ['DIDA', 'ARQ', 1, 2, 2, 0], // H. Baley
+    ['SPOSITO', 'DEF', 2, 0, 2, 0], // M. Spósito
+    ['BRINDISI', 'VOL', 10, 0, 2, 0], // M. Brindisi
+    ['BALDOMERO', 'DEL', 9, 0, 2, 0], // D. Baldomero
   ],
 });
 
 export const PINCHAS = club({
-  id: 'estudiantes', name: 'PINCHAS', short: 'PIN', kit: { shirt: 0, shorts: 3, gk: 5, pattern: 'stripes', trim: 1 },
+  id: 'estudiantes', name: 'PINCHAS', short: 'PIN', kit: { shirt: 0, shorts: 3, gk: 3, pattern: 'stripes', trim: 1 },
   adtv: [2, 5, 2, 3], teamMove: 'presion', aggression: 0.7, star: { special: 'canon' },
   rows: [
-    ['LA BRUJA', 'ENG', 11, 7, 2, 1, { face: 'bigote' }], // J. R. Verón
-    ['POLETTI', 'ARQ', 1, 2, 2, 0], // A. Poletti
-    ['MANERA', 'DEF', 3, 0, 0, 0], // R. Malbernat
-    ['PACHAME', 'VOL', 5, 7, 0, 0], // C. Pachamé
-    ['VERON', 'DEL', 8, 3, 0, 0], // J. S. Verón
+    ['LA BRUJA', 'ENG', 11, 0, 2, 0], // J. R. Verón
+    ['POLETTI', 'ARQ', 1, 4, 2, 0], // A. Poletti
+    ['MANERA', 'DEF', 3, 1, 2, 0], // R. Malbernat
+    ['PACHAME', 'VOL', 5, 7, 2, 0], // C. Pachamé
+    ['VERON', 'DEL', 8, 2, 2, 0], // J. S. Verón
   ],
 });
 
@@ -203,11 +203,11 @@ export const EL_LOBO = club({
   id: 'gimnasia', name: 'EL LOBO', short: 'LOB', kit: { shirt: 1, shorts: 1, gk: 4, pattern: 'band', trim: 10 },
   adtv: [3, 3, 3, 3], teamMove: 'cambiofrente', aggression: 0.5, star: { special: 'canon' },
   rows: [
-    ['CHELOTTO', 'ENG', 7, 2, 2, 0], // G. Barros Schelotto
-    ['SESSA', 'ARQ', 1, 8, 0, 0], // O. Sessa
-    ['CHIROLA', 'DEF', 2, 0, 2, 1], // J. Durán
-    ['PUCHO', 'VOL', 5, 0, 0, 0], // P. Morant
-    ['LOBO VARGAS', 'DEL', 9, 6, 2, 1], // C. Vargas
+    ['CHELOTTO', 'ENG', 7, 0, 2, 0], // G. Barros Schelotto
+    ['SESSA', 'ARQ', 1, 4, 2, 0], // O. Sessa
+    ['CHIROLA', 'DEF', 2, 2, 2, 0], // J. Durán
+    ['PUCHO', 'VOL', 5, 1, 2, 0], // P. Morant
+    ['LOBO VARGAS', 'DEL', 9, 2, 2, 0], // C. Vargas
   ],
 });
 
@@ -215,11 +215,11 @@ export const EL_FORTIN = club({
   id: 'velez', name: 'EL FORTIN', short: 'FOR', kit: { shirt: 1, shorts: 2, gk: 0, pattern: 'vee', trim: 2 },
   adtv: [4, 3, 2, 3], teamMove: 'triangulo', aggression: 0.5, star: { special: 'canon' },
   rows: [
-    ['BIANCHI', 'ENG', 9, 2, 0, 0, { face: 'bigote' }], // C. Bianchi
-    ['CHILA', 'ARQ', 1, 3, 2, 1], // J. L. Chilavert
-    ['TROTTA', 'DEF', 2, 0, 0, 0], // R. Trotta
-    ['BASUALDO', 'VOL', 5, 8, 3, 0], // J. C. Basualdo
-    ['ASADITO', 'DEL', 11, 0, 2, 1], // O. Asad
+    ['BIANCHI', 'ENG', 9, 0, 2, 0], // C. Bianchi
+    ['CHILA', 'ARQ', 1, 4, 2, 0], // J. L. Chilavert
+    ['TROTTA', 'DEF', 2, 2, 2, 0], // R. Trotta
+    ['BASUALDO', 'VOL', 5, 3, 2, 0], // J. C. Basualdo
+    ['ASADITO', 'DEL', 11, 0, 2, 0], // O. Asad
   ],
 });
 
@@ -227,23 +227,23 @@ export const LA_LEPRA = club({
   id: 'newells', name: 'LA LEPRA', short: 'LEP', kit: { shirt: 0, shorts: 3, gk: 4, pattern: 'halves', trim: 3 },
   adtv: [3, 3, 4, 2], teamMove: 'presionalta', aggression: 0.6, star: { special: 'canon' },
   rows: [
-    ['LA FIERA', 'ENG', 11, 0, 0, 0], // M. Rodríguez
-    ['SCOPONI', 'ARQ', 1, 2, 0, 0], // N. Scoponi
-    ['POCHE', 'DEF', 6, 4, 0, 0], // M. Pochettino
-    ['BERNARDI', 'VOL', 5, 0, 1, 0], // L. Bernardi
-    ['TATA MARTINO', 'DEL', 10, 2, 2, 0], // G. Martino
+    ['LA FIERA', 'ENG', 11, 6, 2, 0], // M. Rodríguez
+    ['SCOPONI', 'ARQ', 1, 2, 2, 0], // N. Scoponi
+    ['POCHE', 'DEF', 6, 0, 2, 0], // M. Pochettino
+    ['BERNARDI', 'VOL', 5, 2, 2, 0], // L. Bernardi
+    ['TATA MARTINO', 'DEL', 10, 4, 2, 0], // G. Martino
   ],
 });
 
 export const ARROYITO = club({
-  id: 'central', name: 'ARROYITO', short: 'ARR', kit: { shirt: 2, shorts: 2, gk: 5, pattern: 'stripes', trim: 4 },
+  id: 'central', name: 'ARROYITO', short: 'ARR', kit: { shirt: 2, shorts: 2, gk: 4, pattern: 'stripes', trim: 4 },
   adtv: [4, 3, 3, 2], teamMove: 'remate', aggression: 0.55, star: { special: 'canon' },
   rows: [
-    ['EL MATADOR', 'ENG', 10, 4, 2, 0], // M. Kempes
-    ['ABBONDI', 'ARQ', 1, 3, 0, 0], // R. Abbondanzieri
-    ['CHIQUI', 'DEF', 2, 0, 2, 1], // J. R. Balbis
-    ['RUBEN', 'VOL', 5, 0, 0, 0], // R. Marchetti
-    ['PICHI', 'DEL', 9, 4, 2, 2], // O. Palma
+    ['EL MATADOR', 'ENG', 10, 0, 2, 0], // M. Kempes
+    ['ABBONDI', 'ARQ', 1, 2, 2, 0], // R. Abbondanzieri
+    ['CHIQUI', 'DEF', 2, 0, 2, 0], // J. R. Balbis
+    ['RUBEN', 'VOL', 5, 1, 2, 0], // R. Marchetti
+    ['PICHI', 'DEL', 9, 4, 2, 0], // O. Palma
   ],
 });
 
@@ -251,11 +251,11 @@ export const LA_PATERNAL = club({
   id: 'argentinos', name: 'LA PATERNAL', short: 'PAT', kit: { shirt: 0, shorts: 1, gk: 4, pattern: 'band', trim: 1 },
   adtv: [3, 2, 3, 4], teamMove: 'cano', aggression: 0.45, star: { special: 'canon' },
   rows: [
-    ['EL PELUSA', 'ENG', 10, 6, 2, 1], // D. Maradona
+    ['EL PELUSA', 'ENG', 10, 6, 2, 0], // D. Maradona
     ['CHALO', 'ARQ', 1, 2, 2, 0], // S. Marín
-    ['BORDI', 'DEF', 2, 0, 0, 0], // C. Bordón
-    ['COCCIA', 'VOL', 5, 2, 0, 0], // C. Coccia
-    ['BATISTA', 'DEL', 9, 6, 0, 0, { face: 'bigote' }], // L. Batista
+    ['BORDI', 'DEF', 2, 0, 2, 0], // C. Bordón
+    ['COCCIA', 'VOL', 5, 7, 2, 0], // C. Coccia
+    ['BATISTA', 'DEL', 9, 1, 2, 0], // L. Batista
   ],
 });
 
@@ -263,23 +263,23 @@ export const ALBIAZULES = club({
   id: 'talleres', name: 'ALBIAZULES', short: 'ALB', kit: { shirt: 10, shorts: 10, gk: 4, pattern: 'stripes', trim: 1 },
   adtv: [3, 3, 4, 2], teamMove: 'contrapresion', aggression: 0.55, star: { special: 'canon' },
   rows: [
-    ['WILLINGTON', 'ENG', 10, 2, 2, 0], // D. Willington
-    ['LA MURALLA', 'ARQ', 1, 3, 2, 0, { face: 'barba' }], // G. Herrera
-    ['GORDILLO', 'DEF', 2, 0, 0, 0], // J. Gandolfi
-    ['CUQUI', 'VOL', 5, 0, 0, 1], // D. Cuello
-    ['VALENCIA', 'DEL', 9, 4, 0, 0], // D. Valencia
+    ['WILLINGTON', 'ENG', 10, 4, 2, 0], // D. Willington
+    ['LA MURALLA', 'ARQ', 1, 2, 2, 0], // G. Herrera
+    ['GORDILLO', 'DEF', 2, 1, 2, 0], // J. Gandolfi
+    ['CUQUI', 'VOL', 5, 2, 2, 0], // D. Cuello
+    ['VALENCIA', 'DEL', 9, 0, 2, 0], // D. Valencia
   ],
 });
 
 export const LOS_PIRATAS = club({
-  id: 'belgrano', name: 'LOS PIRATAS', short: 'PIR', kit: { shirt: 6, shorts: 3, gk: 5 },
+  id: 'belgrano', name: 'LOS PIRATAS', short: 'PIR', kit: { shirt: 6, shorts: 3, gk: 4 },
   adtv: [3, 4, 2, 3], teamMove: 'pelotaparada', aggression: 0.55, star: { special: 'canon' },
   rows: [
-    ['LUIFA', 'ENG', 9, 7, 0, 0], // L. F. Artime
-    ['OLAVETO', 'ARQ', 1, 3, 2, 1], // J. C. Olave
-    ['SARRIA', 'DEF', 2, 0, 2, 1], // R. Sarría
-    ['TETE', 'VOL', 5, 0, 2, 1], // T. González
-    ['REINA', 'DEL', 11, 2, 0, 0], // L. Reina
+    ['LUIFA', 'ENG', 9, 0, 2, 0], // L. F. Artime
+    ['OLAVETO', 'ARQ', 1, 2, 2, 0], // J. C. Olave
+    ['SARRIA', 'DEF', 2, 1, 2, 0], // R. Sarría
+    ['TETE', 'VOL', 5, 0, 2, 0], // T. González
+    ['REINA', 'DEL', 11, 2, 2, 0], // L. Reina
   ],
 });
 
@@ -287,11 +287,11 @@ export const GRANATES = club({
   id: 'lanus', name: 'GRANATES', short: 'GRA', kit: { shirt: 8, shorts: 8, gk: 4 },
   adtv: [3, 3, 4, 2], teamMove: 'repliegue', aggression: 0.5, star: { special: 'canon' },
   rows: [
-    ['PEPE ARANA', 'DEL', 9, 3, 2, 1], // J. Sand
-    ['BOSSIO', 'ARQ', 1, 0, 0, 0], // C. Bossio
-    ['HOYOS', 'DEF', 2, 0, 2, 1], // C. Hoyos
-    ['LUNA', 'VOL', 5, 2, 0, 0], // D. Luna
-    ['KUDELCA', 'ENG', 10, 2, 3, 0], // F. Kudelka
+    ['PEPE ARANA', 'DEL', 9, 2, 2, 0], // J. Sand
+    ['BOSSIO', 'ARQ', 1, 2, 2, 0], // C. Bossio
+    ['HOYOS', 'DEF', 2, 0, 2, 0], // C. Hoyos
+    ['LUNA', 'VOL', 5, 1, 2, 0], // D. Luna
+    ['KUDELCA', 'ENG', 10, 7, 2, 0], // F. Kudelka
   ],
 });
 
@@ -299,11 +299,11 @@ export const EL_TALADRO = club({
   id: 'banfield', name: 'EL TALADRO', short: 'TAL', kit: { shirt: 11, shorts: 1, gk: 4, pattern: 'stripes', trim: 1 },
   adtv: [4, 3, 3, 2], teamMove: 'centros', aggression: 0.55, star: { special: 'canon' },
   rows: [
-    ['GARRA', 'ENG', 10, 3, 2, 0], // J. L. "Garrafa" Sánchez
-    ['ENRIQUE', 'ARQ', 1, 2, 0, 0], // E. Bologna
-    ['VITALE', 'DEF', 2, 0, 0, 0], // H. Vitale
-    ['BETO', 'VOL', 5, 0, 2, 1], // B. Búbalo
-    ['ERVITTI', 'DEL', 9, 1, 0, 0], // W. Erviti
+    ['GARRA', 'ENG', 10, 6, 2, 0], // J. L. "Garrafa" Sánchez
+    ['ENRIQUE', 'ARQ', 1, 2, 2, 0], // E. Bologna
+    ['VITALE', 'DEF', 2, 1, 2, 0], // H. Vitale
+    ['BETO', 'VOL', 5, 2, 2, 0], // B. Búbalo
+    ['ERVITTI', 'DEL', 9, 0, 2, 0], // W. Erviti
   ],
 });
 
@@ -311,23 +311,23 @@ export const CABALLITO = club({
   id: 'ferro', name: 'CABALLITO', short: 'CAB', kit: { shirt: 11, shorts: 1, gk: 4 },
   adtv: [2, 4, 3, 3], teamMove: 'presionbloque', aggression: 0.6, star: { special: 'canon' },
   rows: [
-    ['MARSICO', 'ENG', 10, 8, 0, 0], // A. Márcico
-    ['BARISIO', 'ARQ', 1, 0, 0, 0], // C. Barisio
-    ['AYALA', 'DEF', 2, 2, 2, 1], // J. Ayala
-    ['PATO', 'VOL', 5, 0, 0, 0], // P. Sosa
-    ['ARTIME JR', 'DEL', 9, 7, 0, 0], // J. C. Artime
+    ['MARSICO', 'ENG', 10, 6, 2, 0], // A. Márcico
+    ['BARISIO', 'ARQ', 1, 2, 2, 0], // C. Barisio
+    ['AYALA', 'DEF', 2, 0, 2, 0], // J. Ayala
+    ['PATO', 'VOL', 5, 1, 2, 0], // P. Sosa
+    ['ARTIME JR', 'DEL', 9, 0, 2, 0], // J. C. Artime
   ],
 });
 
 export const CALAMARES = club({
-  id: 'platense', name: 'CALAMARES', short: 'CAL', kit: { shirt: 1, shorts: 9, gk: 5, pattern: 'band', trim: 9 },
+  id: 'platense', name: 'CALAMARES', short: 'CAL', kit: { shirt: 1, shorts: 9, gk: 4, pattern: 'band', trim: 9 },
   adtv: [2, 4, 4, 2], teamMove: 'bloquebajo', aggression: 0.55, star: { special: 'canon' },
   rows: [
-    ['MAHER', 'ENG', 10, 0, 0, 0, { face: 'barba' }], // G. Mainero
-    ['COZZI', 'ARQ', 1, 2, 0, 0], // J. Cozzi
-    ['GOMEZ', 'DEF', 2, 0, 2, 1], // R. Gómez
-    ['COQUI', 'VOL', 5, 0, 0, 0], // A. Cinto
-    ['TABARES', 'DEL', 9, 2, 2, 1], // T. Tabares
+    ['MAHER', 'ENG', 10, 6, 2, 0], // G. Mainero
+    ['COZZI', 'ARQ', 1, 2, 2, 0], // J. Cozzi
+    ['GOMEZ', 'DEF', 2, 1, 2, 0], // R. Gómez
+    ['COQUI', 'VOL', 5, 0, 2, 0], // A. Cinto
+    ['TABARES', 'DEL', 9, 0, 2, 0], // T. Tabares
   ],
 });
 

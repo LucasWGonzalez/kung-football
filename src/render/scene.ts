@@ -5,7 +5,7 @@ import { drawField } from './field';
 import { drawText, textWidth } from './font';
 import { HAIRS, HUD_BG, HUD_LINE, KITS, SKINS } from './palette';
 import { type Camera, SCREEN_H, VIEW_H, VIEW_W, toScreen } from './project';
-import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, head, playerSprite, poseFor } from './sprites';
+import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, HEAD_Y, head, playerSprite, poseFor } from './sprites';
 import { PLAY_SPECIALS, STADIUMS } from '../engine/specials';
 
 type Img = HTMLCanvasElement;
@@ -192,7 +192,7 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
         const img = spriteFor(m, p, pose, flip);
         const top = sy - p.z - img.height;
         ctx.drawImage(img, Math.round(sx - img.width / 2), Math.round(top));
-        if (p.captain && m.teams[p.team].human) drawText(ctx, '1', Math.round(sx - 2), Math.round(top - 9), '#f8f8f8', 1, '#000000');
+        if (p.captain && m.teams[p.team].human) drawText(ctx, '1', Math.round(sx - 2), Math.round(top + HEAD_Y - 9), '#f8f8f8', 1, '#000000');
         if (p.state === 'dizzy') {
           // Estrellitas de mareo.
           const a = (m.frame / 5) % (Math.PI * 2);
