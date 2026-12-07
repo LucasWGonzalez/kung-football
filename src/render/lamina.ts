@@ -2,7 +2,6 @@
 // Parado es su dibujo tal cual; las demás poses (render/poses.ts) usan su cabeza con cuerpos en su estilo.
 import type { PoseKey } from './sprites';
 import { LAMINA, type LaminaSprite } from './lamina-data';
-import { buildPose, KITS_V09 } from './poses';
 
 export type Img = HTMLCanvasElement;
 
@@ -16,35 +15,34 @@ function at(s: LaminaSprite, x: number, y: number): number {
   return s.px.charCodeAt(y * s.w + x) - 48;
 }
 
+/** Poses dibujadas por Lucas, si las hay (clave "equipo:puesto:pose"). Vacío por ahora. */
+export const LAMINA_POSES: Record<string, LaminaSprite> = {};
+
 /**
- * Dibuja el jugador en una pose, mirando a la derecha (o espejado). Parado es el dibujo de la
- * lámina tal cual; las demás poses llevan su cabeza sobre un cuerpo dibujado en su estilo.
+ * Dibuja el jugador en una pose, mirando a la derecha (o espejado). Usa la pose dibujada por Lucas
+ * si existe; si no, su dibujo de la lámina tal cual: al correr rebota un píxel, caído se ve girado.
+ * (Los cuerpos armados por código de render/poses.ts quedaron fuera: Lucas dijo que se veían rotos.)
  */
-export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, teamId = '', gk = false): Img {
+export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, teamId = '', gk = false, key = ''): Img {
+  void gk;
+  void teamId;
+  const own = key ? LAMINA_POSES[`${key}:${pose}`] : undefined;
+  const src = own ?? s;
+  const lying = !own && (pose === 'slide' || pose === 'fall' || pose === 'down' || pose === 'dive');
+  const bob = !own && pose === 'runA' ? 1 : 0;
   const c = document.createElement('canvas');
   const ctx = c.getContext('2d')!;
-  const kit = KITS_V09[teamId];
-  if (pose === 'stand' || !kit) {
-    c.width = s.w;
-    c.height = s.h;
-    for (let y = 0; y < s.h; y++)
-      for (let x = 0; x < s.w; x++) {
-        const v = at(s, x, y);
-        if (!v) continue;
-        ctx.fillStyle = s.pal[v - 1];
-        ctx.fillRect(flip ? s.w - 1 - x : x, y, 1, 1);
-      }
-    return c;
-  }
-  const g = buildPose(s, pose, kit, gk);
-  c.width = g.w;
-  c.height = g.h;
-  for (let y = 0; y < g.h; y++)
-    for (let x = 0; x < g.w; x++) {
-      const col = g.px[y * g.w + x];
-      if (!col) continue;
-      ctx.fillStyle = col;
-      ctx.fillRect(flip ? g.w - 1 - x : x, y, 1, 1);
+  c.width = lying ? src.h : src.w;
+  c.height = lying ? src.w : src.h + 1;
+  for (let y = 0; y < src.h; y++)
+    for (let x = 0; x < src.w; x++) {
+      const v = at(src, x, y);
+      if (!v) continue;
+      ctx.fillStyle = src.pal[v - 1];
+      const fx = flip ? src.w - 1 - x : x;
+      // Caído: girado 90° exactos (sin deformar los píxeles), con la cabeza hacia atrás.
+      if (lying) ctx.fillRect(src.h - 1 - y, flip ? fx : src.w - 1 - fx, 1, 1);
+      else ctx.fillRect(fx, y + 1 - bob, 1, 1);
     }
   return c;
 }

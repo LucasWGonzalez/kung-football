@@ -1,12 +1,17 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.5.0 (fútbol 5, planteles v0.9 de Lucas con movimientos)** · Actualizado: 6 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.5.1 (fútbol 5, planteles v0.9 de Lucas; movimientos a dibujar por Lucas)** · Actualizado: 6 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
 
-## Qué cambió en 0.5.0
+## Qué cambió en 0.5.1
+
+- Lucas dijo que los cuerpos armados por código de la 0.5.0 se veían "muy rotos". Se sacaron del juego: en todas las poses se ve su dibujo de la lámina tal cual (al correr rebota un píxel; caído se ve girado 90° exactos, sin deformar). El código de `src/render/poses.ts` queda guardado pero no se usa.
+- Plantilla para que Lucas dibuje los movimientos: [plantilla-movimientos-boca.png](plantilla-movimientos-boca.png) (13 poses × 5 jugadores, 24×32 de pie y 32×24 acostados, mirando a la derecha, ampliado 4×). Cuando mande cada equipo dibujado, se carga píxel por píxel en `LAMINA_POSES` (`src/render/lamina.ts`) y reemplaza a su dibujo parado en esa pose.
+
+## Qué cambió en 0.5.0 (descartado en 0.5.1)
 
 - **Movimientos de todos los jugadores**: correr (dos cuadros), patear, saltar, cabezazo, festejar, embestir, arquero con la pelota, barrida, caída, en el piso y volada del arquero. Parado sigue siendo el dibujo de la lámina tal cual. En las demás poses va la cabeza de su dibujo, sin tocar, sobre un cuerpo dibujado con su estilo: contorno negro grueso, sombra abajo a la derecha, puños grandes, botines grises, la piel de cada jugador y la camiseta de cada club con su dibujo (rayas, franja, banda, mitades, V). Los arqueros van de naranja con guantes blancos. Código: `src/render/poses.ts`. Hoja de Boca: [movimientos-boca.png](movimientos-boca.png).
 - Prueba nueva: los 90 jugadores tienen todas las poses y la cabeza entra entera en cada cuadro.
@@ -85,7 +90,7 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 ## Pendiente
 
 1. Que Lucas juegue y diga si el balance, los especiales y los personajes se ven y se sienten bien.
-1b. Que Lucas revise la hoja de movimientos (Boca) y diga qué pose cambiar; si dibuja poses propias, se cargan en lugar de las nuestras.
+1b. Movimientos dibujados por Lucas con la plantilla (un archivo por equipo); se cargan tal cual.
 2. Especiales, movimientos de equipo y canchas de los otros 16 equipos.
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.

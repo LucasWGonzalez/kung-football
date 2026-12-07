@@ -42,7 +42,7 @@ function spriteFor(m: Match, p: Player, pose: PoseKey, flip: boolean): Img {
   let img = cache.get(key);
   if (!img) {
     const drawn = laminaFor(m.teams[p.team].id, p.pos);
-    if (drawn) img = laminaCanvas(drawn, pose, flip, m.teams[p.team].id, p.pos === 'ARQ');
+    if (drawn) img = laminaCanvas(drawn, pose, flip, m.teams[p.team].id, p.pos === 'ARQ', `${m.teams[p.team].id}:${p.pos}`);
     else {
       const pattern: Pattern = p.role === 'GK' ? 'plain' : (m.teams[p.team].pattern ?? 'plain');
       img = toCanvas(playerSprite(p.look, pose, pattern), playerColors(m, p), flip);
