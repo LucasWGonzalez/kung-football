@@ -1,5 +1,6 @@
 import type { Match, Player } from './types';
 import {
+  AIR_FRICTION,
   FALL_FRAMES,
   FIELD,
   JUMP_VZ,
@@ -18,9 +19,10 @@ import {
 } from './constants';
 import { ownerOf, release } from './ball';
 import { clamp, dist, rand } from './util';
+import { PLAY_SPECIALS, SUPER_SHOTS, chargeGain, peakWindow } from './specials';
 
 export const isFree = (p: Player) => p.state === 'stand' || p.state === 'run';
-export const isDown = (p: Player) => p.state === 'fall' || p.state === 'down';
+export const isDown = (p: Player) => p.state === 'fall' || p.state === 'down' || p.state === 'dizzy';
 export const attackDir = (m: Match, p: Player) => m.teams[p.team].attackDir;
 export const goalXFor = (m: Match, p: Player) => (attackDir(m, p) > 0 ? FIELD.goalR : FIELD.goalL);
 export const ownGoalX = (m: Match, p: Player) => (attackDir(m, p) > 0 ? FIELD.goalL : FIELD.goalR);
@@ -132,25 +134,96 @@ export function shoot(m: Match, p: Player, aim = 0, lob = false): boolean {
   return true;
 }
 
-/** Supertiro: la pelota sale brillando y derriba a quien toca. */
+/** Supertiro: la pelota se transforma, sale brillando y derriba a quien toca. */
 export function specialShot(m: Match, p: Player): void {
   const b = m.ball;
   const dir = attackDir(m, p);
+  const def = SUPER_SHOTS[p.special] ?? SUPER_SHOTS.canon;
   launch(m, p);
   const gx = goalXFor(m, p) + dir * 10;
-  const gy = FIELD.cy + (rand(m) - 0.5) * 36;
+  // La banda roja apunta afuera del palo y después corta hacia adentro.
+  const side = b.y < FIELD.cy ? -1 : 1;
+  const gy = def.id === 'banda' ? FIELD.cy + side * 70 : FIELD.cy + (rand(m) - 0.5) * 36;
   const d = Math.hypot(gx - b.x, gy - b.y) || 1;
-  const speed = SPECIAL_SPEED * (0.85 + 0.3 * p.stats.power);
+  const speed = SPECIAL_SPEED * (0.75 + 0.1 * def.power) * (0.85 + 0.3 * p.stats.power);
   b.vx = ((gx - b.x) / d) * speed;
   b.vy = ((gy - b.y) / d) * speed;
   b.z = Math.max(p.z + 10, 10);
   if (p.special === 'bomba') b.z = Math.max(b.z, 30);
   b.vz = 0;
-  b.special = p.special;
+  b.special = def.id;
+  b.form = def.form;
   b.flat = 1000; // ball.ts usa 1000 − flat como edad del supertiro
   b.noPickup = 20;
   p.fx = dir;
-  m.events.push({ type: 'shot', team: p.team, special: p.special });
+  m.events.push({ type: 'shot', team: p.team, special: def.id });
+}
+
+/** ¿Está en la ventana del punto más alto del salto? Depende de la facilidad del supertiro. */
+export function atJumpPeak(p: Player): boolean {
+  const def = SUPER_SHOTS[p.special] ?? SUPER_SHOTS.canon;
+  return Math.abs(p.vz) < peakWindow(def.ease);
+}
+
+/** Suma a la barra del especial de juego del equipo. */
+export function addCharge(m: Match, team: 0 | 1, amount: number): void {
+  const cap = m.players.find((q) => q.team === team && q.captain);
+  const def = cap ? PLAY_SPECIALS[cap.play] : undefined;
+  const k = def ? chargeGain(def.ease) : 1;
+  m.charge[team] = Math.min(100, m.charge[team] + amount * k);
+}
+
+/** Especial de juego de la estrella (barra llena, corriendo con la pelota). */
+export function playSpecial(m: Match, p: Player): boolean {
+  const def = PLAY_SPECIALS[p.play];
+  if (!def || m.charge[p.team] < 100 || ownerOf(m)?.id !== p.id || !p.running || p.z > 0) return false;
+  const b = m.ball;
+  const dir = attackDir(m, p);
+  if (def.id === 'cano') {
+    // Caño: la pelota se achica, pasa entre las piernas del rival y este queda girando.
+    const range = 16 + def.reach * 4;
+    let victim: Player | null = null;
+    for (const o of m.players) {
+      if (o.team === p.team || isDown(o) || o.role === 'GK') continue;
+      const ahead = (o.x - p.x) * (p.fx || dir);
+      if (ahead > 0 && ahead < range && Math.abs(o.y - p.y) < 12) victim = o;
+    }
+    launch(m, p);
+    // Pase corto a sí mismo: la pelota queda detrás del rival, a unos 60 px.
+    b.vx = (p.fx || dir) * 1.25;
+    b.vy = p.dirY * 0.4;
+    b.vz = 0;
+    b.noPickup = 0;
+    b.form = 'bolita';
+    b.formTimer = 30;
+    b.reserved = p.id;
+    b.reservedTimer = 40;
+    if (victim) {
+      victim.state = 'dizzy';
+      victim.timer = 30 + def.effect * 10;
+      victim.vx = victim.vy = 0;
+    }
+  } else if (def.id === 'globito') {
+    // Globito: globo altísimo que flota y cae detrás del arquero.
+    const gx = goalXFor(m, p) - dir * 4;
+    const dx = gx - b.x;
+    const maxRange = 120 + def.reach * 30;
+    const reachX = Math.sign(dx) * Math.min(Math.abs(dx), maxRange);
+    launch(m, p);
+    const g = 0.32 * 0.55;
+    const T = Math.max(30, Math.abs(reachX) / 2.6);
+    b.vz = (g * T) / 2;
+    // Compensa el rozamiento del aire para que caiga donde se apuntó.
+    b.vx = (reachX * (1 - AIR_FRICTION)) / (1 - Math.pow(AIR_FRICTION, T));
+    b.vy = (FIELD.cy - b.y) / T;
+    b.form = 'globo';
+    b.formTimer = Math.ceil(T) + 20;
+  } else return false;
+  m.charge[p.team] = 0;
+  p.state = 'kick';
+  p.timer = 10;
+  m.events.push({ type: 'shot', team: p.team, special: def.id });
+  return true;
 }
 
 export function lift(m: Match, p: Player): boolean {
@@ -183,7 +256,7 @@ export function jump(m: Match, p: Player): boolean {
 export function airKick(m: Match, p: Player): boolean {
   if (p.state !== 'jump') return false;
   const b = m.ball;
-  const atPeak = Math.abs(p.vz) < 0.55;
+  const atPeak = atJumpPeak(p);
   if (p.withBallJump && ownerOf(m)?.id === p.id) {
     p.withBallJump = false;
     if (atPeak) specialShot(m, p);

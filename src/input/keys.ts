@@ -49,10 +49,17 @@ export function readButtons(): Buttons {
 export function installKeyboard(onAny: () => void): () => void {
   const down = (e: KeyboardEvent) => {
     if (MAP[e.code] || e.code === 'Enter') e.preventDefault();
+    if (!held.has(e.code)) downAt.set(e.code, performance.now());
     held.add(e.code);
     onAny();
   };
-  const up = (e: KeyboardEvent) => held.delete(e.code);
+  const downAt = new Map<string, number>();
+  const up = (e: KeyboardEvent) => {
+    // Un toque muy corto igual dura unos cuadros, para que el juego lo vea.
+    const left = MIN_PRESS_MS - (performance.now() - (downAt.get(e.code) ?? 0));
+    if (left > 0) setTimeout(() => held.delete(e.code), left);
+    else held.delete(e.code);
+  };
   const blur = () => held.clear();
   window.addEventListener('keydown', down);
   window.addEventListener('keyup', up);

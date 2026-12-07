@@ -14,7 +14,8 @@ import {
 import { KICKOFF_LEFT, KICKOFF_RIGHT, KUNG_FC, RIVALES, type TeamDef } from './teams';
 import { attachToOwner, newBall, ownerOf, stepBall } from './ball';
 import { stepBody } from './player';
-import { isDown, isFree, knockDown, pass, passTarget, stealBall } from './actions';
+import { addCharge, isDown, isFree, knockDown, pass, passTarget, stealBall } from './actions';
+import { STADIUMS } from './specials';
 import { keeperThink } from './keeper';
 import { nearest, think } from './ai';
 import { humanControl } from './human';
@@ -25,6 +26,7 @@ export interface MatchOptions {
   away?: TeamDef;
   humanTeam?: Team | null; // null = IA contra IA
   seed?: number;
+  stadium?: string; // id de STADIUMS (por defecto, neutral)
 }
 
 function makePlayers(defs: [TeamDef, TeamDef]): Player[] {
@@ -41,6 +43,7 @@ function makePlayers(defs: [TeamDef, TeamDef]): Player[] {
         look: { ...r.look },
         stats: { ...r.stats },
         special: r.special,
+        play: r.play ?? '',
         x: 0,
         y: 0,
         z: 0,
@@ -58,6 +61,7 @@ function makePlayers(defs: [TeamDef, TeamDef]): Player[] {
         homeY: 0,
         aiTimer: 0,
         withBallJump: false,
+        quickReturn: 0,
       });
     });
   });
@@ -68,6 +72,11 @@ export function newMatch(opts: MatchOptions = {}): Match {
   const defs: [TeamDef, TeamDef] = [opts.home ?? KUNG_FC, opts.away ?? RIVALES];
   const human = opts.humanTeam === undefined ? 0 : opts.humanTeam;
   const teams = defs.map((d, i) => ({ ...d.info, attackDir: i === 0 ? 1 : -1, human: human === i })) as [TeamInfo, TeamInfo];
+  // La cancha: los laterales cambian según el estadio (la Bombonchera es más angosta).
+  const st = STADIUMS[opts.stadium ?? 'neutral'] ?? STADIUMS.neutral;
+  FIELD.top = st.top;
+  FIELD.bottom = st.bottom;
+  const homeIdx = st.owner ? defs.findIndex((d) => d.id === st.owner) : -1;
   const m: Match = {
     teams,
     players: makePlayers(defs),
@@ -84,6 +93,8 @@ export function newMatch(opts: MatchOptions = {}): Match {
     seed: opts.seed ?? 12345,
     events: [],
     order: null,
+    charge: [0, 0],
+    env: { stadium: st.id, home: homeIdx >= 0 ? (homeIdx as Team) : null, roll: st.roll, wind: 0, beat: 0 },
     input: { prev: { ...NO_BUTTONS }, lastTapDir: '', lastTapFrame: -99, running: false, aHeld: 0, bHeld: 0 },
   };
   setupKickoff(m, 0);
@@ -218,6 +229,7 @@ export function step(m: Match, btn: Buttons = NO_BUTTONS): void {
 
   // Juego en movimiento.
   m.clockFrames++;
+  updateEnv(m);
   if (m.order) {
     m.order.frames--;
     if (m.order.frames <= 0) m.order = null;
@@ -233,9 +245,16 @@ export function step(m: Match, btn: Buttons = NO_BUTTONS): void {
       if (ord && left === null) m.order = null;
     }
   }
+  applyStadium(m);
   for (const p of m.players) stepBody(p);
   if (m.ball.owner >= 0) attachToOwner(m);
   const res = stepBall(m);
+  for (const e of m.events) {
+    if (e.type === 'pass') addCharge(m, e.team, 10);
+    else if (e.type === 'shot' && !e.special) addCharge(m, e.team, 8);
+  }
+  const holder = ownerOf(m);
+  if (holder) addCharge(m, holder.team, 0.03);
   if (res.bounced) m.events.push({ type: 'bounce' });
   contacts(m);
 
@@ -257,6 +276,31 @@ export function step(m: Match, btn: Buttons = NO_BUTTONS): void {
   }
   if (res.out) startRestart(m, res.out);
   else if (m.clockFrames >= HALF_SECONDS * FRAMES_PER_CLOCK_SECOND && m.ball.flat === 0) endHalf(m);
+}
+
+/** Viento que cambia de a ratos y la cancha que "late". */
+function updateEnv(m: Match): void {
+  const st = STADIUMS[m.env.stadium] ?? STADIUMS.neutral;
+  m.env.wind = st.wind * Math.sin(m.frame / 700);
+  if (st.beatEvery && m.frame % st.beatEvery === 0) m.env.beat = 50;
+  if (m.env.beat > 0) {
+    m.env.beat--;
+    const b = m.ball;
+    if (b.owner < 0 && b.z === 0 && m.env.beat % 8 === 0) b.vy += (rand(m) - 0.5) * 0.5;
+  }
+}
+
+/** El visitante sufre completo el efecto de la cancha; el local casi no lo nota. */
+function applyStadium(m: Match): void {
+  const home = m.env.home;
+  for (const p of m.players) {
+    if (p.state !== 'run' || p.team === home) continue;
+    if (m.env.beat > 0) {
+      p.vx *= 0.85;
+      p.vy *= 0.85;
+    }
+    if (m.env.wind * p.vx < 0) p.vx *= 0.9;
+  }
 }
 
 function endHalf(m: Match): void {
@@ -338,12 +382,23 @@ function contacts(m: Match): void {
   for (const p of m.players) {
     if (isDown(p) || p.state === 'celebrate' || p.state === 'kick') continue;
     if (b.noPickup > 0 && p.id === b.lastKicker) continue;
+    if (b.reservedTimer > 0 && p.id !== b.reserved) continue;
     const reach = p.role === 'GK' ? (p.state === 'dive' ? 16 : 12) : PICKUP_RANGE;
     const d = dist(p.x, p.y, b.x, b.y);
     if (d > reach) continue;
     const top = p.z + (p.role === 'GK' ? (p.state === 'dive' ? 34 : 30) : 24);
     if (b.z > top || b.z + 4 < p.z) continue;
 
+    if (b.form === 'globo' && p.role === 'GK') {
+      // El globito cae detrás del arquero: lo ataja 4 de cada 10 veces.
+      if (rand(m) < 0.4) {
+        catchBall(m, p);
+        return;
+      }
+      b.noPickup = 20;
+      b.lastKicker = p.id;
+      continue;
+    }
     if (b.special) {
       // Supertiro: derriba a quien toca; el arquero puede atajarlo.
       if (p.role === 'GK' && rand(m) < 0.25 + p.stats.defense * 0.25) {
@@ -402,9 +457,23 @@ function contacts(m: Match): void {
       best = p;
     }
   }
+  if (best && best.role === 'GK') {
+    // El arquero siempre la toma con las manos y después la saca.
+    if (b.lastTouch !== best.team) addCharge(m, best.team, 15);
+    catchBall(m, best);
+    return;
+  }
   if (best) {
+    if (b.lastTouch !== best.team) addCharge(m, best.team, 15);
+    // Pared: el compañero devuelve al toque el pase del capitán que va corriendo.
+    const kicker = b.lastKicker >= 0 ? m.players[b.lastKicker] : null;
+    if (m.teams[best.team].teamMove === 'pared' && kicker && kicker.captain && kicker.team === best.team && kicker.running && !best.captain) {
+      best.quickReturn = 20;
+    }
     b.owner = best.id;
     b.lastTouch = best.team;
+    b.form = '';
+    b.reservedTimer = 0;
     b.flat = 0;
     b.special = '';
     best.state = best.state === 'jump' ? 'jump' : 'stand';

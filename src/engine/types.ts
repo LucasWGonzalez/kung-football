@@ -12,7 +12,8 @@ export type PState =
   | 'down'
   | 'dive'
   | 'hold'
-  | 'celebrate';
+  | 'celebrate'
+  | 'dizzy'; // mareado por un especial rival
 
 /** Rasgos visuales: se cambian sin tocar el motor. */
 export interface Look {
@@ -38,6 +39,7 @@ export interface Player {
   look: Look;
   stats: Stats;
   special: string; // id del supertiro
+  play: string; // id del especial de juego ('' si no tiene)
   x: number;
   y: number;
   z: number;
@@ -55,6 +57,7 @@ export interface Player {
   homeY: number;
   aiTimer: number; // demora de decisión de la IA
   withBallJump: boolean; // salta llevando la pelota (supertiro)
+  quickReturn: number; // pared: devuelve el pase al capitán mientras > 0
 }
 
 export interface Ball {
@@ -70,6 +73,10 @@ export interface Ball {
   lastTouch: Team;
   lastKicker: number;
   noPickup: number; // el último pateador no puede recogerla mientras > 0
+  form: string; // en qué se transformó la pelota ('' = pelota normal)
+  formTimer: number;
+  reserved: number; // solo este jugador puede tomarla mientras reservedTimer > 0
+  reservedTimer: number;
 }
 
 export type Phase = 'kickoff' | 'play' | 'goal' | 'halftime' | 'restart' | 'end';
@@ -80,6 +87,9 @@ export interface TeamInfo {
   shirt: number; // índices de paleta
   shorts: number;
   gkShirt: number;
+  pattern?: 'plain' | 'band' | 'sash'; // franja horizontal o banda diagonal
+  trim?: number; // color de la franja o banda
+  teamMove?: string; // movimiento de equipo (ver specials.ts)
   attackDir: 1 | -1;
   human: boolean;
   aggression: number; // 0–1
@@ -125,6 +135,17 @@ export interface Match {
   events: GameEvent[];
   input: InputState;
   order: Order | null; // orden del capitán humano a un compañero
+  charge: [number, number]; // barra del especial de juego de cada equipo (0–100)
+  env: Env;
+}
+
+/** Condiciones de la cancha del partido. */
+export interface Env {
+  stadium: string;
+  home: Team | null; // dueño de casa (null = neutral)
+  roll: number; // rozamiento de la pelota al rodar
+  wind: number; // empuje del viento en X (px/cuadro² sobre la pelota en el aire)
+  beat: number; // cuadros restantes de "la cancha late" (temblor)
 }
 
 /** Estado de los botones del jugador humano en este cuadro (mantenidos). */

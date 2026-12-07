@@ -1,10 +1,21 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.2.1 (base Goal 3)** · Actualizado: 30 de noviembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.3.0 (primeros equipos parodia)** · Actualizado: 6 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.3.0
+
+- Pantalla de elección: tu equipo, rival y cancha. El dueño de la cancha juega de local.
+- Primeros dos equipos parodia: **LA RIBERA** (azul con franja oro) y **NUÑEZ** (blanco con banda roja). Nombres de barrio; se cambian en `src/engine/teams.ts`.
+- Estrellas con su supertiro (la pelota se transforma): **Riquelmo** con *Reloj de arena* (la pelota queda quieta en el aire y sale disparada) y **Labrona** con *Banda roja* (abre hacia afuera del palo y corta en diagonal).
+- Especiales de juego con barra que se llena con pases, quites y tiros: **Caño** (la pelota se achica, pasa entre las piernas y el rival queda mareado) y **Globito** (globo altísimo que flota y cae sobre el arco; el arquero lo ataja 4 de cada 10). Se activan corriendo con la pelota y la barra llena: Caño con A, Globito con B.
+- Movimientos de equipo: **Pared rápida** (La Ribera: el compañero devuelve al toque el pase del capitán que corre) y **Media vuelta** (Nuñez: los compañeros deciden y pasan más rápido).
+- Canchas: **La Bombonchera** (más angosta; cada 9 s "late": la imagen tiembla, la pelota pica raro y el visitante corre más lento) y **El Monumentazo** (la pelota rueda más; viento del río que cambia y frena al visitante que corre en contra).
+- Arreglado: el arquero que recogía una pelota lenta del piso se quedaba con ella para siempre.
+- Camisetas con franja o banda: el cuerpo usa 5 colores (en la NES serían dos subpaletas).
 
 ## Qué cambió en 0.2.0
 
@@ -14,7 +25,9 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 | Qué | Cómo |
 |---|---|
-| 19/19 pruebas automáticas | `npx vitest run` |
+| 31/31 pruebas automáticas | `npx vitest run` |
+| Especiales, barra, pared, canchas y menú de 0.3.0 | `tests/engine/parodia.test.ts` |
+| Menú, partido La Ribera–Nuñez y demo sin errores de consola | Chrome sin interfaz y capturas |
 | Tipos y compilación | `npx tsc --noEmit -p .` y `npx vite build` |
 | Formación de saque medida (6 contra 6) y el saque espera al jugador | `tests/engine/match.test.ts` |
 | Gol, pelota alta sobre el travesaño, lateral | `tests/engine/match.test.ts` |
@@ -33,7 +46,8 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 - Teclado: flechas (doble toque = correr), X = A, Z = B, Espacio = A+B, P = pausa.
 - Con pelota: A pasa, B tira (B con solo arriba/abajo = globo). Corriendo con pelota, A+B salta llevándola; B en el punto más alto = supertiro.
 - Sin pelota: si un rival la tiene, A = barrida y B = embestida (si está lejos, se lo ordena a un compañero). Si la tiene un compañero, A le pide el pase y B le ordena tirar.
-- `?demo` en la dirección: partido IA contra IA. `?speed=4` lo acelera.
+- Especial de juego: con la barra llena (parpadea en el panel), correr con la pelota y apretar A o B según el especial.
+- `?demo` en la dirección: La Ribera–Nuñez IA contra IA. `?speed=4` lo acelera; `&stadium=monumentazo` cambia la cancha.
 
 ## Implementado, no verificado
 
@@ -49,8 +63,10 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 ## Pendiente
 
-1. Que Lucas juegue y anote lo que se siente distinto de Goal 3.
-2. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.
-3. Más poses: cabezazo, chilena, festejo, atajada en el aire.
-4. Clima, menú de equipos y modo parodia con equipos argentinos.
-5. Medir lo que falta en la ROM: velocidades de pase y supertiros, reanudación al salir la pelota, IA del arquero.
+1. Que Lucas juegue La Ribera–Nuñez y diga si el balance y los especiales se sienten bien.
+2. Sumar los otros 16 equipos con sus estrellas, especiales y canchas.
+3. Clásicos con presentación propia.
+4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.
+5. Más poses: cabezazo, chilena, festejo, atajada en el aire.
+6. Clima.
+7. Medir lo que falta en la ROM: velocidades de pase y supertiros, reanudación al salir la pelota, IA del arquero.

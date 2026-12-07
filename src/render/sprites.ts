@@ -10,7 +10,7 @@ export interface Grid {
   px: Uint8Array;
 }
 
-export const C = { NONE: 0, LINE: 1, SKIN: 2, HAIR: 3, WHITE: 4, SHIRT: 5, SHORTS: 6 } as const;
+export const C = { NONE: 0, LINE: 1, SKIN: 2, HAIR: 3, WHITE: 4, SHIRT: 5, SHORTS: 6, TRIM: 7 } as const;
 
 function grid(w: number, h: number): Grid {
   return { w, h, px: new Uint8Array(w * h) };
@@ -144,7 +144,9 @@ function arm(g: Grid, sx: number, sy: number, hx: number, hy: number): void {
 }
 
 /** Cuerpo de 16×32 (la cabeza se dibuja aparte) mirando a la derecha. */
-export function body(poseName: string): Grid {
+export type Pattern = 'plain' | 'band' | 'sash';
+
+export function body(poseName: string, pattern: Pattern = 'plain'): Grid {
   const p = POSES[poseName] ?? POSES.stand;
   const g = grid(16, 32);
   const [hx, hy] = p.hip;
@@ -152,6 +154,8 @@ export function body(poseName: string): Grid {
   leg(g, hx - 3, hy, p.feet[0][0], p.feet[0][1]);
   arm(g, 2 + t, 13, p.hands[0][0], p.hands[0][1]);
   rect(g, 3 + t, 12, 12 + t, 19, C.SHIRT); // torso
+  if (pattern === 'band') rect(g, 3 + t, 15, 12 + t, 16, C.TRIM); // franja horizontal
+  if (pattern === 'sash') bar(g, 4 + t, 13, 10 + t, 18, 2, C.TRIM); // banda diagonal
   rect(g, 6 + t, 12, 9 + t, 12, C.SKIN); // cuello
   rect(g, 3, 19, 12, hy + 1, C.SHORTS); // pantalón
   leg(g, hx + 1, hy, p.feet[1][0], p.feet[1][1]);
@@ -223,14 +227,16 @@ export function poseFor(state: PState, moving: boolean, frame: number, running: 
       return 'down';
     case 'dive':
       return 'dive';
+    case 'dizzy':
+      return 'stand'; // el render lo hace girar
   }
 }
 
 /** Sprite completo de un jugador para una pose (mirando a la derecha). */
-export function playerSprite(look: Look, pose: PoseKey): Grid {
+export function playerSprite(look: Look, pose: PoseKey, pattern: Pattern = 'plain'): Grid {
   if (pose === 'slide' || pose === 'fall' || pose === 'down' || pose === 'dive') return lying(pose, look);
   const g = grid(16, 32);
-  blit(g, body(pose), 0, 0);
+  blit(g, body(pose, pattern), 0, 0);
   const lean = POSES[pose]?.lean ?? 0;
   blit(g, head(look), lean > 0 ? 1 : 0, (POSES[pose]?.headY ?? 0));
   return g;
@@ -243,5 +249,54 @@ export function ballSprite(phase: number): Grid {
   rect(g, 0, 1, 7, 6, C.WHITE);
   const spots = phase % 2 ? [[2, 2], [5, 4], [2, 5]] : [[4, 1], [1, 4], [5, 5]];
   for (const [x, y] of spots) rect(g, x, y, x + 1, y + 1, C.LINE);
+  return g;
+}
+
+/**
+ * La pelota transformada por un especial. Colores: LINE contorno, WHITE claro,
+ * SHIRT color principal, TRIM color secundario (los pone la escena).
+ */
+export function formSprite(form: string, phase: number): Grid {
+  let g: Grid;
+  switch (form) {
+    case 'reloj': {
+      // Reloj de arena con la arena cayendo.
+      g = grid(10, 12);
+      rect(g, 0, 0, 9, 1, C.SHIRT);
+      rect(g, 0, 10, 9, 11, C.SHIRT);
+      for (let y = 2; y <= 9; y++) {
+        const w = Math.abs(y - 5.5) - 0.5;
+        rect(g, Math.round(4.5 - w), y, Math.round(4.5 + w), y, C.WHITE);
+      }
+      rect(g, 3, 8 - (phase % 2), 6, 9, C.TRIM);
+      set(g, 4 + (phase % 2), 5, C.TRIM);
+      break;
+    }
+    case 'banda':
+      // Banda roja diagonal que flamea.
+      g = grid(14, 8);
+      bar(g, 0, 6 - (phase % 2), 12, 0 + (phase % 2), 2, C.TRIM);
+      rect(g, 5, 2, 8, 5, C.WHITE);
+      break;
+    case 'bolita':
+      g = grid(4, 4);
+      rect(g, 0, 0, 3, 3, C.WHITE);
+      set(g, 1 + (phase % 2), 1, C.LINE);
+      break;
+    case 'globo':
+      // Globo aerostático con canasta.
+      g = grid(10, 14);
+      rect(g, 2, 0, 7, 0, C.SHIRT);
+      rect(g, 1, 1, 8, 6, C.SHIRT);
+      rect(g, 2, 7, 7, 7, C.SHIRT);
+      rect(g, 3 + (phase % 2), 1, 4 + (phase % 2), 6, C.WHITE);
+      rect(g, 3, 8, 3, 10, C.LINE);
+      rect(g, 6, 8, 6, 10, C.LINE);
+      rect(g, 3, 11, 6, 13, C.TRIM);
+      break;
+    default:
+      return ballSprite(phase);
+  }
+  outline(g);
   return g;
 }

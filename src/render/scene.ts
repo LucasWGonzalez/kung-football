@@ -5,7 +5,8 @@ import { drawField } from './field';
 import { drawText, textWidth } from './font';
 import { HAIRS, HUD_BG, HUD_LINE, KITS, SKINS } from './palette';
 import { type Camera, SCREEN_H, VIEW_H, VIEW_W, toScreen } from './project';
-import { type Grid, type PoseKey, ballSprite, head, playerSprite, poseFor } from './sprites';
+import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, head, playerSprite, poseFor } from './sprites';
+import { PLAY_SPECIALS, STADIUMS } from '../engine/specials';
 
 type Img = HTMLCanvasElement;
 
@@ -31,14 +32,16 @@ function playerColors(m: Match, p: Player): (string | null)[] {
   const shirt = p.role === 'GK' ? KITS[t.gkShirt] : KITS[t.shirt];
   const shorts = KITS[t.shorts];
   const hair = p.look.hair === 5 ? shirt : HAIRS[p.look.hairColor % HAIRS.length];
-  return [null, '#000000', SKINS[p.look.skin % SKINS.length], hair, '#f8f8f8', shirt, shorts];
+  const trim = KITS[t.trim ?? t.shirt];
+  return [null, '#000000', SKINS[p.look.skin % SKINS.length], hair, '#f8f8f8', shirt, shorts, trim];
 }
 
 function spriteFor(m: Match, p: Player, pose: PoseKey, flip: boolean): Img {
   const key = `${p.team}:${p.id}:${pose}:${flip ? 1 : 0}`;
   let img = cache.get(key);
   if (!img) {
-    img = toCanvas(playerSprite(p.look, pose), playerColors(m, p), flip);
+    const pattern: Pattern = p.role === 'GK' ? 'plain' : (m.teams[p.team].pattern ?? 'plain');
+    img = toCanvas(playerSprite(p.look, pose, pattern), playerColors(m, p), flip);
     cache.set(key, img);
   }
   return img;
@@ -60,6 +63,25 @@ function portrait(m: Match, p: Player): Img {
   let img = cache.get(key);
   if (!img) {
     img = toCanvas(head(p.look), playerColors(m, p), false);
+    cache.set(key, img);
+  }
+  return img;
+}
+
+// Colores de cada transformación: [contorno, claro, principal, secundario].
+const FORM_COLORS: Record<string, [string, string, string, string]> = {
+  reloj: ['#000000', '#bcf0fc', '#a85818', '#f8b800'],
+  banda: ['#000000', '#f8f8f8', '#e40028', '#e40028'],
+  bolita: ['#000000', '#f8f8f8', '#f8f8f8', '#f8f8f8'],
+  globo: ['#000000', '#f8f8f8', '#e40028', '#a85818'],
+};
+
+function formImg(form: string, phase: number): Img {
+  const key = `form:${form}:${phase}`;
+  let img = cache.get(key);
+  if (!img) {
+    const [line, light, main, second] = FORM_COLORS[form] ?? FORM_COLORS.bolita;
+    img = toCanvas(formSprite(form, phase), [null, line, null, null, light, main, null, second], false);
     cache.set(key, img);
   }
   return img;
@@ -141,7 +163,9 @@ function shadow(ctx: CanvasRenderingContext2D, x: number, y: number, w: number):
 export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera): void {
   ctx.imageSmoothingEnabled = false;
   if (!fieldImage) fieldImage = ctx.createImageData(VIEW_W, VIEW_H);
-  const camI = { x: Math.round(cam.x), y: Math.round(cam.y) };
+  // La Bombonchera "late": la imagen tiembla.
+  const shake = m.env.beat > 0 ? (m.frame % 4 < 2 ? 1 : -1) : 0;
+  const camI = { x: Math.round(cam.x), y: Math.round(cam.y) + shake };
   drawField(fieldImage.data, camI);
   ctx.putImageData(fieldImage, 0, 0);
   ctx.save();
@@ -160,7 +184,8 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
     shadow(ctx, sx, sy, 12);
     const moving = Math.abs(p.vx) + Math.abs(p.vy) > 0.05;
     const pose = poseFor(p.state, moving, m.frame + p.id * 3, p.running);
-    const flip = p.fx < 0;
+    const spin = p.state === 'dizzy' && Math.floor(m.frame / 6) % 2 === 1;
+    const flip = spin ? p.fx > 0 : p.fx < 0;
     items.push({
       y: p.y,
       draw: () => {
@@ -168,6 +193,12 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
         const top = sy - p.z - img.height;
         ctx.drawImage(img, Math.round(sx - img.width / 2), Math.round(top));
         if (p.captain && m.teams[p.team].human) drawText(ctx, '1', Math.round(sx - 2), Math.round(top - 9), '#f8f8f8', 1, '#000000');
+        if (p.state === 'dizzy') {
+          // Estrellitas de mareo.
+          const a = (m.frame / 5) % (Math.PI * 2);
+          ctx.fillStyle = '#f8f800';
+          for (let k = 0; k < 3; k++) ctx.fillRect(Math.round(sx + Math.cos(a + k * 2.1) * 7), Math.round(top - 2 + Math.sin(a + k * 2.1) * 2), 2, 2);
+        }
       },
     });
   }
@@ -187,6 +218,11 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
         }
         ctx.globalAlpha = 1;
       }
+      if (b.form) {
+        const img = formImg(b.form, Math.floor(m.frame / 6) % 2);
+        ctx.drawImage(img, Math.round(bx - img.width / 2), Math.round(by - b.z - img.height));
+        return;
+      }
       ctx.drawImage(ballImg(spin, special, Math.floor(m.frame / 3) % 2 === 0), Math.round(bx - 4), Math.round(by - b.z - 8));
     },
   });
@@ -204,7 +240,10 @@ function center(ctx: CanvasRenderingContext2D, s: string, y: number, color: stri
 
 function drawBanner(ctx: CanvasRenderingContext2D, m: Match): void {
   const blink = Math.floor(m.frame / 20) % 2 === 0;
-  if (m.phase === 'kickoff') center(ctx, 'SAQUE', 140, '#f8b800', 3);
+  if (m.phase === 'kickoff') {
+    center(ctx, 'SAQUE', 140, '#f8b800', 3);
+    if (m.env.stadium !== 'neutral' && m.half === 1 && m.score[0] + m.score[1] === 0) center(ctx, STADIUMS[m.env.stadium].name, 24, '#f8f8f8', 1);
+  }
   else if (m.phase === 'goal') {
     center(ctx, 'GOL!', 60, blink ? '#f8f800' : '#f83800', 5);
     center(ctx, m.teams[m.lastGoal ?? 0].name, 104, '#f8f8f8', 2);
@@ -245,6 +284,15 @@ function drawHud(ctx: CanvasRenderingContext2D, m: Match): void {
     drawText(ctx, `${cap.name}`, x0 + 24, VIEW_H + 19, '#f8f8f8');
     drawText(ctx, `MF ${cap.number}`, x0 + 24, VIEW_H + 28, '#58d8f8');
     drawText(ctx, String(m.score[t]), x0 + 34, VIEW_H + 39, '#f8b800', 2);
+    if (cap.play) {
+      // Barra del especial de juego; parpadea cuando está llena.
+      const full = m.charge[t] >= 100;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(x0, VIEW_H + 37, 20, 5);
+      ctx.fillStyle = full ? (Math.floor(m.frame / 8) % 2 ? '#f8f800' : '#f83800') : '#58d8f8';
+      ctx.fillRect(x0 + 1, VIEW_H + 38, Math.round((18 * m.charge[t]) / 100), 3);
+      if (full) drawText(ctx, PLAY_SPECIALS[cap.play].name, x0, VIEW_H + 45, '#f8f800');
+    }
     const owner = m.ball.owner >= 0 ? m.players[m.ball.owner] : null;
     if (owner && owner.team === t) drawText(ctx, owner.name, x0, VIEW_H + 53, '#f8f8f8');
   }

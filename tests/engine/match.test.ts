@@ -56,3 +56,16 @@ test('el reloj marca 2:00 por tiempo a 69 cuadros por segundo y el partido termi
   while (m.phase !== 'end' && guard++ < 40000) step(m);
   expect(m.phase).toBe('end');
 });
+
+test('el arquero que recoge una pelota lenta la saca y el juego sigue', () => {
+  const m = newMatch({ humanTeam: null });
+  step(m);
+  run(m, 70);
+  const gk = m.players.find((p) => p.team === 0 && p.role === 'GK')!;
+  for (const p of m.players) if (p.id !== gk.id) Object.assign(p, { x: 600, y: 60 });
+  m.ball = { ...m.ball, owner: -1, x: gk.x + 3, y: gk.y, z: 0, vx: 0.2, vy: 0, vz: 0, flat: 0, lastTouch: 1, noPickup: 0 };
+  run(m, 3);
+  expect(m.ball.owner).toBe(gk.id);
+  run(m, 120);
+  expect(m.ball.owner).not.toBe(gk.id);
+});

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { newMatch, step } from './engine/match';
+import { TEAMS } from './engine/teams';
+import { drawMenu, newMenu, stepMenu, type MenuState } from './render/menu';
 import type { Match } from './engine/types';
 import { renderFrame } from './render/scene';
 import { type Camera, SCREEN_H, VIEW_W, follow } from './render/project';
@@ -10,7 +12,8 @@ const FRAME_MS = 1000 / 60;
 const params = new URLSearchParams(location.search);
 const DEMO = params.has('demo'); // IA contra IA
 const SPEED = Math.max(1, Number(params.get('speed')) || 1);
-const makeMatch = () => newMatch({ seed: Number(params.get('seed')) || Date.now() & 0xffff, humanTeam: DEMO ? null : 0 });
+const demoMatch = () =>
+  newMatch({ seed: Number(params.get('seed')) || Date.now() & 0xffff, humanTeam: null, home: TEAMS.ribera, away: TEAMS.nunez, stadium: params.get('stadium') ?? 'bombonchera' });
 const MAX_CATCHUP_MS = 100; // una pestaña en segundo plano no adelanta el partido de golpe
 
 function DPad() {
@@ -62,7 +65,9 @@ export function App() {
 
   useEffect(() => {
     const ctx = canvasRef.current!.getContext('2d')!;
-    let m: Match = makeMatch();
+    // Sin ?demo arranca en la pantalla de elección.
+    let menu: MenuState | null = DEMO ? null : newMenu();
+    let m: Match = demoMatch();
     let cam: Camera = follow({ x: 0, y: 0 }, m.ball, true);
     let acc = 0;
     let last = performance.now();
@@ -79,11 +84,23 @@ export function App() {
         acc -= FRAME_MS;
         if (pausedRef.current) continue;
         const btn = readButtons();
-        if (m.phase === 'end' && DEMO && m.phaseTimer > 300) m = makeMatch();
+        if (menu) {
+          const opts = stepMenu(menu, btn);
+          if (opts) {
+            m = newMatch(opts);
+            m.input.prev = { ...btn }; // el A del menú no cuenta como saque
+            cam = follow(cam, m.ball, true);
+            menu = null;
+            prevA = true;
+          }
+          continue;
+        }
+        if (m.phase === 'end' && DEMO && m.phaseTimer > 300) m = demoMatch();
         if (m.phase === 'end') {
           if (btn.a && !prevA && m.phaseTimer > 60) {
-            m = makeMatch();
-            cam = follow(cam, m.ball, true);
+            menu = newMenu(); // volver a elegir
+            prevA = true;
+            continue;
           }
           prevA = btn.a;
         }
@@ -91,7 +108,8 @@ export function App() {
         playEvents(m.events);
         cam = follow(cam, m.ball);
       }
-      renderFrame(ctx, m, cam);
+      if (menu) drawMenu(ctx, menu);
+      else renderFrame(ctx, m, cam);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);

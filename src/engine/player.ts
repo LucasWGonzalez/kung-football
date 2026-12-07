@@ -77,6 +77,9 @@ export function stepBody(p: Player): void {
       }
       break;
     case 'down':
+    case 'dizzy':
+      p.vx = 0;
+      p.vy = 0;
       if (--p.timer <= 0) p.state = 'stand';
       break;
     case 'hold':

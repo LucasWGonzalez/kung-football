@@ -1,7 +1,7 @@
 import type { Match, Order, Player } from './types';
 export type { Order } from './types';
 import { FIELD } from './constants';
-import { airKick, attackDir, goalXFor, isDown, jump, pass, passTarget, shoot, shoulder, slide } from './actions';
+import { airKick, atJumpPeak, attackDir, goalXFor, isDown, jump, pass, passTarget, playSpecial, shoot, shoulder, slide } from './actions';
 import { landingPoint, ownerOf } from './ball';
 import { steer } from './player';
 import { HOME_LEFT } from './teams';
@@ -55,7 +55,7 @@ export function think(m: Match, p: Player, order: Order | null): Order | null {
   // En el aire: patear si la pelota está cerca (supertiro en el punto más alto).
   if (p.state === 'jump') {
     const near = dist(b.x, b.y, p.x, p.y) < 16 && Math.abs(b.z - (p.z + 14)) < 16;
-    if ((p.withBallJump && Math.abs(p.vz) < 0.5) || (!p.withBallJump && near && Math.abs(p.vz) < 0.8)) airKick(m, p);
+    if ((p.withBallJump && atJumpPeak(p)) || (!p.withBallJump && near && Math.abs(p.vz) < 0.8)) airKick(m, p);
     return order;
   }
   if (p.state !== 'stand' && p.state !== 'run') return order;
@@ -72,6 +72,14 @@ export function think(m: Match, p: Player, order: Order | null): Order | null {
       else shoot(m, p);
       return null;
     }
+    const captain = m.players.find((q) => q.team === p.team && q.captain)!;
+    if (p.quickReturn > 0) {
+      p.quickReturn = 0;
+      if (!isDown(captain) && captain.id !== p.id) {
+        pass(m, p, captain);
+        return order;
+      }
+    }
     const gx = goalXFor(m, p);
     const gd = Math.abs(gx - p.x);
     let threat = 999;
@@ -80,8 +88,19 @@ export function think(m: Match, p: Player, order: Order | null): Order | null {
       const ahead = (o.x - p.x) * dir;
       if (ahead > -8) threat = Math.min(threat, dist(o.x, o.y, p.x, p.y));
     }
+    // Especial de juego de la estrella manejada por la IA.
+    if (p.captain && p.play && m.charge[p.team] >= 100 && p.running) {
+      const want = p.play === 'cano' ? threat < 28 : gd < 250 && gd > 90;
+      if (want && playSpecial(m, p)) return order;
+    }
     if (--p.aiTimer <= 0) {
-      p.aiTimer = 8 + Math.floor(rand(m) * 8);
+      const quick = m.teams[p.team].teamMove === 'mediavuelta';
+      p.aiTimer = quick ? 4 + Math.floor(rand(m) * 4) : 8 + Math.floor(rand(m) * 8);
+      // La estrella busca su supertiro: carrera, salto con la pelota y patada en el punto más alto.
+      if (p.captain && gd < 230 && gd > 60 && Math.abs(p.y - FIELD.cy) < 120 && chance(m, 0.45)) {
+        p.running = true;
+        if (jump(m, p)) return order;
+      }
       if (gd < 180 && Math.abs(p.y - FIELD.cy) < 110) {
         if (chance(m, 0.25 + p.stats.shoot * 0.2) && p.running && gd > 70 && chance(m, 0.35)) {
           jump(m, p); // carrera con salto para el supertiro

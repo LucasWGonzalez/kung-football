@@ -5,11 +5,10 @@ import {
   BALL_GRAVITY,
   DRIBBLE_OFFSET,
   FIELD,
-  ROLL_FRICTION,
 } from './constants';
 
 export function newBall(): Ball {
-  return { x: FIELD.cx, y: FIELD.cy, z: 0, vx: 0, vy: 0, vz: 0, owner: -1, flat: 0, special: '', lastTouch: 0, lastKicker: -1, noPickup: 0 };
+  return { x: FIELD.cx, y: FIELD.cy, z: 0, vx: 0, vy: 0, vz: 0, owner: -1, flat: 0, special: '', lastTouch: 0, lastKicker: -1, noPickup: 0, form: '', formTimer: 0, reserved: -1, reservedTimer: 0 };
 }
 
 export function ownerOf(m: Match): Player | null {
@@ -33,6 +32,8 @@ export function attachToOwner(m: Match): void {
   b.vz = 0;
   b.flat = 0;
   b.special = '';
+  b.form = '';
+  b.formTimer = 0;
 }
 
 export function release(m: Match): void {
@@ -46,6 +47,8 @@ export function stepBall(m: Match): BallResult {
   const b = m.ball;
   const res: BallResult = { goal: null, out: null, bounced: false };
   if (b.noPickup > 0) b.noPickup--;
+  if (b.reservedTimer > 0 && --b.reservedTimer === 0) b.reserved = -1;
+  if (b.formTimer > 0 && --b.formTimer === 0 && !b.special) b.form = '';
   if (b.owner >= 0) return res;
 
   // Efectos de supertiros mientras vuela recto.
@@ -55,22 +58,36 @@ export function stepBall(m: Match): BallResult {
     if (b.special === 'curva') b.vy += Math.sin(age / 9) * 0.09;
     else if (b.special === 'zigzag') b.vy = Math.sin(age / 4) * 1.6;
     else if (b.special === 'pique') b.z = 6 + Math.abs(Math.sin(age / 7)) * 26;
-    if (b.flat === 0) b.special = '';
+    else if (b.special === 'banda' && age > 14) {
+      // Banda roja: abre hacia afuera del palo y corta en diagonal hacia el otro.
+      b.vy += (b.y < FIELD.cy ? 1 : -1) * 0.16;
+    }
+    if (b.flat === 0) {
+      b.special = '';
+      b.form = '';
+    }
   } else {
-    b.vz -= BALL_GRAVITY;
+    // El globito flota: cae más despacio.
+    b.vz -= b.form === 'globo' ? BALL_GRAVITY * 0.55 : BALL_GRAVITY;
+    if (b.z > 0) b.vx += m.env.wind;
   }
 
+  // Reloj de arena: la pelota queda quieta en el aire un instante antes de salir.
+  const frozen = b.special === 'reloj' && 1000 - b.flat < 26;
   const px = b.x;
-  b.x += b.vx;
-  b.y += b.vy;
-  b.z += b.vz;
+  if (!frozen) {
+    b.x += b.vx;
+    b.y += b.vy;
+    b.z += b.vz;
+  }
 
   if (b.z <= 0) {
     b.z = 0;
     if (b.vz < -1) res.bounced = true;
+    if (b.form === 'globo') b.form = '';
     b.vz = b.vz < -0.8 ? -b.vz * BALL_BOUNCE : 0;
   }
-  const f = b.z === 0 ? ROLL_FRICTION : AIR_FRICTION;
+  const f = b.z === 0 ? m.env.roll : AIR_FRICTION;
   b.vx *= f;
   b.vy *= f;
   if (Math.abs(b.vx) < 0.02) b.vx = 0;

@@ -5,7 +5,7 @@ import { FIELD } from '../../src/engine/constants';
 
 const colors = (px: Uint8Array) => new Set([...px].filter((c) => c !== 0));
 
-test('cabeza y cuerpo usan como máximo 4 colores cada uno, como en la NES', () => {
+test('cabeza con 4 colores y cuerpo con 4 (5 con franja o banda del club)', () => {
   for (let h = 0; h < 6; h++) {
     const c = colors(head({ hair: h, skin: 0, hairColor: 0 }).px);
     expect([...c].every((v) => [C.LINE, C.SKIN, C.HAIR, C.WHITE].includes(v as 1))).toBe(true);
@@ -13,6 +13,11 @@ test('cabeza y cuerpo usan como máximo 4 colores cada uno, como en la NES', () 
   for (const pose of ['stand', 'runA', 'runB', 'kick', 'jump']) {
     const c = colors(body(pose).px);
     expect([...c].every((v) => [C.LINE, C.SKIN, C.SHIRT, C.SHORTS].includes(v as 1))).toBe(true);
+    for (const pat of ['band', 'sash'] as const) {
+      const cp = colors(body(pose, pat).px);
+      expect(cp.has(C.TRIM)).toBe(true);
+      expect(cp.size).toBeLessThanOrEqual(5);
+    }
   }
 });
 

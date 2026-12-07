@@ -1,6 +1,7 @@
 import type { Buttons, Match, Player } from './types';
 import { DOUBLE_TAP_FRAMES } from './constants';
-import { airKick, jump, pass, passTarget, shoot, shoulder, slide } from './actions';
+import { airKick, jump, pass, passTarget, playSpecial, shoot, shoulder, slide } from './actions';
+import { PLAY_SPECIALS } from './specials';
 import { ownerOf } from './ball';
 import { steer } from './player';
 import type { Order } from './ai';
@@ -63,7 +64,12 @@ export function humanControl(m: Match, p: Player, btn: Buttons): HumanResult {
     if (b) airKick(m, p);
     else if (a && owner?.id === p.id) pass(m, p);
   } else if (owner?.id === p.id) {
-    if (a) pass(m, p);
+    // Con la barra llena y corriendo, el botón del especial lo dispara.
+    const sp = PLAY_SPECIALS[p.play];
+    const special = sp && m.charge[p.team] >= 100 && s.running && ((sp.button === 'a' && a) || (sp.button === 'b' && b));
+    if (special && playSpecial(m, p)) {
+      // listo
+    } else if (a) pass(m, p);
     else if (b) shoot(m, p, my, mx === 0 && my !== 0);
   } else if (owner && owner.team === p.team) {
     if (a) order = { kind: 'pass', frames: 30 };
