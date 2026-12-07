@@ -2,8 +2,8 @@
 export const SKINS = ['#f8b888', '#e09058', '#b86c38', '#7c4420'];
 // Pelo: castaño, colorado, negro, rubio, canoso.
 export const HAIRS = ['#402010', '#c86c18', '#101010', '#f8d050', '#a8a8a8'];
-// Camisetas: rojo, blanco, azul, negro, amarillo, verde, celeste, grana, granate, marrón, azul marino, verde oscuro.
-export const KITS = ['#e40028', '#f8f8f8', '#2050e0', '#181818', '#f8b800', '#40c040', '#68b8f8', '#a01038', '#801828', '#7c4818', '#102c8c', '#187830'];
+// Camisetas: rojo, blanco, azul, negro, amarillo, verde, celeste, grana, granate, marrón, azul marino, verde oscuro, naranja (arqueros).
+export const KITS = ['#e40028', '#f8f8f8', '#2050e0', '#181818', '#f8b800', '#40c040', '#68b8f8', '#a01038', '#801828', '#7c4818', '#102c8c', '#187830', '#f87502'];
 
 // Cancha de tierra, uno de los terrenos de Goal 3 (tonos propios).
 export const GRASS = [

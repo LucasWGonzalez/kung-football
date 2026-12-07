@@ -1,6 +1,6 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.4.2 (fútbol 5, los 18 equipos con los dibujos de Lucas)** · Actualizado: 6 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.4.3 (fútbol 5, planteles v0.9 de Lucas)** · Actualizado: 6 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
@@ -10,12 +10,12 @@ Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/spe
 
 - **Fútbol 5**: cada equipo tiene arquero (ARQ), defensor (DEF), volante (VOL), enganche (ENG) y delantero (DEL). El saque y las posiciones de la IA van por puesto; el que no saca espera fuera del círculo y el saque va al compañero más cercano.
 - **Los 18 equipos de la lámina**, con los 90 jugadores, su puesto y su estrella ([planteles](PLANTELES.md)). Se eligen en el menú. Las camisetas siguen los colores de cada club: rayas (Racing, San Lorenzo, Estudiantes, Talleres, Central, Banfield), mitades (Newell's), V (Vélez, Huracán), franja (Boca, Gimnasia, Platense, Argentinos) y banda (River).
-- **Los personajes son los dibujos de la lámina de Lucas.** `tools/lamina_extract.py` recorta sus 90 muñecos, los lleva a 24 filas de alto, limpia los colores y los da vuelta para que miren a la derecha; quedan en `src/render/lamina-data.ts`. La lámina trae una sola pose, así que correr, patear, saltar y caer se arman moviendo piernas y cuerpo de ese mismo dibujo (`src/render/lamina.ts`). La cara del panel también sale de su dibujo. Revisión: [planteles-lamina.png](planteles-lamina.png) y [captura en partido](captura-ribera-diablos.png).
-- Dos intentos anteriores del mismo día, dibujados a mano por código, quedaron descartados: Lucas dijo que no se parecían en nada a su lámina. El dibujo por código sigue para Kung FC y Los Tigres (los equipos de prueba).
+- **Los personajes son los de la lámina "Planteles v0.9" de Lucas, píxel por píxel.** Su lámina es pixel art de 24×32 ampliado 4×; `tools/lamina_v09.py` toma cada píxel nativo y lo guarda en `src/render/lamina-data.ts`, sin achicar ni suavizar, así que en el juego se ven nítidos e idénticos. Nombres, puestos, estrellas y arqueros de naranja son los de su lámina ([planteles](PLANTELES.md)). Correr, patear, saltar y caer se arman moviendo piernas y cuerpo del mismo dibujo (`src/render/lamina.ts`); la cara del panel también es la suya. Revisión: [planteles-lamina.png](planteles-lamina.png) y [Boca–River en partido](captura-boca-river.png).
+- Intentos anteriores del mismo día descartados: dos dibujados por código ("no se parecen en nada") y uno recortado de la primera lámina (borrosa, achicada).
 - Arreglado: los sprites se guardaban por número de jugador y, al empezar otro partido con otros equipos, podían reaparecer los del partido anterior.
 - El panel muestra el puesto de la estrella (ENG, DEL…).
 - `?demo&home=newells&away=central` juega cualquier cruce IA contra IA.
-- Cambios de nombre: el DEL de Banfield es "Ervitti" y el de San Lorenzo "El Gringo" (El Matador es la estrella de Central). Kung FC tiene a "Zarpa" para no repetir "Garra".
+- Kung FC (equipo de prueba) tiene a "Zarpa".
 - Los 16 equipos nuevos usan por ahora el supertiro genérico; sus especiales y canchas vienen después.
 
 ## Qué cambió en 0.3.0
@@ -78,7 +78,7 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 ## Pendiente
 
 1. Que Lucas juegue y diga si el balance, los especiales y los personajes se ven y se sienten bien.
-1b. Poses propias dibujadas por Lucas (correr, patear, caer) si quiere que se vean mejor que las armadas desde la pose parada.
+1b. Poses propias dibujadas por Lucas (correr, patear, caer) con el mismo estilo de la v0.9, para que las animaciones queden mejor que las armadas desde la guardia.
 2. Especiales, movimientos de equipo y canchas de los otros 16 equipos.
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.

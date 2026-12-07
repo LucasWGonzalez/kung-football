@@ -9,7 +9,7 @@ export function laminaFor(teamId: string | undefined, pos: string): LaminaSprite
   return (teamId && LAMINA[`${teamId}:${pos}`]) || null;
 }
 
-const LEGS = 5; // filas de abajo que se mueven al correr
+const legsOf = (h: number) => Math.round(h * 0.22); // filas de abajo que se mueven al correr
 
 /** Píxel (índice de paleta) del dibujo de la lámina, 0 = transparente. */
 function at(s: LaminaSprite, x: number, y: number): number {
@@ -19,7 +19,7 @@ function at(s: LaminaSprite, x: number, y: number): number {
 
 /** Desplazamiento (dx, dy) de cada fila según la pose. */
 function shiftFor(pose: PoseKey, y: number, h: number, x: number, w: number): [number, number] {
-  const legs = y >= h - LEGS;
+  const legs = y >= h - legsOf(h);
   const front = x >= w / 2;
   switch (pose) {
     case 'runA':
@@ -88,6 +88,8 @@ function mirror(src: Img): Img {
 
 /** Cara para el panel: la parte de arriba del dibujo. */
 export function laminaFace(s: LaminaSprite, rows = 15, width = 16): Img {
+  const top = s.px.indexOf(s.px.match(/[^0]/)?.[0] ?? '1');
+  const y0 = Math.max(0, Math.floor(top / s.w) - 1); // desde donde empieza el pelo
   const c = document.createElement('canvas');
   c.width = width;
   c.height = rows;
@@ -95,7 +97,7 @@ export function laminaFace(s: LaminaSprite, rows = 15, width = 16): Img {
   const ox = Math.round((s.w - width) / 2);
   for (let y = 0; y < rows; y++)
     for (let x = 0; x < width; x++) {
-      const v = at(s, x + ox, y);
+      const v = at(s, x + ox, y + y0);
       if (!v) continue;
       ctx.fillStyle = s.pal[v - 1];
       ctx.fillRect(x, y, 1, 1);
