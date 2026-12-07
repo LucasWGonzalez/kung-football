@@ -1,6 +1,6 @@
 # Canchas y clásicos — modo parodia argentina
 
-Estado: **aprobado por Lucas (canchas 30/11, tipos de terreno 7/12/2026)**. Canchas con su terreno y su dibujo implementadas en la v0.8.0; efectos especiales de cada estadio y clima, todavía no (salvo La Bombonchera y El Monumentazo). Clásicos en propuesta.
+Estado: **aprobado por Lucas (canchas 30/11, tipos de terreno 7/12/2026)**. Canchas con su terreno y su dibujo implementadas en la v0.8.0; clima de cada cancha en la v0.9.0. Clásicos en propuesta.
 
 Base de Goal 3 (guía FAQ de Dammit9x): terrenos de pasto, tierra o arena (la arena siempre es lenta); zonas mojadas que frenan y ponen la pelota "azul" y lenta; viento que empuja jugadores y pelota; rayos que derriban y electrifican la pelota; tornados que levantan jugadores y pelota.
 
@@ -47,6 +47,23 @@ Como en Goal 3, el terreno cambia cómo rueda y pica la pelota y cuánto corren 
 Canchas: pasto (Boca, Independiente, Racing, Central), pasto duro (River, Vélez, Newell's), pasto alto (San Lorenzo), pasto mojado (Lanús, Platense), tierra (Gimnasia, Talleres, Belgrano y la neutral), potrero (Huracán, Argentinos), barro (Estudiantes), mixtas: Banfield (pasto con peladas de tierra) y Ferro (pasto, arena en las áreas). Argentinos y Boca son más angostas.
 
 Dibujo (`src/render/field.ts`): como en la NES, el piso se arma con dibujos chicos que se repiten; líneas de cal de dos píxeles con sombra; tribuna con hinchas en los colores del local; carteles alternados con el nombre del estadio y "KUNG FOOTBALL". Revisión: [canchas-18.png](canchas-18.png).
+
+## Clima (v0.9.0)
+
+Como en Goal 3: viento, rayos, tornados y zonas mojadas. Código en `src/engine/weather.ts` (juego) y `src/render/weather.ts` (dibujo). Revisión: [clima-y-pelota.png](clima-y-pelota.png).
+
+| Clima | Canchas | Qué hace en el juego | Cómo se ve |
+|---|---|---|---|
+| Viento | River | Empuja la pelota en el aire; frena al visitante que corre en contra | rayitas de aire |
+| Viento con hojas | Gimnasia | Igual, con ráfagas más fuertes | hojas que vuelan dando vueltas; en la ráfaga pasan hojas grandes cerca de la cámara |
+| Remolino | Racing | El viento gira todo el tiempo; cada tanto un mini tornado cruza cerca de la jugada y levanta jugadores y pelota | hojas en remolino y embudo que gira |
+| Lluvia | Independiente | Los charcos crecen durante el partido; frenan la pelota (sale mojada, azul, como en Goal 3) y a los que corren | gotas, salpicaduras y cielo más oscuro |
+| Tormenta | Central | Lluvia y rayos: primero la sombra de la nube, después cae; electrocuta a los que están cerca y electrifica la pelota (el que la agarra queda electrocutado, menos el arquero) | rayo en zigzag y fogonazo |
+| Charcos | Estudiantes, Platense | Charcos fijos | agua con reflejos y borde de barro |
+| Niebla | Platense | Tapa parte de la vista | manchones de niebla en trama, que se mueven |
+| Polvo | Talleres, Belgrano | Viento con polvo; en la ráfaga una nube tapa la pantalla. Las barridas levantan más tierra | polvo que vuela |
+| Calor | Newell's | El visitante que corre se cansa | luz anaranjada y ondas de calor |
+| Tren | Ferro | Cada tanto pasa el tren detrás de la tribuna y todo tiembla; también tiembla con los goles | tren arriba de la tribuna |
 
 ### Implementación prevista
 

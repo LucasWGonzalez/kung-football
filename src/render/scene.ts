@@ -8,6 +8,7 @@ import { type Camera, SCREEN_H, VIEW_H, VIEW_W, scaleAt, toScreen } from './proj
 import { hasOwnPose, laminaCanvas, laminaFace, laminaFor, POSES_WITH_BALL } from './lamina';
 import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, HEAD_Y, head, playerSprite, poseFor } from './sprites';
 import { PLAY_SPECIALS, STADIUMS, type Stadium } from '../engine/specials';
+import { ballSquashed, drawBallAura, drawBallFx, drawBallTrail, drawGroundWeather, drawSkyWeather, drawTwister, noteEvents, weatherShake } from './weather';
 
 type Img = HTMLCanvasElement;
 
@@ -53,12 +54,21 @@ function spriteFor(m: Match, p: Player, pose: PoseKey, flip: boolean): Img {
   return img;
 }
 
-function ballImg(phase: number, special: boolean, blink: boolean): Img {
-  const key = `ball:${phase}:${special ? (blink ? 2 : 1) : 0}`;
+type BallLook = 'normal' | 'special' | 'specialBlink' | 'wet' | 'charged';
+const BALL_COLORS: Record<BallLook, (string | null)[]> = {
+  normal: [null, '#000000', '#a8a8b8', null, '#f8f8f8'],
+  special: [null, '#b80000', '#f83800', null, '#f8b800'],
+  specialBlink: [null, '#f8f800', '#f8b800', null, '#f83800'],
+  wet: [null, '#102848', '#5888c8', null, '#b8dcf8'], // mojada: se pone azul, como en Goal 3
+  charged: [null, '#383800', '#f8b800', null, '#f8f880'],
+};
+
+function ballImg(phase: number, look: BallLook | boolean, blink = false, squash = false): Img {
+  const l: BallLook = typeof look === 'boolean' ? (look ? (blink ? 'specialBlink' : 'special') : 'normal') : look;
+  const key = `ball:${phase}:${l}:${squash ? 1 : 0}`;
   let img = cache.get(key);
   if (!img) {
-    const colors = special ? [null, blink ? '#f8f800' : '#b80000', null, null, blink ? '#f83800' : '#f8b800'] : [null, '#000000', null, null, '#f8f8f8'];
-    img = toCanvas(ballSprite(phase), colors, false);
+    img = toCanvas(ballSprite(phase, squash), BALL_COLORS[l], false);
     cache.set(key, img);
   }
   return img;
@@ -188,10 +198,11 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
   ctx.imageSmoothingEnabled = false;
   if (!fieldImage) fieldImage = ctx.createImageData(VIEW_W, VIEW_H);
   // La Bombonchera "late": la imagen tiembla.
-  const shake = m.env.beat > 0 ? (m.frame % 4 < 2 ? 1 : -1) : 0;
+  const shake = m.env.beat > 0 ? (m.frame % 4 < 2 ? 1 : -1) : weatherShake(m);
+  noteEvents(m);
   const camI = { x: Math.round(cam.x), y: Math.round(cam.y) + shake };
   const st = STADIUMS[m.env.stadium] ?? STADIUMS.neutral;
-  drawField(fieldImage.data, camI, st);
+  drawField(fieldImage.data, camI, st, m.env.weather, m.frame);
   ctx.putImageData(fieldImage, 0, 0);
   drawBoards(ctx, camI, st);
   ctx.save();
@@ -200,6 +211,7 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
   ctx.clip();
   drawGoal(ctx, camI, -1);
   drawGoal(ctx, camI, 1);
+  drawGroundWeather(ctx, m, camI);
 
   // Sombras, después jugadores y pelota ordenados por profundidad.
   const items: { y: number; draw: () => void }[] = [];
@@ -219,6 +231,21 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
         const top = sy - p.z - img.height;
         ctx.drawImage(img, Math.round(sx - img.width / 2), Math.round(top));
         if (p.captain && m.teams[p.team].human) drawText(ctx, '1', Math.round(sx - 2), Math.round(top + HEAD_Y - 9), '#f8f8f8', 1, '#000000');
+        if (p.state === 'electro') {
+          // Electrocutado: se ve el "esqueleto" parpadeando y rayitos alrededor.
+          if ((m.frame >> 2) & 1) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.drawImage(img, Math.round(sx - img.width / 2), Math.round(top));
+            ctx.restore();
+          }
+          for (let k = 0; k < 4; k++) {
+            const a = ((m.frame >> 1) * 1.7 + k * 1.6) % (Math.PI * 2);
+            const r = img.width / 2 + 1;
+            ctx.fillStyle = k & 1 ? '#f8f800' : '#f8f8f8';
+            ctx.fillRect(Math.round(sx + Math.cos(a) * r), Math.round(top + img.height / 2 + Math.sin(a) * img.height * 0.4), 1, 3);
+          }
+        }
         if (p.state === 'dizzy') {
           // Estrellitas de mareo.
           const a = (m.frame / 5) % (Math.PI * 2);
@@ -232,12 +259,23 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
   // Si el dibujo del que la tiene ya trae la pelota (sobre la pelota, gambeta, arquero), no se dibuja otra.
   const holder = b.owner >= 0 ? m.players[b.owner] : null;
   const hideBall = !!holder && POSES_WITH_BALL.has(holder.state) && hasOwnPose(m.teams[holder.team].id, holder.pos, holder.state);
-  if (!hideBall) shadow(ctx, bx, by, 6);
+  // La sombra se achica y se aclara cuanto más alta va la pelota.
+  if (!hideBall) {
+    const k = Math.max(0.35, 1 - b.z / 60);
+    ctx.globalAlpha = k;
+    shadow(ctx, bx, by, Math.max(3, Math.round(7 * k)));
+    ctx.globalAlpha = 1;
+  }
+  if (m.env.weather.twister) {
+    const tw = m.env.weather.twister;
+    items.push({ y: tw.y, draw: () => drawTwister(ctx, m, camI) });
+  }
   if (!hideBall) items.push({
     y: b.y + 0.5,
     draw: () => {
       const special = b.special !== '';
-      const spin = Math.floor((m.frame * Math.hypot(b.vx, b.vy)) / 6) % 2;
+      // Gira según lo que avanzó: los gajos pasan de una posición a la otra.
+      const spin = ((Math.floor(b.x / 3) + Math.floor(b.y / 2)) % 4 + 4) % 4;
       if (special) {
         // Estela del supertiro.
         for (let k = 3; k >= 1; k--) {
@@ -252,11 +290,23 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
         ctx.drawImage(img, Math.round(bx - img.width / 2), Math.round(by - b.z - img.height));
         return;
       }
-      ctx.drawImage(ballImg(spin, special, Math.floor(m.frame / 3) % 2 === 0), Math.round(bx - 4), Math.round(by - b.z - 8));
+      const look: BallLook = special
+        ? Math.floor(m.frame / 3) % 2 === 0 ? 'specialBlink' : 'special'
+        : b.charged > 0 && (m.frame >> 2) & 1 ? 'charged' : b.wet > 0 ? 'wet' : 'normal';
+      drawBallTrail(ctx, m, camI, (tx, ty, a) => {
+        ctx.globalAlpha = a;
+        ctx.drawImage(ballImg(spin, look), Math.round(tx - 4), Math.round(ty - 8));
+        ctx.globalAlpha = 1;
+      });
+      if (ballSquashed(m)) ctx.drawImage(ballImg(spin, look, false, true), Math.round(bx - 5), Math.round(by - b.z - 6));
+      else ctx.drawImage(ballImg(spin, look), Math.round(bx - 4), Math.round(by - b.z - 8));
+      drawBallAura(ctx, m, bx, by - b.z);
     },
   });
   items.sort((a, c) => a.y - c.y);
   for (const it of items) it.draw();
+  drawBallFx(ctx, m, camI);
+  drawSkyWeather(ctx, m, camI);
   ctx.restore();
 
   drawBanner(ctx, m);

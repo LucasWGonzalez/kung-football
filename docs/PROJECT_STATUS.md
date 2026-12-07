@@ -1,10 +1,19 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.8.0 (las 18 canchas con su terreno y dibujo nuevo)** · Actualizado: 6 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.9.0 (clima de Goal 3 y pelota nueva)** · Actualizado: 7 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.9.0
+
+- **Clima como en Goal 3** (pedido de Lucas: "el viento y cosas así, hojas"): viento con ráfagas (River), viento con hojas (Gimnasia), remolino con mini tornado que levanta jugadores y pelota (Racing), lluvia con charcos que crecen (Independiente), tormenta con rayos que electrocutan y electrifican la pelota (Central), niebla (Platense), polvo (Talleres, Belgrano), calor (Newell's) y el tren del Tablón (Ferro). Tabla completa en [CANCHAS_Y_CLASICOS.md](CANCHAS_Y_CLASICOS.md). Revisión: [clima-y-pelota.png](clima-y-pelota.png).
+- **Electrocutado**: la jugada de Goal 3 que faltaba. Queda en el piso con el cuerpo parpadeando y rayitos.
+- **Pelota nueva**: redonda, con contorno, sombra y gajos que giran según lo que rueda. La sombra se achica cuanto más alta va. Se aplasta al picar y levanta polvo, pasto o agua según el piso. Al patear sale una estrellita; en los tiros fuertes deja estela y rayitas. Mojada se pone azul y electrificada tira chispas.
+- **Tiros con efecto**: después de patear, arriba o abajo hace doblar la pelota mientras vuela. La IA también le pega con efecto a veces.
+- Arreglado: en el aire la pelota se frenaba del todo si iba muy despacio; ahora el viento la puede empujar de a poco.
+- 7 pruebas nuevas de clima y efecto: 65/65.
 
 ## Qué cambió en 0.8.0
 
@@ -80,7 +89,9 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 | Qué | Cómo |
 |---|---|
-| 58/58 pruebas automáticas | `npx vitest run` |
+| 65/65 pruebas automáticas | `npx vitest run` |
+| Viento que empuja la pelota, charcos que la frenan y mojan, rayos que electrocutan, tornado que levanta jugadores, tiro con efecto que dobla, y partidos enteros con cada clima | `tests/engine/weather.test.ts` |
+| Rayo, tornado, hojas, lluvia, niebla, polvo y pelota nueva en Chrome, sin errores | Chrome sin interfaz y capturas del lienzo |
 | Las 18 canchas con dueño y terreno; la pelota rueda menos en barro y más en pasto mojado; arena en las áreas de Ferro y peladas en Banfield | `tests/engine/terrain.test.ts` |
 | Las poses cargadas de Boca son poses del juego, de jugadores de la lámina y de tamaño razonable | `tests/render/poses.test.ts` |
 | Cada jugada nueva (cabezazo, chilena, tornado, palomita, gambeta, patada voladora, sobre la pelota, sobre un compañero, rodar, agachado, arquero, bronca, lateral) y que la IA las use | `tests/engine/moves.test.ts` |
@@ -128,9 +139,9 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 1. Que Lucas juegue y diga si el balance, los especiales y los personajes se ven y se sienten bien.
 1b. Ya no hace falta dibujar los 17 equipos (cuerpo común, 0.7.0). Para mejorar: redibujar solo en Boca las poses que no se copian (agachado, chilena, barrida, caída, en el piso, rodando, lateral, mareado, electrocutado, sobre/bajo un compañero) y las de Palermo con pelo oscuro.
-2. Especiales y movimientos de equipo de los otros 16 equipos; efectos propios de cada estadio (las canchas y su terreno ya están, 0.8.0).
+2. Especiales y movimientos de equipo de los otros 16 equipos; efectos de hinchada de los clásicos (canchas, terreno y clima ya están).
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.
-5. Electrocutado (con el clima). El resto de las jugadas de Goal 3 ya está (0.6.0).
-6. Clima.
+5. Las jugadas de Goal 3 están todas (electrocutado en 0.9.0). Falta el dibujo propio de electrocutado (ahora es el parado girado).
+6. Clima hecho (0.9.0); falta el globo de Huracán y los efectos de hinchada de los clásicos.
 7. Medir lo que falta en la ROM: velocidades de pase y supertiros, reanudación al salir la pelota, IA del arquero.

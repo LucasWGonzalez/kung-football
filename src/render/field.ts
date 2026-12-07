@@ -4,6 +4,7 @@
 import { FIELD } from '../engine/constants';
 import type { Stadium } from '../engine/specials';
 import { terrainAt, type TerrainId } from '../engine/terrain';
+import { puddleAt, type Weather } from '../engine/weather';
 import { type Camera, VIEW_H, VIEW_W, scaleAt } from './project';
 
 type RGB = readonly [number, number, number];
@@ -157,8 +158,24 @@ export function standRows(): { standEnd: number; boardEnd: number } {
   return { standEnd: FIELD.top - 22, boardEnd: FIELD.top - 12 };
 }
 
+const MUD_EDGE: RGB = hex('#5a4024');
+const WATER: RGB = hex('#486478');
+const WATER_DEEP: RGB = hex('#384c60');
+const WATER_LIGHT: RGB = hex('#b0d0e0');
+
+/** Charco: borde de barro, agua oscura con reflejo y, si llueve, gotas que salpican. */
+function water(d: number, X: number, Y: number, frame: number, raining: boolean): RGB {
+  if (d < 0.18) return bayer(X, Y) < 9 ? MUD_EDGE : WATER_DEEP;
+  if (raining) {
+    const h = hash((X >> 1) + (frame >> 3) * 7, Y + (frame >> 3) * 13);
+    if (h < 5) return WATER_LIGHT;
+  }
+  if (d > 0.55 && (X + Y * 3) % 11 === 0 && (Y & 1) === 0) return WATER_LIGHT; // reflejo
+  return d > 0.6 ? WATER_DEEP : WATER;
+}
+
 /** Dibuja el fondo (cancha, líneas, carteles y tribuna) en un búfer RGBA de VIEW_W×VIEW_H. */
-export function drawField(buf: Uint8ClampedArray, cam: Camera, st: Stadium): void {
+export function drawField(buf: Uint8ClampedArray, cam: Camera, st: Stadium, w?: Weather, frame = 0): void {
   const { standEnd, boardEnd } = standRows();
   const [b1, b2] = st.crowd;
   const boardA = hex(b1);
@@ -186,6 +203,8 @@ export function drawField(buf: Uint8ClampedArray, cam: Camera, st: Stadium): voi
         if (line) col = LINE;
         else {
           col = ground(t, X, Y);
+          const wet = w && w.puddles.length ? puddleAt(w, wx, wy) : 0;
+          if (wet > 0) col = water(wet, X, Y, frame, w!.rain > 0);
           // Sombra de la línea de cal (da relieve, como en la NES).
           if (onLine(wx, wy - 1, s) && !onLine(wx, wy + 1, s)) col = [col[0] * 0.8, col[1] * 0.8, col[2] * 0.8];
           // Fuera de las líneas el piso es un poco más oscuro; el borde junto a los carteles, más.

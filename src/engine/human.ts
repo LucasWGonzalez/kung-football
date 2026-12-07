@@ -56,6 +56,10 @@ export function humanControl(m: Match, p: Player, btn: Buttons): HumanResult {
   const mx = (btn.right ? 1 : 0) - (btn.left ? 1 : 0);
   const my = (btn.down ? 1 : 0) - (btn.up ? 1 : 0);
   steer(p, mx, my, s.running);
+  // Efecto: después de patear, arriba o abajo hace doblar el tiro mientras vuela recto.
+  const ball = m.ball;
+  if (ball.owner < 0 && ball.flat > 0 && !ball.special && ball.lastKicker === p.id && my !== 0)
+    ball.spin = Math.max(-0.06, Math.min(0.06, ball.spin + my * 0.006));
   // Al caer, con la cruz apretada, rueda.
   if (p.state === 'fall' && (mx !== 0 || my !== 0)) p.wantRoll = mx !== 0 ? mx : p.vx >= 0 ? 1 : -1;
 

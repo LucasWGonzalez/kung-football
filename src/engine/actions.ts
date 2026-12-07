@@ -22,7 +22,7 @@ import { clamp, dist, rand } from './util';
 import { PLAY_SPECIALS, SUPER_SHOTS, chargeGain, peakWindow } from './specials';
 
 export const isFree = (p: Player) => p.state === 'stand' || p.state === 'run';
-export const isDown = (p: Player) => p.state === 'fall' || p.state === 'down' || p.state === 'dizzy' || p.state === 'roll';
+export const isDown = (p: Player) => p.state === 'fall' || p.state === 'down' || p.state === 'dizzy' || p.state === 'roll' || p.state === 'electro';
 export const attackDir = (m: Match, p: Player) => m.teams[p.team].attackDir;
 export const goalXFor = (m: Match, p: Player) => (attackDir(m, p) > 0 ? FIELD.goalR : FIELD.goalL);
 export const ownGoalX = (m: Match, p: Player) => (attackDir(m, p) > 0 ? FIELD.goalL : FIELD.goalR);
@@ -129,6 +129,8 @@ export function shoot(m: Match, p: Player, aim = 0, lob = false): boolean {
     b.z = Math.max(b.z, SHOT_HEIGHT * (0.6 + rand(m) * 0.8));
     b.vz = 0;
     b.flat = SHOT_FLAT_FRAMES;
+    // La IA a veces le da efecto al tiro (el humano lo hace con la cruz después de patear).
+    b.spin = m.teams[p.team].human && p.captain ? 0 : rand(m) < 0.35 ? (rand(m) - 0.5) * 0.06 : 0;
   }
   m.events.push({ type: 'shot', team: p.team, special: '' });
   return true;

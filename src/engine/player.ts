@@ -142,6 +142,7 @@ export function stepBody(p: Player, m?: Match): void {
         p.vy = 0;
       }
       break;
+    case 'electro':
     case 'down':
       p.vx = 0;
       p.vy = 0;

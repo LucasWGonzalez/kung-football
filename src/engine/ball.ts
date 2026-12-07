@@ -11,7 +11,7 @@ import { TERRAINS, terrainAt } from './terrain';
 import { rand } from './util';
 
 export function newBall(): Ball {
-  return { x: FIELD.cx, y: FIELD.cy, z: 0, vx: 0, vy: 0, vz: 0, owner: -1, flat: 0, special: '', lastTouch: 0, lastKicker: -1, noPickup: 0, form: '', formTimer: 0, reserved: -1, reservedTimer: 0 };
+  return { x: FIELD.cx, y: FIELD.cy, z: 0, vx: 0, vy: 0, vz: 0, owner: -1, flat: 0, special: '', lastTouch: 0, lastKicker: -1, noPickup: 0, form: '', formTimer: 0, reserved: -1, reservedTimer: 0, spin: 0, wet: 0, charged: 0 };
 }
 
 export function ownerOf(m: Match): Player | null {
@@ -37,6 +37,7 @@ export function attachToOwner(m: Match): void {
   b.special = '';
   b.form = '';
   b.formTimer = 0;
+  b.spin = 0;
 }
 
 export function release(m: Match): void {
@@ -58,6 +59,7 @@ export function stepBall(m: Match): BallResult {
   if (b.flat > 0) {
     b.flat--;
     const age = 1000 - b.flat;
+    if (!b.special && b.spin) b.vy += b.spin; // efecto: el tiro dobla
     if (b.special === 'curva') b.vy += Math.sin(age / 9) * 0.09;
     else if (b.special === 'zigzag') b.vy = Math.sin(age / 4) * 1.6;
     else if (b.special === 'pique') b.z = 6 + Math.abs(Math.sin(age / 7)) * 26;
@@ -72,7 +74,6 @@ export function stepBall(m: Match): BallResult {
   } else {
     // El globito flota: cae más despacio.
     b.vz -= b.form === 'globo' ? BALL_GRAVITY * 0.55 : BALL_GRAVITY;
-    if (b.z > 0) b.vx += m.env.wind;
   }
 
   // Reloj de arena: la pelota queda quieta en el aire un instante antes de salir.
@@ -105,8 +106,9 @@ export function stepBall(m: Match): BallResult {
   const f = b.z === 0 ? roll : AIR_FRICTION;
   b.vx *= f;
   b.vy *= f;
-  if (Math.abs(b.vx) < 0.02) b.vx = 0;
-  if (Math.abs(b.vy) < 0.02) b.vy = 0;
+  // Solo se frena del todo en el piso: en el aire el viento la puede ir empujando de a poco.
+  if (b.z === 0 && Math.abs(b.vx) < 0.02) b.vx = 0;
+  if (b.z === 0 && Math.abs(b.vy) < 0.02) b.vy = 0;
 
   // Arcos: postes, travesaño y red.
   for (const side of [-1, 1] as const) {

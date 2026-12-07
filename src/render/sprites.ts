@@ -301,13 +301,31 @@ export function playerSprite(look: Look, poseKey: PoseKey | string, pattern: Pat
 }
 
 /** Pelota de 8×8 con dos fases de giro. */
-export function ballSprite(phase: number): Grid {
+// Pelota redonda (8×8): '#' contorno, '.' blanco, 's' sombra, 'p' gajo negro.
+const BALL_ROWS = ['  ####  ', ' #....# ', '#......#', '#......#', '#......#', '#.....s#', ' #..ss# ', '  ####  '];
+// Gajos en cuatro posiciones: al rodar pasan de una a la otra y la pelota parece girar.
+const BALL_SPOTS: [number, number][][] = [
+  [[3, 2], [4, 2], [3, 3], [4, 3], [1, 5], [6, 4]],
+  [[4, 3], [5, 3], [4, 4], [5, 4], [2, 1], [1, 5]],
+  [[3, 4], [4, 4], [3, 5], [4, 5], [6, 2], [1, 2]],
+  [[2, 3], [3, 3], [2, 4], [3, 4], [5, 1], [6, 5]],
+];
+
+export function ballSprite(phase: number, squash = false): Grid {
   const g = grid(8, 8);
-  rect(g, 1, 0, 6, 7, C.WHITE);
-  rect(g, 0, 1, 7, 6, C.WHITE);
-  const spots = phase % 2 ? [[2, 2], [5, 4], [2, 5]] : [[4, 1], [1, 4], [5, 5]];
-  for (const [x, y] of spots) rect(g, x, y, x + 1, y + 1, C.LINE);
-  return g;
+  for (let y = 0; y < 8; y++)
+    for (let x = 0; x < 8; x++) {
+      const ch = BALL_ROWS[y][x];
+      if (ch === '#') set(g, x, y, C.LINE);
+      else if (ch === '.') set(g, x, y, C.WHITE);
+      else if (ch === 's') set(g, x, y, C.SKIN);
+    }
+  for (const [x, y] of BALL_SPOTS[((phase % 4) + 4) % 4]) if (get(g, x, y) !== C.LINE) set(g, x, y, C.LINE);
+  if (!squash) return g;
+  // Aplastada al picar: 10×6.
+  const q = grid(10, 6);
+  for (let y = 0; y < 6; y++) for (let x = 0; x < 10; x++) q.px[y * 10 + x] = g.px[Math.min(7, Math.round((y * 7) / 5)) * 8 + Math.min(7, Math.round((x * 7) / 9))];
+  return q;
 }
 
 /**

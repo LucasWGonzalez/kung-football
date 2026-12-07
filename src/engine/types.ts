@@ -1,3 +1,4 @@
+import type { Weather } from './weather';
 export type Team = 0 | 1;
 export type Role = 'GK' | 'DF' | 'MF' | 'FW';
 
@@ -14,6 +15,7 @@ export type PState =
   | 'hold'
   | 'celebrate'
   | 'dizzy' // mareado por un especial rival
+  | 'electro' // electrocutado por un rayo o por la pelota electrificada
   // Jugadas de Goal 3 (ver docs/MOVIMIENTOS_JUGADORES.md)
   | 'crouch' // agachado: al caer de un salto o al levantarse
   | 'volley' // volea
@@ -104,6 +106,9 @@ export interface Ball {
   formTimer: number;
   reserved: number; // solo este jugador puede tomarla mientras reservedTimer > 0
   reservedTimer: number;
+  spin: number; // efecto: cuánto dobla la pelota por cuadro mientras vuela recto
+  wet: number; // cuadros que sigue mojada (pasó por un charco)
+  charged: number; // cuadros que sigue electrificada (le cayó un rayo)
 }
 
 export type Phase = 'kickoff' | 'play' | 'goal' | 'halftime' | 'restart' | 'end';
@@ -174,6 +179,7 @@ export interface Env {
   roll: number; // rozamiento de la pelota al rodar (base de la cancha; el terreno de cada punto lo ajusta)
   wind: number; // empuje del viento en X (px/cuadro² sobre la pelota en el aire)
   beat: number; // cuadros restantes de "la cancha late" (temblor)
+  weather: Weather; // clima (engine/weather.ts)
 }
 
 /** Estado de los botones del jugador humano en este cuadro (mantenidos). */

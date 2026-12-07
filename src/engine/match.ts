@@ -13,6 +13,7 @@ import {
 } from './constants';
 import { KICKOFF_SPOTS, KUNG_FC, RIVALES, type TeamDef } from './teams';
 import { attachToOwner, newBall, ownerOf, stepBall } from './ball';
+import { newWeather, updateWeather } from './weather';
 import { stepBody } from './player';
 import { addCharge, isDown, isFree, knockDown, ownGoalX, pass, passTarget, stealBall } from './actions';
 import { keepStacked, moveContacts, NO_PICKUP, punch } from './moves';
@@ -100,7 +101,7 @@ export function newMatch(opts: MatchOptions = {}): Match {
     events: [],
     order: null,
     charge: [0, 0],
-    env: { stadium: st.id, home: homeIdx >= 0 ? (homeIdx as Team) : null, roll: st.roll ?? TERRAINS[st.terrain].roll, wind: 0, beat: 0 },
+    env: { stadium: st.id, home: homeIdx >= 0 ? (homeIdx as Team) : null, roll: st.roll ?? TERRAINS[st.terrain].roll, wind: 0, beat: 0, weather: newWeather(st.id, opts.seed ?? 12345) },
     input: { prev: { ...NO_BUTTONS }, lastTapDir: '', lastTapFrame: -99, lastVert: 0, lastVertFrame: -99, running: false, aHeld: 0, bHeld: 0 },
   };
   setupKickoff(m, 0);
@@ -292,7 +293,8 @@ export function step(m: Match, btn: Buttons = NO_BUTTONS): void {
 /** Viento que cambia de a ratos y la cancha que "late". */
 function updateEnv(m: Match): void {
   const st = STADIUMS[m.env.stadium] ?? STADIUMS.neutral;
-  m.env.wind = st.wind * Math.sin(m.frame / 700);
+  if (!st.weather.length) m.env.wind = 0;
+  updateWeather(m);
   if (st.beatEvery && m.frame % st.beatEvery === 0) m.env.beat = 50;
   if (m.env.beat > 0) {
     m.env.beat--;
