@@ -1,10 +1,17 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.6.1 (jugadas de Goal 3; Boca con sus movimientos dibujados)** · Actualizado: 6 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.7.0 (los 18 equipos con movimientos: cuerpo común, como Goal 3)** · Actualizado: 6 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.7.0
+
+- **Cuerpo común, como en Goal 3**: idea de Lucas. Goal 3 tiene un solo juego de cuerpos animados; cada equipo cambia la paleta y cada jugador pone su cabeza. `tools/cuerpos_comunes.py` lo hace con las poses que Lucas dibujó para Boca: toma el cuerpo del volante (los de campo) y del arquero (los arqueros), ubica en cada pose dónde está la cabeza de Boca (posición y giro), la cambia por la cabeza del jugador de la lámina v0.9, pasa la camiseta y el pantalón a los colores del club con su dibujo (franja, rayas, banda o mitades) y la piel al tono del jugador.
+- Resultado: los 17 equipos que faltaban tienen movimientos (1683 poses) sin dibujar nada nuevo. Boca conserva sus 5 jugadores dibujados uno por uno. Revisión: [movimientos-17-equipos.png](movimientos-17-equipos.png).
+- Las poses donde no se pudo ubicar bien la cabeza de Boca (agachado, chilena, barrida, caída, en el piso, rodando, lateral y alguna más) y las que vinieron con pelota de más (mareado, electrocutado, sobre/bajo un compañero) siguen con el dibujo parado girado. Se arreglan con una sola pose bien dibujada de Boca, que se copia sola a los 18.
+- El juego pesa más (2,5 MB, 0,8 MB comprimido) por las 1818 poses; se puede achicar más adelante.
 
 ## Qué cambió en 0.6.1
 
@@ -111,7 +118,7 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 ## Pendiente
 
 1. Que Lucas juegue y diga si el balance, los especiales y los personajes se ven y se sienten bien.
-1b. Movimientos dibujados por Lucas para los otros 17 equipos (Boca ya está); corregir en Boca las poses señaladas en 0.6.1.
+1b. Ya no hace falta dibujar los 17 equipos (cuerpo común, 0.7.0). Para mejorar: redibujar solo en Boca las poses que no se copian (agachado, chilena, barrida, caída, en el piso, rodando, lateral, mareado, electrocutado, sobre/bajo un compañero) y las de Palermo con pelo oscuro.
 2. Especiales, movimientos de equipo y canchas de los otros 16 equipos.
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.

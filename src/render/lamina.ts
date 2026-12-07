@@ -16,7 +16,7 @@ function at(s: LaminaSprite, x: number, y: number): number {
   return s.px.charCodeAt(y * s.w + x) - 48;
 }
 
-/** Poses dibujadas por Lucas (clave "equipo:puesto:pose", poses de POSE_KEYS). Hoy: Boca. */
+/** Poses de los 18 equipos (clave "equipo:puesto:pose"): Boca dibujada por Lucas; el resto, cuerpo de Boca + colores del club + cabeza de cada jugador. */
 export const LAMINA_POSES: Record<string, LaminaSprite> = POSES_DATA;
 
 /** Poses cuyo dibujo ya trae la pelota a los pies o en las manos: el juego no dibuja la suya encima. */

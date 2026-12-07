@@ -4,6 +4,8 @@ Fuente: guía "FAQ/Move List" de Dammit9x (v1.0, 2008), secciones de controles, 
 
 Plantilla para dibujarlos: [plantilla-movimientos-boca.png](plantilla-movimientos-boca.png) (`tools/plantilla_movimientos.py` la arma para cualquier equipo). De pie 24×32, acostado 32×24, rodando 16×16; mirando a la derecha; ampliado 4× sin suavizar.
 
+Cómo se dibujan (desde la v0.7.0): como en Goal 3, hay un solo juego de cuerpos. Son las poses que Lucas dibujó para Boca; los otros 17 equipos usan ese mismo cuerpo con los colores de su club y la cabeza de cada jugador (`tools/cuerpos_comunes.py`). Para mejorar una pose en los 18 equipos alcanza con redibujarla en Boca.
+
 "En el juego": desde la v0.6.0 todas las jugadas están programadas menos el electrocutado (llega con el clima). Mientras Lucas no dibuja una pose, se ve su dibujo parado de la lámina girado o espejado (chilena cabeza abajo, palomita y patada voladora acostado, rodando girando, tornado dándose vuelta). "Clave" es el nombre de la pose en el juego (`POSE_KEYS`).
 
 | Grupo | Pose | Cómo se hace en Goal 3 | En el juego |
