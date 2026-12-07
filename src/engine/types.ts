@@ -88,6 +88,7 @@ export interface Ball {
 export type Phase = 'kickoff' | 'play' | 'goal' | 'halftime' | 'restart' | 'end';
 
 export interface TeamInfo {
+  id?: string; // id del plantel (para buscar sus dibujos)
   name: string;
   short: string;
   shirt: number; // índices de paleta

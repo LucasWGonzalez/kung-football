@@ -72,7 +72,7 @@ function makePlayers(defs: [TeamDef, TeamDef]): Player[] {
 export function newMatch(opts: MatchOptions = {}): Match {
   const defs: [TeamDef, TeamDef] = [opts.home ?? KUNG_FC, opts.away ?? RIVALES];
   const human = opts.humanTeam === undefined ? 0 : opts.humanTeam;
-  const teams = defs.map((d, i) => ({ ...d.info, attackDir: i === 0 ? 1 : -1, human: human === i })) as [TeamInfo, TeamInfo];
+  const teams = defs.map((d, i) => ({ ...d.info, id: d.id, attackDir: i === 0 ? 1 : -1, human: human === i })) as [TeamInfo, TeamInfo];
   // La cancha: los laterales cambian según el estadio (la Bombonchera es más angosta).
   const st = STADIUMS[opts.stadium ?? 'neutral'] ?? STADIUMS.neutral;
   FIELD.top = st.top;

@@ -5,6 +5,7 @@ import { drawField } from './field';
 import { drawText, textWidth } from './font';
 import { HAIRS, HUD_BG, HUD_LINE, KITS, SKINS } from './palette';
 import { type Camera, SCREEN_H, VIEW_H, VIEW_W, toScreen } from './project';
+import { laminaCanvas, laminaFace, laminaFor } from './lamina';
 import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, HEAD_Y, head, playerSprite, poseFor } from './sprites';
 import { PLAY_SPECIALS, STADIUMS } from '../engine/specials';
 
@@ -37,11 +38,15 @@ function playerColors(m: Match, p: Player): (string | null)[] {
 }
 
 function spriteFor(m: Match, p: Player, pose: PoseKey, flip: boolean): Img {
-  const key = `${p.team}:${p.id}:${pose}:${flip ? 1 : 0}`;
+  const key = `${m.teams[p.team].name}:${p.pos}:${p.role}:${pose}:${flip ? 1 : 0}`; // por equipo y puesto: no se mezcla entre partidos
   let img = cache.get(key);
   if (!img) {
-    const pattern: Pattern = p.role === 'GK' ? 'plain' : (m.teams[p.team].pattern ?? 'plain');
-    img = toCanvas(playerSprite(p.look, pose, pattern), playerColors(m, p), flip);
+    const drawn = laminaFor(m.teams[p.team].id, p.pos);
+    if (drawn) img = laminaCanvas(drawn, pose, flip);
+    else {
+      const pattern: Pattern = p.role === 'GK' ? 'plain' : (m.teams[p.team].pattern ?? 'plain');
+      img = toCanvas(playerSprite(p.look, pose, pattern), playerColors(m, p), flip);
+    }
     cache.set(key, img);
   }
   return img;
@@ -59,10 +64,11 @@ function ballImg(phase: number, special: boolean, blink: boolean): Img {
 }
 
 function portrait(m: Match, p: Player): Img {
-  const key = `face:${p.id}`;
+  const key = `face:${m.teams[p.team].name}:${p.pos}`;
   let img = cache.get(key);
   if (!img) {
-    img = toCanvas(head(p.look), playerColors(m, p), false);
+    const drawn = laminaFor(m.teams[p.team].id, p.pos);
+    img = drawn ? laminaFace(drawn) : toCanvas(head(p.look), playerColors(m, p), false);
     cache.set(key, img);
   }
   return img;
