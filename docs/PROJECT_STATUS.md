@@ -1,16 +1,22 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.4.3 (fútbol 5, planteles v0.9 de Lucas)** · Actualizado: 6 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.5.0 (fútbol 5, planteles v0.9 de Lucas con movimientos)** · Actualizado: 6 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
 
+## Qué cambió en 0.5.0
+
+- **Movimientos de todos los jugadores**: correr (dos cuadros), patear, saltar, cabezazo, festejar, embestir, arquero con la pelota, barrida, caída, en el piso y volada del arquero. Parado sigue siendo el dibujo de la lámina tal cual. En las demás poses va la cabeza de su dibujo, sin tocar, sobre un cuerpo dibujado con su estilo: contorno negro grueso, sombra abajo a la derecha, puños grandes, botines grises, la piel de cada jugador y la camiseta de cada club con su dibujo (rayas, franja, banda, mitades, V). Los arqueros van de naranja con guantes blancos. Código: `src/render/poses.ts`. Hoja de Boca: [movimientos-boca.png](movimientos-boca.png).
+- Prueba nueva: los 90 jugadores tienen todas las poses y la cabeza entra entera en cada cuadro.
+- `tools/poses-sheet.ts` + `tools/poses_sheet_png.py` arman la hoja de movimientos de cualquier equipo para revisarla.
+
 ## Qué cambió en 0.4.0
 
 - **Fútbol 5**: cada equipo tiene arquero (ARQ), defensor (DEF), volante (VOL), enganche (ENG) y delantero (DEL). El saque y las posiciones de la IA van por puesto; el que no saca espera fuera del círculo y el saque va al compañero más cercano.
 - **Los 18 equipos de la lámina**, con los 90 jugadores, su puesto y su estrella ([planteles](PLANTELES.md)). Se eligen en el menú. Las camisetas siguen los colores de cada club: rayas (Racing, San Lorenzo, Estudiantes, Talleres, Central, Banfield), mitades (Newell's), V (Vélez, Huracán), franja (Boca, Gimnasia, Platense, Argentinos) y banda (River).
-- **Los personajes son los de la lámina "Planteles v0.9" de Lucas, píxel por píxel.** Su lámina es pixel art de 24×32 ampliado 4×; `tools/lamina_v09.py` toma cada píxel nativo y lo guarda en `src/render/lamina-data.ts`, sin achicar ni suavizar, así que en el juego se ven nítidos e idénticos. Nombres, puestos, estrellas y arqueros de naranja son los de su lámina ([planteles](PLANTELES.md)). Correr, patear, saltar y caer se arman moviendo piernas y cuerpo del mismo dibujo (`src/render/lamina.ts`); la cara del panel también es la suya. Revisión: [planteles-lamina.png](planteles-lamina.png) y [Boca–River en partido](captura-boca-river.png).
+- **Los personajes son los de la lámina "Planteles v0.9" de Lucas, píxel por píxel.** Su lámina es pixel art de 24×32 ampliado 4×; `tools/lamina_v09.py` toma cada píxel nativo y lo guarda en `src/render/lamina-data.ts`, sin achicar ni suavizar, así que en el juego se ven nítidos e idénticos. Nombres, puestos, estrellas y arqueros de naranja son los de su lámina ([planteles](PLANTELES.md)). La cara del panel también es la suya. Revisión: [planteles-lamina.png](planteles-lamina.png) y [Boca–River en partido](captura-boca-river.png).
 - Intentos anteriores del mismo día descartados: dos dibujados por código ("no se parecen en nada") y uno recortado de la primera lámina (borrosa, achicada).
 - Arreglado: los sprites se guardaban por número de jugador y, al empezar otro partido con otros equipos, podían reaparecer los del partido anterior.
 - El panel muestra el puesto de la estrella (ENG, DEL…).
@@ -37,7 +43,8 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 | Qué | Cómo |
 |---|---|
-| 36/36 pruebas automáticas | `npx vitest run` |
+| 37/37 pruebas automáticas | `npx vitest run` |
+| 90 jugadores × 12 poses, con la cabeza entera en cada cuadro | `tests/render/poses.test.ts` |
 | 18 equipos de 5 con un arquero, una estrella y un puesto de cada uno; colores válidos; perfiles con la misma suma; los 9 clásicos juegan un minuto sin trabarse | `tests/engine/planteles.test.ts` |
 | Menú recorre los 18 equipos; Lepra–Arroyito en Chrome sin errores | Chrome sin interfaz y capturas |
 | Especiales, barra, pared, canchas y menú de 0.3.0 | `tests/engine/parodia.test.ts` |
@@ -78,7 +85,7 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 ## Pendiente
 
 1. Que Lucas juegue y diga si el balance, los especiales y los personajes se ven y se sienten bien.
-1b. Poses propias dibujadas por Lucas (correr, patear, caer) con el mismo estilo de la v0.9, para que las animaciones queden mejor que las armadas desde la guardia.
+1b. Que Lucas revise la hoja de movimientos (Boca) y diga qué pose cambiar; si dibuja poses propias, se cargan en lugar de las nuestras.
 2. Especiales, movimientos de equipo y canchas de los otros 16 equipos.
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.

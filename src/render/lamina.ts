@@ -1,7 +1,8 @@
 // Jugadores dibujados por Lucas en su lámina, llevados a las poses del juego.
-// La lámina trae una sola pose (parado con la guardia); las demás se arman moviendo piernas y cuerpo.
+// Parado es su dibujo tal cual; las demás poses (render/poses.ts) usan su cabeza con cuerpos en su estilo.
 import type { PoseKey } from './sprites';
 import { LAMINA, type LaminaSprite } from './lamina-data';
+import { buildPose, KITS_V09 } from './poses';
 
 export type Img = HTMLCanvasElement;
 
@@ -9,68 +10,41 @@ export function laminaFor(teamId: string | undefined, pos: string): LaminaSprite
   return (teamId && LAMINA[`${teamId}:${pos}`]) || null;
 }
 
-const legsOf = (h: number) => Math.round(h * 0.22); // filas de abajo que se mueven al correr
-
 /** Píxel (índice de paleta) del dibujo de la lámina, 0 = transparente. */
 function at(s: LaminaSprite, x: number, y: number): number {
   if (x < 0 || y < 0 || x >= s.w || y >= s.h) return 0;
   return s.px.charCodeAt(y * s.w + x) - 48;
 }
 
-/** Desplazamiento (dx, dy) de cada fila según la pose. */
-function shiftFor(pose: PoseKey, y: number, h: number, x: number, w: number): [number, number] {
-  const legs = y >= h - legsOf(h);
-  const front = x >= w / 2;
-  switch (pose) {
-    case 'runA':
-      return legs ? [front ? 2 : -2, 0] : [1, -1];
-    case 'runB':
-      return legs ? [front ? -1 : 1, 0] : [0, 0];
-    case 'kick':
-      return legs && front ? [3, -2] : [-1, 0];
-    case 'jump':
-      return legs ? [front ? 1 : -1, -2] : [0, 0];
-    case 'tackle':
-      return legs ? [0, 0] : [2, 1];
-    default:
-      return [0, 0];
-  }
-}
-
-/** Dibuja el jugador de la lámina en una pose, mirando a la derecha (o espejado). */
-export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean): Img {
-  const lying = pose === 'slide' || pose === 'fall' || pose === 'down' || pose === 'dive';
-  const pad = 4;
-  const W = s.w + pad * 2;
-  const H = s.h + pad;
+/**
+ * Dibuja el jugador en una pose, mirando a la derecha (o espejado). Parado es el dibujo de la
+ * lámina tal cual; las demás poses llevan su cabeza sobre un cuerpo dibujado en su estilo.
+ */
+export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, teamId = '', gk = false): Img {
   const c = document.createElement('canvas');
   const ctx = c.getContext('2d')!;
-  if (lying) {
-    // Acostado: el dibujo rotado (de espaldas al piso; la volada del arquero, hacia adelante).
-    c.width = s.h + pad;
-    c.height = s.w;
-    ctx.translate(pose === 'dive' ? s.h : 0, pose === 'dive' ? 0 : s.w);
-    ctx.rotate(pose === 'dive' ? Math.PI / 2 : -Math.PI / 2);
+  const kit = KITS_V09[teamId];
+  if (pose === 'stand' || !kit) {
+    c.width = s.w;
+    c.height = s.h;
     for (let y = 0; y < s.h; y++)
       for (let x = 0; x < s.w; x++) {
         const v = at(s, x, y);
         if (!v) continue;
         ctx.fillStyle = s.pal[v - 1];
-        ctx.fillRect(x, y, 1, 1);
+        ctx.fillRect(flip ? s.w - 1 - x : x, y, 1, 1);
       }
-    if (flip) return mirror(c);
     return c;
   }
-  c.width = W;
-  c.height = H;
-  for (let y = 0; y < s.h; y++)
-    for (let x = 0; x < s.w; x++) {
-      const v = at(s, x, y);
-      if (!v) continue;
-      const [dx, dy] = shiftFor(pose, y, s.h, x, s.w);
-      ctx.fillStyle = s.pal[v - 1];
-      const X = pad + x + dx;
-      ctx.fillRect(flip ? W - 1 - X : X, pad + y + dy, 1, 1);
+  const g = buildPose(s, pose, kit, gk);
+  c.width = g.w;
+  c.height = g.h;
+  for (let y = 0; y < g.h; y++)
+    for (let x = 0; x < g.w; x++) {
+      const col = g.px[y * g.w + x];
+      if (!col) continue;
+      ctx.fillStyle = col;
+      ctx.fillRect(flip ? g.w - 1 - x : x, y, 1, 1);
     }
   return c;
 }

@@ -80,9 +80,22 @@ for ti, team in enumerate(TEAMS):
                     hit = len(pal) - 1
                 grid[yy, xx] = hit + 1
         assert len(pal) < 75, (team, len(pal), bx0, bx1, y_top, y_end, pal[:12])
-        # En la lámina miran a la izquierda; el juego los dibuja mirando a la derecha.
-        grid = grid[:, ::-1]
-        out[f'{team}:{POS[pi]}'] = {'w': w, 'h': H, 'pal': pal, 'px': ''.join(chr(48 + v) for v in grid.flatten())}
+        # En la lámina v0.9 ya miran a la derecha, como los dibuja el juego.
+        # Colores de cada jugador para armar las otras poses: piel, camiseta, detalle, pantalón y botín.
+        from collections import Counter
+        def rgb(i):
+            return np.array([int(pal[i - 1][j:j + 2], 16) for j in (1, 3, 5)])
+        def common(rows, cols, ok, n=1):
+            cnt = Counter(int(v) for v in grid[rows, cols].flatten() if v and ok(rgb(v)))
+            return [pal[v - 1] for v, _ in cnt.most_common(n)]
+        dark = lambda c: c.sum() < 120
+        skinlike = lambda c: c[0] > 150 and c[0] > c[1] > c[2] and c[0] - c[2] > 60 and not (c[0] > 230 and c[2] < 40)
+        skin = common(slice(8, 16), slice(0, w), lambda c: skinlike(c), 2)
+        kit = common(slice(15, 24), slice(4, w - 4), lambda c: not dark(c) and not skinlike(c), 2)
+        shorts = common(slice(24, 28), slice(0, w), lambda c: not dark(c) and not skinlike(c), 1)
+        shoe = common(slice(29, 32), slice(0, w), lambda c: not skinlike(c), 2)
+        colors = {'skin': skin, 'kit': kit, 'shorts': shorts, 'shoe': shoe}
+        out[f'{team}:{POS[pi]}'] = {'w': w, 'h': H, 'pal': pal, 'px': ''.join(chr(48 + v) for v in grid.flatten()), 'colors': colors}
         if PREVIEW:
             t = Image.new('RGBA', (w, H), (0, 0, 0, 0))
             for yy in range(H):
