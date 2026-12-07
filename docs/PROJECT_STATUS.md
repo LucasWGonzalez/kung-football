@@ -1,10 +1,18 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.7.0 (los 18 equipos con movimientos: cuerpo común, como Goal 3)** · Actualizado: 6 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.8.0 (las 18 canchas con su terreno y dibujo nuevo)** · Actualizado: 6 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.8.0
+
+- **Tipos de terreno aprobados por Lucas**: tierra, pasto, pasto alto, pasto duro, pasto mojado, potrero, arena y barro (`src/engine/terrain.ts`). Cambian cómo rueda y pica la pelota, cuánto corren los jugadores y cuánto resbala una barrida; en potrero algunos piques salen torcidos. Canchas mixtas: Banfield (peladas de tierra) y Ferro (arena en las áreas). Detalle en [CANCHAS_Y_CLASICOS.md](CANCHAS_Y_CLASICOS.md).
+- **Las 18 canchas en el juego**, cada una con su terreno, se eligen en el menú. Boca y Argentinos son más angostas.
+- **Dibujo nuevo de la cancha** (Lucas: "quedaron muy feas"): en vez de ruido marrón, el piso se arma con dibujos chicos que se repiten, como en la NES, con un dibujo propio para cada terreno; líneas de cal de dos píxeles, parejas y con sombra; punto del penal y del medio; tribuna con hinchas en los colores del local y carteles con el nombre del estadio. Revisión: [canchas-18.png](canchas-18.png) y [captura en partido](captura-canchas-boca.png).
+- 3 pruebas nuevas de terreno: 58/58.
+- Falta: los efectos propios de cada estadio y el clima (lluvia, rayos, niebla, polvo, calor, tornado), salvo los de La Bombonchera y El Monumentazo, que ya estaban.
 
 ## Qué cambió en 0.7.0
 
@@ -72,7 +80,8 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 | Qué | Cómo |
 |---|---|
-| 55/55 pruebas automáticas | `npx vitest run` |
+| 58/58 pruebas automáticas | `npx vitest run` |
+| Las 18 canchas con dueño y terreno; la pelota rueda menos en barro y más en pasto mojado; arena en las áreas de Ferro y peladas en Banfield | `tests/engine/terrain.test.ts` |
 | Las poses cargadas de Boca son poses del juego, de jugadores de la lámina y de tamaño razonable | `tests/render/poses.test.ts` |
 | Cada jugada nueva (cabezazo, chilena, tornado, palomita, gambeta, patada voladora, sobre la pelota, sobre un compañero, rodar, agachado, arquero, bronca, lateral) y que la IA las use | `tests/engine/moves.test.ts` |
 | 90 jugadores × 12 poses, con la cabeza entera en cada cuadro | `tests/render/poses.test.ts` |
@@ -119,7 +128,7 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 1. Que Lucas juegue y diga si el balance, los especiales y los personajes se ven y se sienten bien.
 1b. Ya no hace falta dibujar los 17 equipos (cuerpo común, 0.7.0). Para mejorar: redibujar solo en Boca las poses que no se copian (agachado, chilena, barrida, caída, en el piso, rodando, lateral, mareado, electrocutado, sobre/bajo un compañero) y las de Palermo con pelo oscuro.
-2. Especiales, movimientos de equipo y canchas de los otros 16 equipos.
+2. Especiales y movimientos de equipo de los otros 16 equipos; efectos propios de cada estadio (las canchas y su terreno ya están, 0.8.0).
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.
 5. Electrocutado (con el clima). El resto de las jugadas de Goal 3 ya está (0.6.0).

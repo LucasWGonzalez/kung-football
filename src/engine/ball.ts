@@ -6,6 +6,9 @@ import {
   DRIBBLE_OFFSET,
   FIELD,
 } from './constants';
+import { STADIUMS } from './specials';
+import { TERRAINS, terrainAt } from './terrain';
+import { rand } from './util';
 
 export function newBall(): Ball {
   return { x: FIELD.cx, y: FIELD.cy, z: 0, vx: 0, vy: 0, vz: 0, owner: -1, flat: 0, special: '', lastTouch: 0, lastKicker: -1, noPickup: 0, form: '', formTimer: 0, reserved: -1, reservedTimer: 0 };
@@ -81,13 +84,25 @@ export function stepBall(m: Match): BallResult {
     b.z += b.vz;
   }
 
+  // Terreno donde está la pelota: cómo pica y cómo rueda.
+  const st = STADIUMS[m.env.stadium] ?? STADIUMS.neutral;
+  const here = terrainAt(st.terrain, st.zones ?? null, b.x, b.y);
+  const t = TERRAINS[here];
   if (b.z <= 0) {
     b.z = 0;
-    if (b.vz < -1) res.bounced = true;
+    if (b.vz < -1) {
+      res.bounced = true;
+      // Potrero: algunos piques salen torcidos.
+      if (t.bumpy > 0 && rand(m) < t.bumpy) {
+        b.vx += (rand(m) - 0.5) * 1.2;
+        b.vy += (rand(m) - 0.5) * 1.2;
+      }
+    }
     if (b.form === 'globo') b.form = '';
-    b.vz = b.vz < -0.8 ? -b.vz * BALL_BOUNCE : 0;
+    b.vz = b.vz < -0.8 ? -b.vz * BALL_BOUNCE * t.bounce : 0;
   }
-  const f = b.z === 0 ? m.env.roll : AIR_FRICTION;
+  const roll = here === st.terrain ? m.env.roll : t.roll;
+  const f = b.z === 0 ? roll : AIR_FRICTION;
   b.vx *= f;
   b.vy *= f;
   if (Math.abs(b.vx) < 0.02) b.vx = 0;

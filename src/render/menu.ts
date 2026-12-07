@@ -8,7 +8,8 @@ import { SCREEN_H, VIEW_W } from './project';
 
 // Pantalla de elección: equipo propio, rival y cancha. Cruceta para elegir, A para jugar.
 const TEAM_IDS = TEAM_ORDER;
-const STADIUM_IDS = ['bombonchera', 'monumentazo', 'neutral'];
+// Las 18 canchas en el orden de los equipos, y la neutral.
+const STADIUM_IDS = Object.keys(STADIUMS).filter((k) => k !== 'neutral').concat('neutral');
 
 export interface MenuState {
   row: number; // 0 equipo, 1 rival, 2 cancha, 3 jugar

@@ -16,6 +16,7 @@ import { attachToOwner, newBall, ownerOf, stepBall } from './ball';
 import { stepBody } from './player';
 import { addCharge, isDown, isFree, knockDown, ownGoalX, pass, passTarget, stealBall } from './actions';
 import { keepStacked, moveContacts, NO_PICKUP, punch } from './moves';
+import { TERRAINS, terrainAt } from './terrain';
 import { STADIUMS } from './specials';
 import { keeperThink } from './keeper';
 import { nearest, think } from './ai';
@@ -99,7 +100,7 @@ export function newMatch(opts: MatchOptions = {}): Match {
     events: [],
     order: null,
     charge: [0, 0],
-    env: { stadium: st.id, home: homeIdx >= 0 ? (homeIdx as Team) : null, roll: st.roll, wind: 0, beat: 0 },
+    env: { stadium: st.id, home: homeIdx >= 0 ? (homeIdx as Team) : null, roll: st.roll ?? TERRAINS[st.terrain].roll, wind: 0, beat: 0 },
     input: { prev: { ...NO_BUTTONS }, lastTapDir: '', lastTapFrame: -99, lastVert: 0, lastVertFrame: -99, running: false, aHeld: 0, bHeld: 0 },
   };
   setupKickoff(m, 0);
@@ -303,7 +304,18 @@ function updateEnv(m: Match): void {
 /** El visitante sufre completo el efecto de la cancha; el local casi no lo nota. */
 function applyStadium(m: Match): void {
   const home = m.env.home;
+  const st = STADIUMS[m.env.stadium] ?? STADIUMS.neutral;
   for (const p of m.players) {
+    // Terreno: arena y barro frenan a todos; en barro y pasto mojado la barrida resbala más.
+    const t = TERRAINS[terrainAt(st.terrain, st.zones ?? null, p.x, p.y)];
+    if (p.z === 0 && (p.state === 'run' || p.state === 'dribble')) {
+      p.vx *= t.speed;
+      p.vy *= t.speed;
+    }
+    if (p.state === 'slide' && t.slide !== 1) {
+      p.vx *= 1 + (t.slide - 1) * 0.02;
+      p.vy *= 1 + (t.slide - 1) * 0.02;
+    }
     if (p.state !== 'run' || p.team === home) continue;
     if (m.env.beat > 0) {
       p.vx *= 0.85;

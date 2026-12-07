@@ -171,7 +171,7 @@ export interface Match {
 export interface Env {
   stadium: string;
   home: Team | null; // dueño de casa (null = neutral)
-  roll: number; // rozamiento de la pelota al rodar
+  roll: number; // rozamiento de la pelota al rodar (base de la cancha; el terreno de cada punto lo ajusta)
   wind: number; // empuje del viento en X (px/cuadro² sobre la pelota en el aire)
   beat: number; // cuadros restantes de "la cancha late" (temblor)
 }

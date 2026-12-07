@@ -1,6 +1,6 @@
 # Canchas y clásicos — modo parodia argentina
 
-Estado: **aprobado por Lucas (canchas, 30/11/2026)**; clásicos en propuesta. No implementado.
+Estado: **aprobado por Lucas (canchas 30/11, tipos de terreno 7/12/2026)**. Canchas con su terreno y su dibujo implementadas en la v0.8.0; efectos especiales de cada estadio y clima, todavía no (salvo La Bombonchera y El Monumentazo). Clásicos en propuesta.
 
 Base de Goal 3 (guía FAQ de Dammit9x): terrenos de pasto, tierra o arena (la arena siempre es lenta); zonas mojadas que frenan y ponen la pelota "azul" y lenta; viento que empuja jugadores y pelota; rayos que derriban y electrifican la pelota; tornados que levantan jugadores y pelota.
 
@@ -28,6 +28,25 @@ Nombres de estadios: parodias, no los nombres reales.
 | Banfield | El Sur Florido | Pasto con peladas | Zonas de tierra mezcladas: la velocidad cambia según dónde se pisa | 2 |
 | Ferro | El Tablón | Pasto, arena en las áreas | Tribunas de madera que tiemblan con los goles; arena que frena en las áreas | 3 |
 | Platense | La Pecera | Pasto húmedo | Niebla del río que achica la vista; charcos | 4 |
+
+## Tipos de terreno (aprobados 7/12/2026)
+
+Como en Goal 3, el terreno cambia cómo rueda y pica la pelota y cuánto corren los jugadores. El clima va aparte. Valores relativos a la tierra de Goal 3 (medida en la ROM); código en `src/engine/terrain.ts`.
+
+| Tipo | Rueda | Pique | Velocidad jugadores | Rasgo | Dibujo |
+|---|---|---|---|---|---|
+| Tierra | 100 | 100 | 100 | (como Goal 3) | naranja con trama fina y piedritas |
+| Pasto | 106 | 100 | 100 | — | verde con franjas de corte |
+| Pasto alto | 82 | 90 | 95 | pases rasantes se frenan | verde oscuro con matas |
+| Pasto duro | 112 | 130 | 100 | pique alto, ideal para cabezazos | verde amarillento con manchas secas |
+| Pasto mojado | 124 | 85 | 100 | la pelota resbala; las barridas van más lejos | verde brillante con reflejos |
+| Potrero | 95 | 110 | 100 | pozos: algunos piques salen torcidos | tierra marrón con pozos |
+| Arena | 60 | 50 | 85 | todo lento | arena clara con ondas |
+| Barro | 55 | 40 | 85 | la pelota se clava; las barridas resbalan | marrón oscuro con charcos |
+
+Canchas: pasto (Boca, Independiente, Racing, Central), pasto duro (River, Vélez, Newell's), pasto alto (San Lorenzo), pasto mojado (Lanús, Platense), tierra (Gimnasia, Talleres, Belgrano y la neutral), potrero (Huracán, Argentinos), barro (Estudiantes), mixtas: Banfield (pasto con peladas de tierra) y Ferro (pasto, arena en las áreas). Argentinos y Boca son más angostas.
+
+Dibujo (`src/render/field.ts`): como en la NES, el piso se arma con dibujos chicos que se repiten; líneas de cal de dos píxeles con sombra; tribuna con hinchas en los colores del local; carteles alternados con el nombre del estadio y "KUNG FOOTBALL". Revisión: [canchas-18.png](canchas-18.png).
 
 ### Implementación prevista
 

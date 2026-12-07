@@ -1,3 +1,4 @@
+import type { TerrainId, Zones } from './terrain';
 // Registro de supertiros, especiales de juego, movimientos de equipo y estadios.
 // Los números salen del balance de docs/ESTRELLAS_Y_ESPECIALES.md:
 // supertiro Potencia + Engaño + Facilidad = 9; especial Efecto + Alcance + Facilidad = 8.
@@ -59,13 +60,36 @@ export interface Stadium {
   owner: string | null; // id del equipo local
   top: number; // laterales de la cancha (más juntos = cancha angosta)
   bottom: number;
-  roll: number; // rozamiento al rodar (más alto = pelota más rápida)
+  terrain: TerrainId; // tipo de terreno (engine/terrain.ts)
+  zones?: Zones; // canchas con más de un terreno
+  crowd: [string, string]; // colores de la hinchada (los del local)
+  roll?: number; // rozamiento propio, si la cancha es más rápida que su terreno
   wind: number;
   beatEvery: number; // cada cuántos cuadros "late" (0 = nunca)
 }
 
+const N = 48; // laterales normales
+const S = 336;
+
+/** Las 18 canchas aprobadas (docs/CANCHAS_Y_CLASICOS.md) y la neutral. */
 export const STADIUMS: Record<string, Stadium> = {
-  neutral: { id: 'neutral', name: 'CANCHA NEUTRAL', owner: null, top: 48, bottom: 336, roll: 0.982, wind: 0, beatEvery: 0 },
-  bombonchera: { id: 'bombonchera', name: 'LA BOMBONCHERA', owner: 'ribera', top: 72, bottom: 312, roll: 0.982, wind: 0, beatEvery: 540 },
-  monumentazo: { id: 'monumentazo', name: 'EL MONUMENTAZO', owner: 'nunez', top: 48, bottom: 336, roll: 0.988, wind: 0.01, beatEvery: 0 },
+  neutral: { id: 'neutral', name: 'CANCHA NEUTRAL', owner: null, top: N, bottom: S, terrain: 'tierra', crowd: ['#e05030', '#3050c0'], wind: 0, beatEvery: 0 },
+  bombonchera: { id: 'bombonchera', name: 'LA BOMBONCHERA', owner: 'ribera', top: 72, bottom: 312, terrain: 'pasto', crowd: ['#102c8c', '#f8d000'], wind: 0, beatEvery: 540 },
+  monumentazo: { id: 'monumentazo', name: 'EL MONUMENTAZO', owner: 'nunez', top: N, bottom: S, terrain: 'pastoDuro', crowd: ['#f8f8f8', '#e40028'], roll: 0.988, wind: 0.01, beatEvery: 0 },
+  libertador: { id: 'libertador', name: 'EL LIBERTADOR', owner: 'indep', top: N, bottom: S, terrain: 'pasto', crowd: ['#e40028', '#f8f8f8'], wind: 0, beatEvery: 0 },
+  cilindron: { id: 'cilindron', name: 'EL CILINDRON', owner: 'racing', top: N, bottom: S, terrain: 'pasto', crowd: ['#68b8f8', '#f8f8f8'], wind: 0, beatEvery: 0 },
+  gasometrito: { id: 'gasometrito', name: 'EL GASOMETRITO', owner: 'sanlorenzo', top: N, bottom: S, terrain: 'pastoAlto', crowd: ['#102c8c', '#c01830'], wind: 0, beatEvery: 0 },
+  duko: { id: 'duko', name: 'PALACIO DUKO', owner: 'huracan', top: N, bottom: S, terrain: 'potrero', crowd: ['#f8f8f8', '#e40028'], wind: 0, beatEvery: 0 },
+  unoymedio: { id: 'unoymedio', name: 'EL UNO Y MEDIO', owner: 'estudiantes', top: N, bottom: S, terrain: 'barro', crowd: ['#e40028', '#f8f8f8'], wind: 0, beatEvery: 0 },
+  bosquecito: { id: 'bosquecito', name: 'EL BOSQUECITO', owner: 'gimnasia', top: N, bottom: S, terrain: 'tierra', crowd: ['#f8f8f8', '#102c8c'], wind: 0, beatEvery: 0 },
+  fortinazo: { id: 'fortinazo', name: 'EL FORTINAZO', owner: 'velez', top: N, bottom: S, terrain: 'pastoDuro', crowd: ['#f8f8f8', '#2050e0'], wind: 0, beatEvery: 0 },
+  colosito: { id: 'colosito', name: 'EL COLOSITO', owner: 'newells', top: N, bottom: S, terrain: 'pastoDuro', crowd: ['#e40028', '#181818'], wind: 0, beatEvery: 0 },
+  gigantito: { id: 'gigantito', name: 'EL GIGANTITO', owner: 'central', top: N, bottom: S, terrain: 'pasto', crowd: ['#102c8c', '#f8d000'], wind: 0, beatEvery: 0 },
+  semillero: { id: 'semillero', name: 'EL SEMILLERO', owner: 'argentinos', top: 64, bottom: 320, terrain: 'potrero', crowd: ['#e40028', '#f8f8f8'], wind: 0, beatEvery: 0 },
+  butiquita: { id: 'butiquita', name: 'LA BUTIQUITA', owner: 'talleres', top: N, bottom: S, terrain: 'tierra', crowd: ['#102c8c', '#f8f8f8'], wind: 0, beatEvery: 0 },
+  gigantebarrio: { id: 'gigantebarrio', name: 'EL GIGANTE DEL BARRIO', owner: 'belgrano', top: N, bottom: S, terrain: 'tierra', crowd: ['#68b8f8', '#181818'], wind: 0, beatEvery: 0 },
+  fortalezita: { id: 'fortalezita', name: 'LA FORTALEZITA', owner: 'lanus', top: N, bottom: S, terrain: 'pastoMojado', crowd: ['#801828', '#f8f8f8'], wind: 0, beatEvery: 0 },
+  surflorido: { id: 'surflorido', name: 'EL SUR FLORIDO', owner: 'banfield', top: N, bottom: S, terrain: 'pasto', zones: 'peladas', crowd: ['#187830', '#f8f8f8'], wind: 0, beatEvery: 0 },
+  tablon: { id: 'tablon', name: 'EL TABLON', owner: 'ferro', top: N, bottom: S, terrain: 'pasto', zones: 'areasArena', crowd: ['#187830', '#f8f8f8'], wind: 0, beatEvery: 0 },
+  pecera: { id: 'pecera', name: 'LA PECERA', owner: 'platense', top: N, bottom: S, terrain: 'pastoMojado', crowd: ['#7c4818', '#f8f8f8'], wind: 0, beatEvery: 0 },
 };

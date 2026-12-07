@@ -1,13 +1,13 @@
 import type { Match, Player } from '../engine/types';
 import { FIELD } from '../engine/constants';
 import { clockSeconds } from '../engine/match';
-import { drawField } from './field';
+import { BOARD_W, drawField, standRows } from './field';
 import { drawText, textWidth } from './font';
 import { HAIRS, HUD_BG, HUD_LINE, KITS, SKINS } from './palette';
-import { type Camera, SCREEN_H, VIEW_H, VIEW_W, toScreen } from './project';
+import { type Camera, SCREEN_H, VIEW_H, VIEW_W, scaleAt, toScreen } from './project';
 import { hasOwnPose, laminaCanvas, laminaFace, laminaFor, POSES_WITH_BALL } from './lamina';
 import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, HEAD_Y, head, playerSprite, poseFor } from './sprites';
-import { PLAY_SPECIALS, STADIUMS } from '../engine/specials';
+import { PLAY_SPECIALS, STADIUMS, type Stadium } from '../engine/specials';
 
 type Img = HTMLCanvasElement;
 
@@ -167,14 +167,33 @@ function shadow(ctx: CanvasRenderingContext2D, x: number, y: number, w: number):
   ctx.fillRect(Math.round(x - w / 2 + 1), Math.round(y - 2), w - 2, 4);
 }
 
+/** Texto de los carteles: el nombre del estadio y el del juego, alternados. */
+function drawBoards(ctx: CanvasRenderingContext2D, cam: Camera, st: Stadium): void {
+  const { standEnd, boardEnd } = standRows();
+  const wy = (standEnd + boardEnd) / 2;
+  if (wy - cam.y < -8 || wy - cam.y > VIEW_H) return;
+  const s = scaleAt(wy);
+  const first = Math.floor(((cam.x - FIELD.cx) / s + FIELD.cx + 4096) / BOARD_W) - 1;
+  for (let k = first; k < first + 5; k++) {
+    const mid = k * BOARD_W - 4096 + BOARD_W / 2;
+    const sx = FIELD.cx + (mid - FIELD.cx) * s - cam.x;
+    const text = k & 1 ? 'KUNG FOOTBALL' : st.name;
+    const w = text.length * 6;
+    const dark = !(k & 1) && st.crowd[0] !== '#f8f8f8';
+    drawText(ctx, text, Math.round(sx - w / 2), Math.round(wy - cam.y - 3), k & 1 ? '#c01818' : dark ? '#f8f8f8' : '#202050');
+  }
+}
+
 export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera): void {
   ctx.imageSmoothingEnabled = false;
   if (!fieldImage) fieldImage = ctx.createImageData(VIEW_W, VIEW_H);
   // La Bombonchera "late": la imagen tiembla.
   const shake = m.env.beat > 0 ? (m.frame % 4 < 2 ? 1 : -1) : 0;
   const camI = { x: Math.round(cam.x), y: Math.round(cam.y) + shake };
-  drawField(fieldImage.data, camI);
+  const st = STADIUMS[m.env.stadium] ?? STADIUMS.neutral;
+  drawField(fieldImage.data, camI, st);
   ctx.putImageData(fieldImage, 0, 0);
+  drawBoards(ctx, camI, st);
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 0, VIEW_W, VIEW_H);
