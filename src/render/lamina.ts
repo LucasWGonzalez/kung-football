@@ -88,18 +88,27 @@ function mirror(src: Img): Img {
   return c;
 }
 
-/** Cara para el panel: la parte de arriba del dibujo. */
-export function laminaFace(s: LaminaSprite, rows = 15, width = 16): Img {
-  const top = s.px.indexOf(s.px.match(/[^0]/)?.[0] ?? '1');
-  const y0 = Math.max(0, Math.floor(top / s.w) - 1); // desde donde empieza el pelo
+/** Cara para el panel: la cabeza entera (pelo, cara y cuello), centrada en la cabeza del dibujo. */
+export function laminaFace(s: LaminaSprite, rows = 22, width = 20): Img {
+  let y0 = 0;
+  while (y0 < s.h && ![...Array(s.w).keys()].some((x) => at(s, x, y0))) y0++;
+  // Ancho de la cabeza: columnas ocupadas en las primeras 14 filas desde el pelo.
+  let x0 = s.w;
+  let x1 = 0;
+  for (let y = y0; y < Math.min(s.h, y0 + 14); y++)
+    for (let x = 0; x < s.w; x++)
+      if (at(s, x, y)) {
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+      }
+  const ox = Math.round((x0 + x1 + 1) / 2 - width / 2);
   const c = document.createElement('canvas');
   c.width = width;
   c.height = rows;
   const ctx = c.getContext('2d')!;
-  const ox = Math.round((s.w - width) / 2);
   for (let y = 0; y < rows; y++)
     for (let x = 0; x < width; x++) {
-      const v = at(s, x + ox, y + y0);
+      const v = at(s, x + ox, y + y0 - 1);
       if (!v) continue;
       ctx.fillStyle = s.pal[v - 1];
       ctx.fillRect(x, y, 1, 1);

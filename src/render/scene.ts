@@ -202,7 +202,7 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
   noteEvents(m);
   const camI = { x: Math.round(cam.x), y: Math.round(cam.y) + shake };
   const st = STADIUMS[m.env.stadium] ?? STADIUMS.neutral;
-  drawField(fieldImage.data, camI, st, m.env.weather, m.frame);
+  drawField(fieldImage.data, camI, st, m.env.weather, m.frame, m.phase === 'goal' || m.phase === 'kickoff' && m.phaseTimer < 90);
   ctx.putImageData(fieldImage, 0, 0);
   drawBoards(ctx, camI, st);
   ctx.save();
@@ -355,26 +355,28 @@ function drawHud(ctx: CanvasRenderingContext2D, m: Match): void {
     const info = m.teams[t];
     drawText(ctx, info.name, x0, VIEW_H + 7, '#f8f8f8');
     const cap = m.players.find((p) => p.team === t && p.captain)!;
+    // Cara del capitán entera, sobre el color de la camiseta.
     ctx.fillStyle = KITS[info.shirt];
-    ctx.fillRect(x0, VIEW_H + 17, 20, 18);
-    ctx.drawImage(portrait(m, cap), x0 + 2, VIEW_H + 20);
+    ctx.fillRect(x0, VIEW_H + 15, 24, 26);
+    const face = portrait(m, cap);
+    ctx.drawImage(face, x0 + 12 - Math.floor(face.width / 2), VIEW_H + 40 - face.height);
     ctx.strokeStyle = '#f8f8f8';
-    ctx.strokeRect(x0 + 0.5, VIEW_H + 17.5, 19, 17);
-    // Hasta 10 letras entran en el recuadro.
-    drawText(ctx, cap.name.slice(0, 10), x0 + 22, VIEW_H + 19, '#f8f8f8');
-    drawText(ctx, `${cap.pos} ${cap.number}`, x0 + 22, VIEW_H + 28, '#58d8f8');
-    drawText(ctx, String(m.score[t]), x0 + 34, VIEW_H + 39, '#f8b800', 2);
+    ctx.strokeRect(x0 + 0.5, VIEW_H + 15.5, 23, 25);
+    // Hasta 9 letras entran al lado de la cara.
+    drawText(ctx, cap.name.slice(0, 9), x0 + 27, VIEW_H + 17, '#f8f8f8');
+    drawText(ctx, `${cap.pos} ${cap.number}`, x0 + 27, VIEW_H + 26, '#58d8f8');
+    drawText(ctx, String(m.score[t]), x0 + 44, VIEW_H + 35, '#f8b800', 2);
+    const full = !!cap.play && m.charge[t] >= 100;
     if (cap.play) {
-      // Barra del especial de juego; parpadea cuando está llena.
-      const full = m.charge[t] >= 100;
+      // Barra del especial de juego, debajo de la cara; parpadea cuando está llena.
       ctx.fillStyle = '#000000';
-      ctx.fillRect(x0, VIEW_H + 37, 20, 5);
+      ctx.fillRect(x0, VIEW_H + 43, 24, 5);
       ctx.fillStyle = full ? (Math.floor(m.frame / 8) % 2 ? '#f8f800' : '#f83800') : '#58d8f8';
-      ctx.fillRect(x0 + 1, VIEW_H + 38, Math.round((18 * m.charge[t]) / 100), 3);
-      if (full) drawText(ctx, PLAY_SPECIALS[cap.play].name, x0, VIEW_H + 45, '#f8f800');
+      ctx.fillRect(x0 + 1, VIEW_H + 44, Math.round((22 * m.charge[t]) / 100), 3);
     }
     const owner = m.ball.owner >= 0 ? m.players[m.ball.owner] : null;
-    if (owner && owner.team === t) drawText(ctx, owner.name, x0, VIEW_H + 53, '#f8f8f8');
+    if (full && Math.floor(m.frame / 40) % 2 === 0) drawText(ctx, PLAY_SPECIALS[cap.play].name, x0, VIEW_H + 51, '#f8f800');
+    else if (owner && owner.team === t) drawText(ctx, owner.name.slice(0, 13), x0, VIEW_H + 51, '#f8f8f8');
   }
   // Reloj y minimapa.
   const secs = clockSeconds(m);

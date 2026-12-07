@@ -1,10 +1,15 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.9.0 (clima de Goal 3 y pelota nueva)** · Actualizado: 7 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.9.1 (tribuna con hinchas y caras del panel enteras)** · Actualizado: 7 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.9.1
+
+- **Caras del panel enteras** (Lucas: "las caras en el detalle inferior están cortadas"): el recuadro se agrandó a 24×26 y muestra la cabeza completa del dibujo de la lámina, centrada. La barra del especial pasó abajo de la cara.
+- **Tribuna con hinchas como en Goal 3**: cada hincha es un muñequito de 8×10 con cabeza grande, pelo, ojos y la camiseta del local; filas corridas, alguna bandera, y de a ratos alguno salta y levanta los brazos. En el gol y al salir a la cancha saltan todos. Revisión: [tribuna-y-panel.png](tribuna-y-panel.png).
 
 ## Qué cambió en 0.9.0
 

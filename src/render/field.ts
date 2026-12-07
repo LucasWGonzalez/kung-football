@@ -137,19 +137,54 @@ function onLine(wx: number, wy: number, s: number): number {
 }
 
 /** Tribuna: hinchas de 4×6 en escalones, con los colores del local. */
-function crowd(X: number, Y: number, st: Stadium): RGB {
-  const row = Math.floor(Y / 6);
-  const col = Math.floor((X + row * 2) / 4);
-  const yy = Y - row * 6;
-  const xx = X + row * 2 - col * 4;
-  if (yy === 5 || xx === 3) return DARK; // escalón y espacio entre hinchas
+// Hincha de 8×10: 'o' contorno, 'h' pelo, 's' piel, 'e' ojo, 'c' camiseta, 'k' cuello/franja.
+const FAN_DOWN = ['  oooo  ', ' ohhhho ', 'ohhhhhho', 'ohsesseo', ' osssso ', ' oossoo ', 'occkkcco', 'occcccco', 'occcccco', 'oooooooo'];
+const FAN_UP = ['so oooo s', 'soohhhhos', 'cohhhhhoc', 'cohsesseoc', 'c osssso c', ' ooosoo ', 'occkkcco', 'occcccco', 'occcccco', 'oooooooo'];
+// Con los brazos arriba: las manos (s) y mangas (c) van por fuera de la cabeza.
+const FAN_UP8 = ['s oooo s', 'sohhhhos', 'chhhhhhc', 'chsesshc', 'cosssso c', ' oossoo ', 'occkkcco', 'occcccco', 'occcccco', 'oooooooo'].map((r) => r.slice(0, 8));
+void FAN_UP;
+const HAIR_COLS: RGB[] = [hex('#181818'), hex('#583010'), hex('#a86818'), hex('#f8d878'), hex('#404040')];
+const FAN_W = 8;
+const FAN_H = 10;
+
+/** Tribuna: filas escalonadas de hinchas con la camiseta del local; saltan y levantan los brazos. */
+function crowd(X: number, Y: number, st: Stadium, frame: number, excite: boolean): RGB {
+  const row = Math.floor((Y + 1024) / FAN_H);
+  const shift = (row & 1) * 4; // filas corridas, como una tribuna
+  const col = Math.floor((X + shift + 4096) / FAN_W);
   const h = hash(col, row);
-  if (yy <= 1) return xx === 0 ? DARK : SKIN[h % 3]; // cabeza
+  // Algunos saltan: sube todo el hincha un píxel (en el gol, todos y más seguido).
+  const beat = excite ? (frame >> 3) + (h & 3) : (frame >> 5) + (h & 15);
+  const up = excite ? (beat & 1) === 0 : beat % 16 === 0;
+  const jump = up ? 1 : 0;
+  const yy = Y + 1024 - row * FAN_H + jump;
+  const xx = X + shift + 4096 - col * FAN_W;
+  if (yy >= FAN_H) return DARK; // escalón
+  const grid = up ? FAN_UP8 : FAN_DOWN;
+  const ch = grid[yy]?.[xx] ?? ' ';
   const [c1, c2] = st.crowd;
-  const shirt = h < 110 ? hex(c1) : h < 200 ? hex(c2) : h < 230 ? hex('#f8f8f8') : hex('#404058');
-  if (h % 9 === 0 && yy === 2) return SKIN[(h >> 3) % 3]; // brazos arriba
-  return shirt;
+  const shirt = h < 120 ? hex(c1) : h < 200 ? hex(c2) : h < 225 ? hex('#f8f8f8') : hex('#404058');
+  const trim = shirt === hex(c1) ? hex(c2) : hex(c1);
+  switch (ch) {
+    case 'o':
+      return DARK;
+    case 'h':
+      return HAIR_COLS[(h >> 2) % HAIR_COLS.length];
+    case 's':
+      return SKIN[h % 3];
+    case 'e':
+      return DARK;
+    case 'c':
+      return shirt;
+    case 'k':
+      return h % 3 === 0 ? trim : shirt;
+    default:
+      // Entre hinchas: el fondo oscuro de la tribuna con alguna bandera.
+      return (col + row * 3) % 23 === 0 ? (yy < 5 ? hex(c1) : hex(c2)) : BENCH;
+  }
 }
+
+const BENCH: RGB = hex('#282838');
 
 export const BOARD_W = 128; // ancho de cada cartel (en X de mundo)
 
@@ -175,7 +210,7 @@ function water(d: number, X: number, Y: number, frame: number, raining: boolean)
 }
 
 /** Dibuja el fondo (cancha, líneas, carteles y tribuna) en un búfer RGBA de VIEW_W×VIEW_H. */
-export function drawField(buf: Uint8ClampedArray, cam: Camera, st: Stadium, w?: Weather, frame = 0): void {
+export function drawField(buf: Uint8ClampedArray, cam: Camera, st: Stadium, w?: Weather, frame = 0, excite = false): void {
   const { standEnd, boardEnd } = standRows();
   const [b1, b2] = st.crowd;
   const boardA = hex(b1);
@@ -189,7 +224,7 @@ export function drawField(buf: Uint8ClampedArray, cam: Camera, st: Stadium, w?: 
       const X = Math.floor(wx);
       let col: RGB;
       if (wy < standEnd) {
-        col = crowd(Math.floor(c + cam.x), Y, st);
+        col = crowd(Math.floor(c + cam.x), Y, st, frame, excite);
       } else if (wy < boardEnd) {
         // Carteles de publicidad: uno con el color del local, otro blanco.
         const k = Math.floor((wx + 4096) / BOARD_W);
