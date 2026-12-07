@@ -14,7 +14,8 @@ import {
 import { KICKOFF_SPOTS, KUNG_FC, RIVALES, type TeamDef } from './teams';
 import { attachToOwner, newBall, ownerOf, stepBall } from './ball';
 import { stepBody } from './player';
-import { addCharge, isDown, isFree, knockDown, pass, passTarget, stealBall } from './actions';
+import { addCharge, isDown, isFree, knockDown, ownGoalX, pass, passTarget, stealBall } from './actions';
+import { keepStacked, moveContacts, NO_PICKUP, punch } from './moves';
 import { STADIUMS } from './specials';
 import { keeperThink } from './keeper';
 import { nearest, think } from './ai';
@@ -63,6 +64,9 @@ function makePlayers(defs: [TeamDef, TeamDef]): Player[] {
         aiTimer: 0,
         withBallJump: false,
         quickReturn: 0,
+        link: -1,
+        dashJump: false,
+        wantRoll: 0,
       });
     });
   });
@@ -96,7 +100,7 @@ export function newMatch(opts: MatchOptions = {}): Match {
     order: null,
     charge: [0, 0],
     env: { stadium: st.id, home: homeIdx >= 0 ? (homeIdx as Team) : null, roll: st.roll, wind: 0, beat: 0 },
-    input: { prev: { ...NO_BUTTONS }, lastTapDir: '', lastTapFrame: -99, running: false, aHeld: 0, bHeld: 0 },
+    input: { prev: { ...NO_BUTTONS }, lastTapDir: '', lastTapFrame: -99, lastVert: 0, lastVertFrame: -99, running: false, aHeld: 0, bHeld: 0 },
   };
   setupKickoff(m, 0);
   return m;
@@ -114,7 +118,7 @@ export function setupKickoff(m: Match, team: Team): void {
       if (!left) x = FIELD.width - x; // el equipo de la derecha, en espejo
       // El equipo que no saca espera fuera del círculo central.
       if (t !== team && Math.hypot(x - FIELD.cx, y - FIELD.cy) < 60) x = FIELD.cx + (left ? -72 : 72);
-      Object.assign(p, { x, y, z: 0, vx: 0, vy: 0, vz: 0, state: 'stand', timer: 0, running: false, cooldown: 0, withBallJump: false, quickReturn: 0 });
+      Object.assign(p, { x, y, z: 0, vx: 0, vy: 0, vz: 0, state: 'stand', timer: 0, running: false, cooldown: 0, withBallJump: false, quickReturn: 0, link: -1, dashJump: false, wantRoll: 0 });
       p.fx = left ? 1 : -1;
       p.dirX = p.fx;
       p.dirY = 0;
@@ -155,7 +159,7 @@ export function step(m: Match, btn: Buttons = NO_BUTTONS): void {
   if (m.phase === 'goal') {
     // La pelota termina de entrar en la red; los goleadores festejan.
     stepBall(m);
-    for (const p of m.players) stepBody(p);
+    for (const p of m.players) stepBody(p, m);
     if (m.phaseTimer >= GOAL_PAUSE) {
       if (m.clockFrames >= HALF_SECONDS * FRAMES_PER_CLOCK_SECOND) endHalf(m);
       else setupKickoff(m, m.lastGoal === 0 ? 1 : 0);
@@ -204,7 +208,7 @@ export function step(m: Match, btn: Buttons = NO_BUTTONS): void {
         if (p.id === taker.id) continue;
         if (p.role === 'GK') keeperThink(m, p);
         else if (!(humanTeam === p.team && p.captain)) think(m, p, null);
-        stepBody(p);
+        stepBody(p, m);
       }
       if (go) {
         if (taker.role === 'GK') {
@@ -250,7 +254,8 @@ export function step(m: Match, btn: Buttons = NO_BUTTONS): void {
     }
   }
   applyStadium(m);
-  for (const p of m.players) stepBody(p);
+  for (const p of m.players) stepBody(p, m);
+  for (const p of m.players) keepStacked(m, p);
   if (m.ball.owner >= 0) attachToOwner(m);
   const res = stepBall(m);
   for (const e of m.events) {
@@ -260,6 +265,7 @@ export function step(m: Match, btn: Buttons = NO_BUTTONS): void {
   const holder = ownerOf(m);
   if (holder) addCharge(m, holder.team, 0.03);
   if (res.bounced) m.events.push({ type: 'bounce' });
+  moveContacts(m);
   contacts(m);
 
   if (res.goal !== null) {
@@ -270,11 +276,11 @@ export function step(m: Match, btn: Buttons = NO_BUTTONS): void {
     m.ball.owner = -1;
     m.events.push({ type: 'goal', team: res.goal });
     for (const p of m.players) {
-      if (p.team === res.goal && isFree(p) && p.role !== 'GK') {
-        p.state = 'celebrate';
-        p.timer = GOAL_PAUSE;
-        p.vx = p.vy = 0;
-      }
+      if (p.role === 'GK' || !isFree(p)) continue;
+      // Los que hicieron el gol festejan; los otros, con bronca.
+      p.state = p.team === res.goal ? 'celebrate' : 'sad';
+      p.timer = GOAL_PAUSE;
+      p.vx = p.vy = 0;
     }
     return;
   }
@@ -342,7 +348,7 @@ function startRestart(m: Match, out: 'side' | 'endL' | 'endR'): void {
     }
   }
   const taker = kind === 'goalkick' ? m.players.find((p) => p.team === team && p.role === 'GK')! : nearest(m, team, x, y) ?? captainOf(m, team);
-  Object.assign(taker, { x, y, z: 0, vx: 0, vy: 0, vz: 0, state: 'stand', timer: 0, withBallJump: false });
+  Object.assign(taker, { x, y, z: 0, vx: 0, vy: 0, vz: 0, state: kind === 'throw' ? 'throwin' : 'stand', timer: 0, withBallJump: false, link: -1 });
   taker.fx = x < FIELD.cx ? 1 : -1;
   m.ball = { ...newBall(), x, y, owner: taker.id, lastTouch: team };
   attachToOwner(m);
@@ -360,7 +366,7 @@ function contacts(m: Match): void {
   for (const p of m.players) {
     if (p.state !== 'slide' && p.state !== 'tackle') continue;
     for (const o of m.players) {
-      if (o.team === p.team || isDown(o) || o.role === 'GK') continue;
+      if (o.team === p.team || isDown(o) || o.role === 'GK' || o.state === 'dribble') continue;
       if (dist(p.x, p.y, o.x, o.y) > 11 || o.z > 10) continue;
       if (p.state === 'slide') {
         if (owner?.id === o.id) stealBall(m, p);
@@ -384,10 +390,10 @@ function contacts(m: Match): void {
   let best: Player | null = null;
   let bestD = Infinity;
   for (const p of m.players) {
-    if (isDown(p) || p.state === 'celebrate' || p.state === 'kick') continue;
+    if (isDown(p) || NO_PICKUP.has(p.state)) continue;
     if (b.noPickup > 0 && p.id === b.lastKicker) continue;
     if (b.reservedTimer > 0 && p.id !== b.reserved) continue;
-    const reach = p.role === 'GK' ? (p.state === 'dive' ? 16 : 12) : PICKUP_RANGE;
+    const reach = p.role === 'GK' ? (p.state === 'dive' ? 16 : p.state === 'gkjump' ? 14 : 12) : PICKUP_RANGE;
     const d = dist(p.x, p.y, b.x, b.y);
     if (d > reach) continue;
     const top = p.z + (p.role === 'GK' ? (p.state === 'dive' ? 34 : 30) : 24);
@@ -405,9 +411,17 @@ function contacts(m: Match): void {
     }
     if (b.special) {
       // Supertiro: derriba a quien toca; el arquero puede atajarlo.
-      if (p.role === 'GK' && rand(m) < 0.25 + p.stats.defense * 0.25) {
-        catchBall(m, p);
-        return;
+      if (p.role === 'GK') {
+        const r = rand(m);
+        if (r < 0.25 + p.stats.defense * 0.25) {
+          catchBall(m, p);
+          return;
+        }
+        if (r < 0.55 + p.stats.defense * 0.2) {
+          // Despeje de puño.
+          punch(m, p, ownGoalX(m, p) === FIELD.goalL ? 1 : -1);
+          return;
+        }
       }
       if (p.team !== b.lastTouch || p.role === 'GK') {
         knockDown(m, p, b.x - b.vx * 4);
@@ -480,7 +494,7 @@ function contacts(m: Match): void {
     b.reservedTimer = 0;
     b.flat = 0;
     b.special = '';
-    best.state = best.state === 'jump' ? 'jump' : 'stand';
+    if (!['jump', 'onmate', 'onball', 'under'].includes(best.state)) best.state = 'stand';
     best.withBallJump = best.state === 'jump';
     attachToOwner(m);
   }

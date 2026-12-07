@@ -24,9 +24,9 @@ export function attachToOwner(m: Match): void {
   const len = Math.hypot(p.dirX, p.dirY) || 1;
   const dx = p.state === 'hold' ? p.fx * 4 : (p.dirX / len) * lead;
   const dy = p.state === 'hold' ? 0 : (p.dirY / len) * lead * 0.6;
-  b.x = p.x + dx;
-  b.y = p.y + dy + 1;
-  b.z = p.state === 'hold' ? 10 : p.withBallJump ? p.z + 6 : 0;
+  b.x = p.state === 'onball' ? p.x : p.x + dx;
+  b.y = p.state === 'onball' ? p.y + 1 : p.y + dy + 1;
+  b.z = p.state === 'hold' ? 10 : p.state === 'onball' ? 0 : p.state === 'onmate' ? p.z : p.withBallJump ? p.z + 6 : 0;
   b.vx = p.vx;
   b.vy = p.vy;
   b.vz = 0;

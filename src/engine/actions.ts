@@ -22,7 +22,7 @@ import { clamp, dist, rand } from './util';
 import { PLAY_SPECIALS, SUPER_SHOTS, chargeGain, peakWindow } from './specials';
 
 export const isFree = (p: Player) => p.state === 'stand' || p.state === 'run';
-export const isDown = (p: Player) => p.state === 'fall' || p.state === 'down' || p.state === 'dizzy';
+export const isDown = (p: Player) => p.state === 'fall' || p.state === 'down' || p.state === 'dizzy' || p.state === 'roll';
 export const attackDir = (m: Match, p: Player) => m.teams[p.team].attackDir;
 export const goalXFor = (m: Match, p: Player) => (attackDir(m, p) > 0 ? FIELD.goalR : FIELD.goalL);
 export const ownGoalX = (m: Match, p: Player) => (attackDir(m, p) > 0 ? FIELD.goalL : FIELD.goalR);
@@ -244,6 +244,7 @@ export function jump(m: Match, p: Player): boolean {
   p.state = 'jump';
   p.vz = JUMP_VZ;
   p.withBallJump = hasBall;
+  p.dashJump = p.running;
   if (!p.running) {
     p.vx *= 0.6;
     p.vy *= 0.6;
@@ -252,35 +253,12 @@ export function jump(m: Match, p: Player): boolean {
   return true;
 }
 
-/** B en el aire: supertiro en el punto más alto, si no cabezazo o volea. */
+/** B en el aire (compatibilidad): ver airMove en moves.ts. */
 export function airKick(m: Match, p: Player): boolean {
-  if (p.state !== 'jump') return false;
-  const b = m.ball;
-  const atPeak = atJumpPeak(p);
-  if (p.withBallJump && ownerOf(m)?.id === p.id) {
-    p.withBallJump = false;
-    if (atPeak) specialShot(m, p);
-    else shoot(m, p); // tiro común desde el aire
-    return true;
-  }
-  if (b.owner >= 0) return false;
-  const near = dist(b.x, b.y, p.x, p.y) < 16 && Math.abs(b.z - (p.z + 14)) < 16;
-  if (!near) return false;
-  if (atPeak && b.z > 8) specialShot(m, p);
-  else {
-    const dir = attackDir(m, p);
-    launch(m, p);
-    const gy = FIELD.cy + (rand(m) - 0.5) * 50;
-    const gx = goalXFor(m, p);
-    const d = Math.hypot(gx - b.x, gy - b.y) || 1;
-    b.vx = ((gx - b.x) / d) * SHOT_SPEED;
-    b.vy = ((gy - b.y) / d) * SHOT_SPEED;
-    b.vz = 0.6;
-    p.fx = dir;
-    m.events.push({ type: 'shot', team: p.team, special: '' });
-  }
-  return true;
+  return airMoveRef.fn ? airMoveRef.fn(m, p) : false;
 }
+/** moves.ts registra aquí airMove (evita una importación circular). */
+export const airMoveRef: { fn: ((m: Match, p: Player) => boolean) | null } = { fn: null };
 
 export function slide(m: Match, p: Player): boolean {
   if (!isFree(p) || p.cooldown > 0) return false;
@@ -306,6 +284,7 @@ export function shoulder(m: Match, p: Player): boolean {
 
 export function knockDown(m: Match, p: Player, fromX: number): void {
   if (p.role === 'GK' && p.state !== 'dive') return; // al arquero no se lo puede atacar
+  if (p.state === 'onmate' || p.state === 'under') p.link = -1;
   if (ownerOf(m)?.id === p.id) {
     release(m);
     m.ball.vx = (p.x - fromX > 0 ? 1 : -1) * 0.8;

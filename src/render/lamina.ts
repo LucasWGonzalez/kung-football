@@ -15,34 +15,59 @@ function at(s: LaminaSprite, x: number, y: number): number {
   return s.px.charCodeAt(y * s.w + x) - 48;
 }
 
-/** Poses dibujadas por Lucas, si las hay (clave "equipo:puesto:pose"). Vacío por ahora. */
+/** Poses dibujadas por Lucas, si las hay (clave "equipo:puesto:pose", poses de POSE_KEYS). Vacío por ahora. */
 export const LAMINA_POSES: Record<string, LaminaSprite> = {};
 
 /**
- * Dibuja el jugador en una pose, mirando a la derecha (o espejado). Usa la pose dibujada por Lucas
- * si existe; si no, su dibujo de la lámina tal cual: al correr rebota un píxel, caído se ve girado.
- * (Los cuerpos armados por código de render/poses.ts quedaron fuera: Lucas dijo que se veían rotos.)
+ * Mientras una pose no tenga su dibujo, se muestra el dibujo parado de la lámina transformado:
+ * giro en cuartos de vuelta (horario), espejado y salto en píxeles. Así ninguna jugada se ve rota.
  */
-export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, teamId = '', gk = false, key = ''): Img {
+const FALLBACK: Partial<Record<PoseKey, { turn?: number; mirror?: boolean; bob?: number }>> = {
+  runA: { bob: 1 },
+  walkA: { bob: 1 },
+  celebrate2: { bob: 3 },
+  jumpUp: { bob: 1 },
+  tornadoB: { mirror: true },
+  flip: { turn: 2 }, // chilena: cabeza abajo
+  diveHeader: { turn: 1 }, // palomita: acostado, la cabeza adelante
+  dropkick: { turn: 3 },
+  dive: { turn: 1 },
+  slide: { turn: 3 },
+  fall: { turn: 3 },
+  down: { turn: 3 },
+  electro: { bob: 1 },
+};
+
+/** Dibuja el jugador en una pose, mirando a la derecha (o espejado). `spin` agrega cuartos de vuelta (rodar). */
+export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, teamId = '', gk = false, key = '', spin = 0): Img {
   void gk;
   void teamId;
   const own = key ? LAMINA_POSES[`${key}:${pose}`] : undefined;
   const src = own ?? s;
-  const lying = !own && (pose === 'slide' || pose === 'fall' || pose === 'down' || pose === 'dive');
-  const bob = !own && pose === 'runA' ? 1 : 0;
+  const fb = own ? {} : FALLBACK[pose] ?? {};
+  const turn = ((fb.turn ?? 0) + spin) % 4;
+  const mir = flip !== !!fb.mirror;
+  const bob = fb.bob ?? 0;
+  const side = turn % 2 === 1;
+  const W = side ? src.h : src.w;
+  const H = (side ? src.w : src.h) + 3;
   const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
   const ctx = c.getContext('2d')!;
-  c.width = lying ? src.h : src.w;
-  c.height = lying ? src.w : src.h + 1;
   for (let y = 0; y < src.h; y++)
     for (let x = 0; x < src.w; x++) {
       const v = at(src, x, y);
       if (!v) continue;
+      // Cuartos de vuelta exactos: los píxeles no se deforman.
+      let X = x;
+      let Y = y;
+      if (turn === 1) [X, Y] = [src.h - 1 - y, x];
+      else if (turn === 2) [X, Y] = [src.w - 1 - x, src.h - 1 - y];
+      else if (turn === 3) [X, Y] = [y, src.w - 1 - x];
+      if (mir) X = W - 1 - X;
       ctx.fillStyle = src.pal[v - 1];
-      const fx = flip ? src.w - 1 - x : x;
-      // Caído: girado 90° exactos (sin deformar los píxeles), con la cabeza hacia atrás.
-      if (lying) ctx.fillRect(src.h - 1 - y, flip ? fx : src.w - 1 - fx, 1, 1);
-      else ctx.fillRect(fx, y + 1 - bob, 1, 1);
+      ctx.fillRect(X, Y + 3 - bob, 1, 1);
     }
   return c;
 }

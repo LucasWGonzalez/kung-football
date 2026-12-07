@@ -245,42 +245,53 @@ export function lying(kind: 'slide' | 'fall' | 'down' | 'dive', look: Look): Gri
   return g;
 }
 
-export type PoseKey = 'stand' | 'runA' | 'runB' | 'kick' | 'jump' | 'celebrate' | 'tackle' | 'hold' | 'slide' | 'fall' | 'down' | 'dive';
+/**
+ * Las 36 poses de la plantilla de movimientos (docs/MOVIMIENTOS_JUGADORES.md), en el mismo orden.
+ * Cada una es una clave de LAMINA_POSES ("equipo:puesto:pose") cuando Lucas la dibuja.
+ */
+export const POSE_KEYS = [
+  'stand', 'walkA', 'walkB', 'runA', 'runB', 'crouch',
+  'jumpUp', 'jump', 'onball', 'onmate', 'under',
+  'kick', 'volley', 'header', 'flip', 'diveHeader', 'tornadoA', 'tornadoB', 'dribble',
+  'slide', 'tackle', 'dropkick',
+  'fall', 'down', 'roll', 'dizzy', 'electro',
+  'throwin',
+  'hold', 'throw', 'dive', 'gkjump', 'punch',
+  'celebrate', 'celebrate2', 'sad',
+] as const;
+export type PoseKey = (typeof POSE_KEYS)[number];
 
-/** Pose a dibujar según el estado del jugador. La carrera alterna exactamente dos poses. */
-export function poseFor(state: PState, moving: boolean, frame: number, running: boolean): PoseKey {
+/** Pose a dibujar según el estado del jugador. Caminar y correr alternan dos cuadros. */
+export function poseFor(state: PState, moving: boolean, frame: number, running: boolean, vz = 0): PoseKey {
+  const alt = (period: number) => Math.floor(frame / period) % 2 === 0;
   switch (state) {
-    case 'run': {
-      const period = running ? 8 : 10;
-      return moving && Math.floor(frame / period) % 2 === 0 ? 'runA' : 'runB';
-    }
-    case 'stand':
-      return 'stand';
-    case 'kick':
-      return 'kick';
+    case 'run':
+      if (!moving) return 'stand';
+      return running ? (alt(8) ? 'runA' : 'runB') : alt(10) ? 'walkA' : 'walkB';
     case 'jump':
-      return 'jump';
+      return vz > 0.4 ? 'jumpUp' : 'jump';
     case 'celebrate':
-      return Math.floor(frame / 12) % 2 ? 'celebrate' : 'jump';
-    case 'tackle':
-      return 'tackle';
-    case 'hold':
-      return 'hold';
-    case 'slide':
-      return 'slide';
-    case 'fall':
-      return 'fall';
-    case 'down':
-      return 'down';
-    case 'dive':
-      return 'dive';
+      return alt(12) ? 'celebrate' : 'celebrate2';
+    case 'tornado':
+      return alt(4) ? 'tornadoA' : 'tornadoB';
     case 'dizzy':
-      return 'stand'; // el render lo hace girar
+      return 'dizzy'; // el render además lo hace girar
+    default:
+      return (POSE_KEYS as readonly string[]).includes(state) ? (state as PoseKey) : 'stand';
   }
 }
 
+/** Para el dibujo por código (equipos de prueba): pose equivalente de las 12 que tiene. */
+const CODE_POSE: Partial<Record<PoseKey, string>> = {
+  walkA: 'runA', walkB: 'runB', jumpUp: 'jump', volley: 'kick', header: 'jump', flip: 'jump', tornadoA: 'kick', tornadoB: 'kick',
+  dribble: 'runA', dropkick: 'slide', diveHeader: 'dive', roll: 'down', crouch: 'stand', celebrate2: 'jump', gkjump: 'jump',
+  punch: 'hold', throw: 'kick', throwin: 'hold',
+};
+export const codePose = (k: PoseKey): string => CODE_POSE[k] ?? k;
+
 /** Sprite completo de un jugador para una pose (mirando a la derecha). */
-export function playerSprite(look: Look, pose: PoseKey, pattern: Pattern = 'plain'): Grid {
+export function playerSprite(look: Look, poseKey: PoseKey | string, pattern: Pattern = 'plain'): Grid {
+  const pose = codePose(poseKey as PoseKey);
   if (pose === 'slide' || pose === 'fall' || pose === 'down' || pose === 'dive') return lying(pose, look);
   const g = grid(16, 32);
   blit(g, body(pose, pattern), 0, 0);

@@ -1,10 +1,11 @@
 import type { Match, Order, Player } from './types';
 export type { Order } from './types';
 import { FIELD } from './constants';
-import { airKick, atJumpPeak, attackDir, goalXFor, isDown, jump, pass, passTarget, playSpecial, shoot, shoulder, slide } from './actions';
+import { atJumpPeak, attackDir, goalXFor, isDown, jump, pass, passTarget, playSpecial, shoot, shoulder, slide } from './actions';
 import { landingPoint, ownerOf } from './ball';
 import { steer } from './player';
 import { HOME_SPOTS } from './teams';
+import { airMove, ballNear, diveHeader, dribble, dropKick, jumpFromTop, stepOff } from './moves';
 import { chance, clamp, dist, rand, sign } from './util';
 
 
@@ -51,10 +52,32 @@ export function think(m: Match, p: Player, order: Order | null): Order | null {
   const dir = attackDir(m, p);
   const aggr = m.teams[p.team].aggression;
 
+  // Cayendo: a veces rueda.
+  if (p.state === 'fall' && p.wantRoll === 0 && p.timer === 20 && chance(m, 0.35)) p.wantRoll = chance(m, 0.5) ? 1 : -1;
+  // Arriba de la pelota o de un compañero: salta para el supertiro o la saca.
+  if (p.state === 'onball' || p.state === 'onmate') {
+    if (--p.aiTimer <= 0) {
+      p.aiTimer = 10;
+      const gd = Math.abs(goalXFor(m, p) - p.x);
+      if (gd < 260 || chance(m, 0.5)) jumpFromTop(m, p);
+      else {
+        if (owner?.id === p.id) pass(m, p, passTarget(m, p));
+        stepOff(m, p);
+      }
+    }
+    return order;
+  }
   // En el aire: patear si la pelota está cerca (supertiro en el punto más alto).
   if (p.state === 'jump') {
-    const near = dist(b.x, b.y, p.x, p.y) < 16 && Math.abs(b.z - (p.z + 14)) < 16;
-    if ((p.withBallJump && atJumpPeak(p)) || (!p.withBallJump && near && Math.abs(p.vz) < 0.8)) airKick(m, p);
+    if (owner && owner.team !== p.team && dist(owner.x, owner.y, p.x, p.y) < 26) {
+      dropKick(m, p);
+      return order;
+    }
+    const near = ballNear(m, p, 16);
+    if ((p.withBallJump && atJumpPeak(p)) || (!p.withBallJump && near && Math.abs(p.vz) < 0.8)) {
+      // De espaldas al arco: chilena; si no, cabezazo o volea.
+      airMove(m, p, { back: p.fx !== dir && !p.withBallJump, fwd: true, spin: p.dashJump && chance(m, 0.25) });
+    }
     return order;
   }
   if (p.state !== 'stand' && p.state !== 'run') return order;
@@ -91,6 +114,12 @@ export function think(m: Match, p: Player, order: Order | null): Order | null {
     if (p.captain && p.play && m.charge[p.team] >= 100 && p.running) {
       const want = p.play === 'cano' ? threat < 28 : gd < 250 && gd > 90;
       if (want && playSpecial(m, p)) return order;
+    }
+    // Gambeta para esquivar al que viene encima.
+    if (threat < 22 && p.running && chance(m, 0.08)) {
+      let oy = p.y;
+      for (const o of m.players) if (o.team !== p.team && dist(o.x, o.y, p.x, p.y) === threat) oy = o.y;
+      if (dribble(m, p, p.y >= oy ? 1 : -1)) return order;
     }
     if (--p.aiTimer <= 0) {
       const quick = m.teams[p.team].teamMove === 'mediavuelta';
@@ -156,6 +185,8 @@ export function think(m: Match, p: Player, order: Order | null): Order | null {
   } else if (!owner && isChaser) {
     // Pelota suelta: ir al punto de caída; cabecear si viene alta.
     const d = dist(p.x, p.y, b.x, b.y);
+    // Palomita a una pelota a media altura cerca del arco rival.
+    if (b.z > 6 && b.z < 22 && d < 26 && Math.abs(goalXFor(m, p) - p.x) < 170 && chance(m, 0.05) && diveHeader(m, p)) return order;
     if (b.z > 14 && b.z < 40 && d < 20 && b.vz < 0 && chance(m, 0.25)) {
       jump(m, p);
       return order;

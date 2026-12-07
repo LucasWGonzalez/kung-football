@@ -1,10 +1,20 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.5.1 (fútbol 5, planteles v0.9 de Lucas; movimientos a dibujar por Lucas)** · Actualizado: 6 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.6.0 (todas las jugadas de Goal 3; poses a dibujar por Lucas)** · Actualizado: 6 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.6.0
+
+- **Jugadas de Goal 3 que faltaban** (`src/engine/moves.ts`), con los controles de la guía: cabezazo (cruz + B en el aire), chilena (atrás + B en el aire), volea, tornado (B en un salto en carrera; voltea rivales), palomita (B a una pelota en el aire), gambeta (corriendo con la pelota, arriba y abajo seguidos; no te la sacan), patada voladora (saltar + A contra el que la tiene), pararse sobre la pelota y sobre un compañero (desde ahí A+B salta más alto), rodar al caer con la cruz apretada, agachado al caer o levantarse, y caminar con cuadros propios.
+- Arquero: salta a atajar las pelotas altas, a veces despeja de puño los supertiros y saca con la mano. Lateral con su pose. Después de un gol, los que lo recibieron quedan con bronca.
+- La IA usa casi todas: cabezazo y volea, tornado, palomita, gambeta, patada voladora, rodar, y el arquero las suyas. Contado en cuatro partidos completos.
+- Hasta que Lucas dibuje cada pose, se ve su dibujo parado girado o espejado según la jugada (chilena cabeza abajo, palomita acostado, rodando girando, tornado dándose vuelta), así nada se ve roto.
+- La plantilla de movimientos muestra la clave de cada pose en el juego; están todas listas para recibir los dibujos.
+- 17 pruebas nuevas (`tests/engine/moves.test.ts`): 54/54.
+- Medido: unos 10 goles por partido de 4 minutos entre la IA, igual que antes de este cambio (mismos partidos de prueba). Queda para el balance cuando Lucas juegue.
 
 ## Qué cambió en 0.5.1
 
@@ -48,7 +58,8 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 | Qué | Cómo |
 |---|---|
-| 37/37 pruebas automáticas | `npx vitest run` |
+| 54/54 pruebas automáticas | `npx vitest run` |
+| Cada jugada nueva (cabezazo, chilena, tornado, palomita, gambeta, patada voladora, sobre la pelota, sobre un compañero, rodar, agachado, arquero, bronca, lateral) y que la IA las use | `tests/engine/moves.test.ts` |
 | 90 jugadores × 12 poses, con la cabeza entera en cada cuadro | `tests/render/poses.test.ts` |
 | 18 equipos de 5 con un arquero, una estrella y un puesto de cada uno; colores válidos; perfiles con la misma suma; los 9 clásicos juegan un minuto sin trabarse | `tests/engine/planteles.test.ts` |
 | Menú recorre los 18 equipos; Lepra–Arroyito en Chrome sin errores | Chrome sin interfaz y capturas |
@@ -70,7 +81,9 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 
 - Se controla siempre al capitán (el "1"), como en Goal 3.
 - Teclado: flechas (doble toque = correr), X = A, Z = B, Espacio = A+B, P = pausa.
-- Con pelota: A pasa, B tira (B con solo arriba/abajo = globo). Corriendo con pelota, A+B salta llevándola; B en el punto más alto = supertiro.
+- Con pelota: A pasa, B tira (B con solo arriba/abajo = globo). Corriendo con pelota, A+B salta llevándola; B en el punto más alto = supertiro. Corriendo con pelota, arriba y abajo seguidos = gambeta.
+- En el aire sin pelota: B = volea; cruz adelante/arriba/abajo + B = cabezazo; atrás + B = chilena; si saltaste corriendo, B = tornado; A contra el que tiene la pelota = patada voladora. Sin saltar, B a una pelota en el aire = palomita.
+- Caer sobre la pelota o sobre un compañero te deja parado arriba: A+B salta más alto. Al caer golpeado, mantené la cruz para rodar.
 - Sin pelota: si un rival la tiene, A = barrida y B = embestida (si está lejos, se lo ordena a un compañero). Si la tiene un compañero, A le pide el pase y B le ordena tirar.
 - Especial de juego: con la barra llena (parpadea en el panel), correr con la pelota y apretar A o B según el especial.
 - `?demo` en la dirección: La Ribera–Nuñez IA contra IA. `?speed=4` lo acelera; `&stadium=monumentazo` cambia la cancha.
@@ -94,6 +107,6 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 2. Especiales, movimientos de equipo y canchas de los otros 16 equipos.
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.
-5. Programar las jugadas de Goal 3 que faltan (ver [MOVIMIENTOS_JUGADORES.md](MOVIMIENTOS_JUGADORES.md)): cabezazo, chilena, palomita, tornado, gambeta, patada voladora, pararse sobre la pelota o sobre un compañero, rodar, salto y puñetazo del arquero, bronca.
+5. Electrocutado (con el clima). El resto de las jugadas de Goal 3 ya está (0.6.0).
 6. Clima.
 7. Medir lo que falta en la ROM: velocidades de pase y supertiros, reanudación al salir la pelota, IA del arquero.

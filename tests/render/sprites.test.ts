@@ -26,10 +26,15 @@ test('los jugadores miden 16×32, como en Goal 3', () => {
   expect([g.w, g.h]).toEqual([16, 32]);
 });
 
-test('la carrera usa exactamente dos poses', () => {
-  const poses = new Set<string>();
-  for (let f = 0; f < 120; f++) poses.add(poseFor('run', true, f, false));
-  expect([...poses].sort()).toEqual(['runA', 'runB']);
+test('caminar y correr usan exactamente dos poses cada uno', () => {
+  const walk = new Set<string>();
+  const run = new Set<string>();
+  for (let f = 0; f < 120; f++) {
+    walk.add(poseFor('run', true, f, false));
+    run.add(poseFor('run', true, f, true));
+  }
+  expect([...walk].sort()).toEqual(['walkA', 'walkB']);
+  expect([...run].sort()).toEqual(['runA', 'runB']);
 });
 
 test('la cámara nunca muestra la cancha completa', () => {

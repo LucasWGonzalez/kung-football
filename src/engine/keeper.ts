@@ -23,6 +23,8 @@ export function keeperThink(m: Match, gk: Player): void {
       m.ball.vz = 3.6;
       m.ball.vx *= 1.5;
       m.ball.vy *= 1.5;
+      gk.state = 'throw'; // saque con la mano
+      gk.timer = 12;
     }
     return;
   }
@@ -36,6 +38,15 @@ export function keeperThink(m: Match, gk: Player): void {
       const yAt = b.y + b.vy * t;
       if (yAt > FIELD.goalTop - 12 && yAt < FIELD.goalBottom + 12) {
         const dy = yAt - gk.y;
+        if (b.z > 22 && Math.abs(dy) <= 14 && t < 18) {
+          // Pelota alta a su altura: salta a atajarla.
+          gk.state = 'gkjump';
+          gk.vz = 2.4;
+          gk.vx = 0;
+          gk.vy = clamp(dy / Math.max(t, 6), -1, 1);
+          gk.fx = out as 1 | -1;
+          return;
+        }
         if (Math.abs(dy) > 9 && t < 16) {
           gk.state = 'dive';
           gk.timer = 26;

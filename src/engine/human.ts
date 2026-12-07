@@ -1,6 +1,7 @@
 import type { Buttons, Match, Player } from './types';
 import { DOUBLE_TAP_FRAMES } from './constants';
-import { airKick, jump, pass, passTarget, playSpecial, shoot, shoulder, slide } from './actions';
+import { jump, pass, passTarget, playSpecial, shoot, shoulder, slide } from './actions';
+import { airMove, diveHeader, dribble, dropKick, jumpFromTop, stepOff } from './moves';
 import { PLAY_SPECIALS } from './specials';
 import { ownerOf } from './ball';
 import { steer } from './player';
@@ -55,14 +56,41 @@ export function humanControl(m: Match, p: Player, btn: Buttons): HumanResult {
   const mx = (btn.right ? 1 : 0) - (btn.left ? 1 : 0);
   const my = (btn.down ? 1 : 0) - (btn.up ? 1 : 0);
   steer(p, mx, my, s.running);
+  // Al caer, con la cruz apretada, rueda.
+  if (p.state === 'fall' && (mx !== 0 || my !== 0)) p.wantRoll = mx !== 0 ? mx : p.vx >= 0 ? 1 : -1;
 
   let order: Order | null = null;
   const owner = ownerOf(m);
+  // Gambeta: corriendo con la pelota, arriba y abajo seguidos (o al revés).
+  const vertEdge = (btn.up && !prev.up) || (btn.down && !prev.down);
+  let jink = false;
+  if (vertEdge) {
+    const v = btn.up && !prev.up ? -1 : 1;
+    if (owner?.id === p.id && s.running && s.lastVert === -v && m.frame - s.lastVertFrame <= 16) jink = dribble(m, p, v);
+    s.lastVert = v;
+    s.lastVertFrame = m.frame;
+  }
+  if (jink) return { order: null };
+
+  if (p.state === 'onball' || p.state === 'onmate') {
+    // Arriba de la pelota o de un compañero.
+    if (ab) jumpFromTop(m, p);
+    else if (a && owner?.id === p.id) {
+      pass(m, p);
+      stepOff(m, p);
+    } else if (b && owner?.id === p.id) {
+      shoot(m, p);
+      stepOff(m, p);
+    } else if (b && p.state === 'onmate') airMove(m, p, { back: mx === -p.fx, fwd: true });
+    else if (p.state === 'onball' && (mx !== 0 || my !== 0)) stepOff(m, p);
+    return { order: null };
+  }
   if (ab) {
     jump(m, p);
   } else if (p.state === 'jump') {
-    if (b) airKick(m, p);
+    if (b) airMove(m, p, { back: mx !== 0 && mx === -p.fx, fwd: (mx !== 0 && mx === p.fx) || my !== 0 });
     else if (a && owner?.id === p.id) pass(m, p);
+    else if (a && owner && owner.team !== p.team) dropKick(m, p);
   } else if (owner?.id === p.id) {
     // Con la barra llena y corriendo, el botón del especial lo dispara.
     const sp = PLAY_SPECIALS[p.play];
@@ -86,16 +114,7 @@ export function humanControl(m: Match, p: Player, btn: Buttons): HumanResult {
   } else {
     // Pelota suelta.
     if (a) slide(m, p);
-    else if (b) {
-      const ball = m.ball;
-      if (dist(ball.x, ball.y, p.x, p.y) < 24 && ball.z > 4 && ball.z < 28) {
-        // Palomita: tirarse de cabeza.
-        p.state = 'slide';
-        p.timer = 20;
-        p.vx = p.fx * 1.6;
-        p.vz = 1.2;
-      }
-    }
+    else if (b) diveHeader(m, p); // palomita a la pelota en el aire
   }
   if (a && owner && owner.team === p.team && owner.id !== p.id) {
     // Pedido de pase: el compañero se la da al capitán.

@@ -38,11 +38,12 @@ function playerColors(m: Match, p: Player): (string | null)[] {
 }
 
 function spriteFor(m: Match, p: Player, pose: PoseKey, flip: boolean): Img {
-  const key = `${m.teams[p.team].name}:${p.pos}:${p.role}:${pose}:${flip ? 1 : 0}`; // por equipo y puesto: no se mezcla entre partidos
+  const spin = pose === 'roll' ? Math.floor(m.frame / 5) % 4 : 0; // rodando: da vueltas
+  const key = `${m.teams[p.team].name}:${p.pos}:${p.role}:${pose}:${flip ? 1 : 0}:${spin}`; // por equipo y puesto: no se mezcla entre partidos
   let img = cache.get(key);
   if (!img) {
     const drawn = laminaFor(m.teams[p.team].id, p.pos);
-    if (drawn) img = laminaCanvas(drawn, pose, flip, m.teams[p.team].id, p.pos === 'ARQ', `${m.teams[p.team].id}:${p.pos}`);
+    if (drawn) img = laminaCanvas(drawn, pose, flip, m.teams[p.team].id, p.pos === 'ARQ', `${m.teams[p.team].id}:${p.pos}`, spin);
     else {
       const pattern: Pattern = p.role === 'GK' ? 'plain' : (m.teams[p.team].pattern ?? 'plain');
       img = toCanvas(playerSprite(p.look, pose, pattern), playerColors(m, p), flip);
@@ -189,7 +190,7 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
     if (sx < -40 || sx > VIEW_W + 40 || sy < -10 || sy > VIEW_H + 50) continue;
     shadow(ctx, sx, sy, 12);
     const moving = Math.abs(p.vx) + Math.abs(p.vy) > 0.05;
-    const pose = poseFor(p.state, moving, m.frame + p.id * 3, p.running);
+    const pose = poseFor(p.state, moving, m.frame + p.id * 3, p.running, p.vz);
     const spin = p.state === 'dizzy' && Math.floor(m.frame / 6) % 2 === 1;
     const flip = spin ? p.fx > 0 : p.fx < 0;
     items.push({

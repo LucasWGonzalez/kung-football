@@ -13,7 +13,25 @@ export type PState =
   | 'dive'
   | 'hold'
   | 'celebrate'
-  | 'dizzy'; // mareado por un especial rival
+  | 'dizzy' // mareado por un especial rival
+  // Jugadas de Goal 3 (ver docs/MOVIMIENTOS_JUGADORES.md)
+  | 'crouch' // agachado: al caer de un salto o al levantarse
+  | 'volley' // volea
+  | 'header' // cabezazo en el aire
+  | 'flip' // chilena
+  | 'diveHeader' // palomita
+  | 'tornado' // patada girando en el aire
+  | 'dribble' // gambeta: amague al costado con la pelota
+  | 'dropkick' // patada voladora
+  | 'onball' // parado sobre la pelota
+  | 'onmate' // parado sobre un compañero
+  | 'under' // con un compañero encima
+  | 'roll' // rodando después de caer
+  | 'gkjump' // arquero saltando a atajar
+  | 'punch' // arquero despejando de puño
+  | 'throw' // arquero sacando con la mano
+  | 'throwin' // lateral
+  | 'sad'; // bronca después de un gol en contra
 
 /** Rasgos visuales: se cambian sin tocar el motor. */
 export interface Look {
@@ -64,6 +82,9 @@ export interface Player {
   aiTimer: number; // demora de decisión de la IA
   withBallJump: boolean; // salta llevando la pelota (supertiro)
   quickReturn: number; // pared: devuelve el pase al capitán mientras > 0
+  link: number; // compañero de abajo (onmate) o de arriba (under); −1 si no hay
+  dashJump: boolean; // el salto arrancó corriendo (tornado)
+  wantRoll: number; // −1/0/1: dirección para rodar al caer
 }
 
 export interface Ball {
@@ -169,6 +190,8 @@ export interface InputState {
   prev: Buttons;
   lastTapDir: string;
   lastTapFrame: number;
+  lastVert: number; // última vertical apretada (−1 arriba, 1 abajo) para la gambeta
+  lastVertFrame: number;
   running: boolean;
   aHeld: number;
   bHeld: number;

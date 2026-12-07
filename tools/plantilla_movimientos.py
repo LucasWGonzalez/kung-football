@@ -40,7 +40,7 @@ POSES = [
     ('DEFENSA', 'Patada voladora', H, 'todos', 'saltar + A con rival con pelota'),
     ('GOLPES', 'Golpeado (sale despedido)', V, 'todos', 'cuerpo hacia atrás'),
     ('GOLPES', 'Caído boca arriba', H, 'todos', ''),
-    ('GOLPES', 'Rodando (bolita)', ('16', '16'), 'todos', 'acurrucado, 2 cuadros'),
+    ('GOLPES', 'Rodando (bolita)', ('16', '16'), 'todos', 'acurrucado; el juego lo hace girar'),
     ('GOLPES', 'Mareado', V, 'todos', 'después del caño o un golpe fuerte'),
     ('GOLPES', 'Electrocutado', V, 'todos', 'rayo de la tormenta'),
     ('PELOTA PARADA', 'Lateral', V, 'todos', 'pelota arriba de la cabeza con las dos manos'),
@@ -53,6 +53,9 @@ POSES = [
     ('FESTEJOS', 'Festejo 2', V, 'todos', 'saltando'),
     ('FESTEJOS', 'Bronca (gol en contra)', V, 'todos', 'cabeza gacha / de rodillas'),
 ]
+# Clave de cada fila en el juego (POSE_KEYS de src/render/sprites.ts), en el mismo orden.
+KEYS = ['stand', 'walkA', 'walkB', 'runA', 'runB', 'crouch', 'jumpUp', 'jump', 'onball', 'onmate', 'under', 'kick', 'volley', 'header', 'flip', 'diveHeader', 'tornadoA', 'tornadoB', 'dribble', 'slide', 'tackle', 'dropkick', 'fall', 'down', 'roll', 'dizzy', 'electro', 'throwin', 'hold', 'throw', 'dive', 'gkjump', 'punch', 'celebrate', 'celebrate2', 'sad']
+assert len(KEYS) == len(POSES)
 POS = ['ARQ', 'DEF', 'VOL', 'ENG', 'DEL']
 cw, rh = 36 * K, 34 * K
 W = 300 + 5 * cw + 20
@@ -70,13 +73,14 @@ for i, p in enumerate(POS):
     dr.text((300 + i * cw + cw // 2 - 14, 90), p, fill='#f8d050', font=F)
 y = 110
 last = None
-for name_g, name, size, who, note in POSES:
+for row, (name_g, name, size, who, note) in enumerate(POSES):
     if name_g != last:
         dr.text((20, y + 8), name_g, fill='#f8d050', font=G)
         dr.line([20, y + 30, W - 20, y + 30], fill='#2a3448')
         y += 34
         last = name_g
     dr.text((20, y + 44), name, fill='white', font=F)
+    dr.text((20, y + 84), f'clave: {KEYS[row]}', fill='#56708a', font=f)
     sz = f'{size[0]}×{size[1]}'
     dr.text((20, y + 66), sz + (' · solo arquero' if who == 'ARQ' else '') + (f' · {note}' if note else ''), fill='#9ab', font=f)
     w, h = int(size[0]), int(size[1])
