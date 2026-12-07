@@ -55,7 +55,7 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 - Teléfono real: solo se probó la emulación táctil.
 - Sonido: programado, sin comprobar que suene.
 
-## Diseño del modo parodia (documentos, no implementado)
+## Diseño del modo parodia (documentos; implementados La Ribera y Nuñez)
 
 - [Canchas y clásicos](CANCHAS_Y_CLASICOS.md): 18 estadios parodia aprobados; 9 clásicos con versión de local y de visitante.
 - [Estrellas y especiales](ESTRELLAS_Y_ESPECIALES.md): una estrella por equipo con supertiro y especial (la pelota se transforma), movimiento de equipo y balance por puntos.
