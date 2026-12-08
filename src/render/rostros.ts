@@ -39,7 +39,7 @@ export const FACE_IDENTITIES: Record<string, FaceIdentity> = {
   "indep:VOL": { reference: "Bertoni", review: 'photo-checked', note: 'Bertoni en Independiente: pelo oscuro de longitud media, con volumen sobre frente y sienes. Comparación fotográfica de época.', source: 'https://independientesincensura.blogspot.com/2020/05/daniel-bertoni-fondo-en-independiente.html' },
   "indep:ENG": { reference: "Bochini", review: 'photo-checked', note: 'Bochini joven: pelo oscuro largo a los lados; más adelante entradas marcadas. No usar la calvicie de fotografías de edad avanzada.', source: 'https://diarionucleo.com/mas-deportivo/futbol/235461-50-debut-bochini-hombre-que-cambio-historia-indepe/' },
   "indep:DEL": { reference: "Erico", review: 'photo-checked', note: 'Erico en Independiente hacia 1930-40: cabello negro corto muy peinado hacia atrás, con frente despejada.', source: 'https://www.lanacion.com.py/gran-diario-domingo/2025/10/26/arsenio-erico-un-goleador-inoxidable-que-vence-los-malos-calculos/' },
-  "racing:ARQ": { reference: "Cejas", review: 'reference-pending' },
+  "racing:ARQ": { reference: "Cejas", review: 'photo-checked', note: 'Racing 1967: pelo negro corto con frente despejada y flequillo pesado peinado a un lado; sin barba. Cotejo de cabello y silueta.', source: 'https://www.elgrafico.com.ar/articulo/las-fotos-de-el-grafico/29195/1967-agustin-cejas-el-inmortal' },
   "racing:DEF": { reference: "Perfumo", review: 'photo-checked', note: 'Perfumo en Racing hacia 1967: pelo claro-medio peinado hacia un lado, con cierto volumen sobre orejas. Revisar tonalidad gris del sprite.', source: 'https://commons.wikimedia.org/wiki/File:Perfumo_racing.jpg' },
   "racing:VOL": { reference: "Paz", review: 'photo-checked', note: 'Rubén Paz en Racing 1987-88: pelo oscuro voluminoso, peinado hacia arriba/lado, comparable con fotos archivadas de la temporada.', source: 'https://commons.wikimedia.org/wiki/File:Ruben_paz_1988.jpg' },
   "racing:ENG": { reference: "Milito", review: 'photo-checked', note: 'Racing campeón 2014: cabello castaño oscuro corto despeinado, entradas leves, sin calvicie amplia. Cotejo de rasgos dominantes, no aprobación integral.', source: 'https://www.racingclub.com.ar/efemerides/nota/2017/12/8224_siempre-en-nuestros-corazones/' },
@@ -54,16 +54,16 @@ export const FACE_IDENTITIES: Record<string, FaceIdentity> = {
   "huracan:VOL": { reference: "Ardiles", review: 'photo-checked', note: 'Ardiles a fines de los setenta: pelo castaño oscuro abundante, ondulado, con mechones laterales y patillas.', source: 'https://www.fourfourtwo.com/features/the-best-footballers-of-the-70s' },
   "huracan:ENG": { reference: "Brindisi", review: 'photo-checked', note: 'Brindisi en 1972: pelo castaño oscuro de longitud media, volumen lateral y flequillo peinado hacia un lado.', source: 'https://it.pinterest.com/pin/132363676527710870/' },
   "huracan:DEL": { reference: "Houseman", review: 'photo-checked', note: 'Houseman en Huracán 1973: melena oscura larga, rizada y desordenada, muy reconocible. Priorizar la silueta del pelo.', source: 'https://www.diariopopular.com.ar/futbol/a-50-anos-del-debut-primera-rene-houseman-n699172' },
-  "estudiantes:ARQ": { reference: "Andújar", review: 'reference-pending' },
+  "estudiantes:ARQ": { reference: "Andújar", review: 'photo-checked', note: 'Estudiantes: cabello negro muy corto, despeinado alto en frente, perfil de arquero sin melena. Cotejo de cabello y silueta.', source: 'https://www.unoentrerios.com.ar/andujar-firmo-su-contrato-y-volvera-vestir-la-camiseta-estudiantes-n934908.html/amp' },
   "estudiantes:DEF": { reference: "Aguirre Suárez", review: 'reference-pending' },
   "estudiantes:VOL": { reference: "Juan Ramón Verón", review: 'photo-checked', note: 'Estudiantes 1968: pelo negro abundante, corto y levemente ondulado, peinado retro; no usar imagen del hijo.. Cotejo de cabello y silueta, no aprobación integral.', source: 'https://www.elgrafico.com.ar/articulo/las-entrevistas-de-el-grafico/30462/juan-ramon-veron-100x100' },
   "estudiantes:ENG": { reference: "Juan Sebastián Verón", review: 'photo-checked', note: 'Estudiantes campeón de América 2009: cabeza totalmente rapada o calva y perilla negra muy distintiva; diferenciar de su padre Juan Ramón. Cotejo de rasgos dominantes, no aprobación integral.', source: 'https://tntsports.com.ar/ligaprofesional/El-mensaje-de-Estudiantes-tras-la-muerte-de-Alejandro-Sabella-20201208-0014.html' },
   "estudiantes:DEL": { reference: "Calderón", review: 'photo-checked', note: 'Cabello oscuro abundante y levantado en la parte superior, etapa Estudiantes a mediados de los 2000.', source: 'https://radiomitre.cienradios.com/deportes/crecio-en-la-pobreza-trabajo-como-albanil-y-ahora-es-idolo-de-estudiantes-yo-antes-no-tenia-para-comer/' },
-  "gimnasia:ARQ": { reference: "Sessa", review: 'reference-pending' },
+  "gimnasia:ARQ": { reference: "Sessa", review: 'photo-checked', note: 'Gimnasia como jugador: pelo negro largo hasta nuca, cinta o vincha negra con letras blancas en frente; sprite debe enfatizar vincha. Cotejo de cabello y silueta.', source: 'https://www.minutouno.com/gaston-sessa-firmo-gimnasia-y-esgrima-lp-n83891' },
   "gimnasia:DEF": { reference: "San Esteban", review: 'reference-pending' },
   "gimnasia:VOL": { reference: "Troglio", review: 'reference-pending' },
   "gimnasia:ENG": { reference: "Guillermo B. Schelotto", review: 'photo-checked', note: 'Gimnasia 1995-96: pelo castaño oscuro corto-medio con flequillo y patillas visibles, no versión como DT.. Cotejo de cabello y silueta, no aprobación integral.', source: 'https://www.eldia.com/nota/2019-5-5-5-12-9-los-mellizos-cantaron-46-y-gimnasia-los-saludo-desde-las-distintas-plataformas-sociales-deportes' },
-  "gimnasia:DEL": { reference: "Sosa", review: 'reference-pending' },
+  "gimnasia:DEL": { reference: "Sosa", review: 'photo-checked', note: 'Roberto Pampa Sosa Gimnasia 1990s: pelo negro corto y abundante, frente despejada, rostro de rasgos fuertes. Cotejo de cabello y silueta.', source: 'https://www.elgrafico.com.ar/articulo/primera-division/55504/gimnasia-saldo-una-deuda-historica-por-el-pampa-sosa' },
   "velez:ARQ": { reference: "Chilavert", review: 'photo-checked', note: 'Vélez 1994: pelo negro muy corto, peinado compacto; bigote ligero ocasional según fecha, rostro y mandíbula pronunciados.. Cotejo de cabello y silueta, no aprobación integral.', source: 'https://velez.com.ar/galerias/1343271600-488-jose-luis-chilavert?foto=14832' },
   "velez:DEF": { reference: "Trotta", review: 'photo-checked', note: 'Vélez 1994: pelo castaño oscuro corto con volumen peinado alto; cejas marcadas y mandíbula angular. Cotejo de rasgos dominantes sin aprobación integral.', source: 'https://www.infobae.com/deportes/2025/12/02/mano-a-mano-con-roberto-trotta-el-malo-que-dejo-atras-en-estados-unidos-sus-charlas-con-chilavert-y-el-equipo-al-que-suena-dirigir/' },
   "velez:VOL": { reference: "Bassedas", review: 'photo-checked', note: 'Cabello oscuro abundante, corto, con textura; NO calvo, sin barba.', source: 'https://velez.com.ar/junta-historica/notas/2020/02/12/182224_feliz-cumpleanos-christian' },
@@ -178,7 +178,16 @@ const BAUZA_CURLS: Patch[] = [
     [7, 8, '#1a1919'],
 ];
 
+/** Vincha de Sessa en su etapa en Gimnasia, sobre el pelo sin tocar boca ni cuerpo. */
+const SESSA_HEADBAND: Patch[] = [
+  [13, 4, '#303030'], [14, 4, '#303030'], [15, 4, '#303030'],
+  [16, 4, '#303030'], [17, 4, '#303030'], [18, 4, '#303030'],
+  [14, 4, '#f2f2f2'], [16, 4, '#f2f2f2'],
+  [9, 10, '#080606'], [9, 11, '#080606'], [9, 12, '#080606']
+];
+
 export const FACE_PATCHES: Record<string, readonly Patch[]> = {
+  'gimnasia:ARQ': SESSA_HEADBAND,
   'central:DEF': BAUZA_CURLS,
   'velez:VOL': BASSEDAS_HAIR,
   'platense:DEL': [
