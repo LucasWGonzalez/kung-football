@@ -1,10 +1,14 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.9.4 (Palermo con sus colores y ayuda para el supertiro)** · Actualizado: 8 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.9.5 (los que se comen el gol lloran)** · Actualizado: 8 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.9.5
+
+- **Llanto después del gol, como en Goal 3** (pedido de Lucas): los jugadores del equipo que se comió el gol, además de la pose de triste, lloran con dos chorros de lágrimas que salen de los ojos en arco hacia los costados y salpican el piso, y tiemblan con el sollozo. Solo es dibujo (`drawTears` en `src/render/scene.ts`). Revisión: [llanto-gol.png](llanto-gol.png).
 
 ## Qué cambió en 0.9.4
 

@@ -232,7 +232,8 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
       y: p.y,
       draw: () => {
         const img = spriteFor(m, p, pose, flip);
-        const top = sy - p.z - img.height;
+        const sob = p.state === 'sad' && ((m.frame + p.id * 5) >> 3) % 3 === 0 ? 1 : 0; // sollozo
+        const top = sy - p.z - img.height + sob;
         ctx.drawImage(img, Math.round(sx - img.width / 2), Math.round(top));
         if (p.captain && m.teams[p.team].human) drawText(ctx, '1', Math.round(sx - 2), Math.round(top + HEAD_Y - 9), '#f8f8f8', 1, '#000000');
         // Ayuda para el supertiro: saltando con la pelota, en el punto justo para apretar B
@@ -263,6 +264,7 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
             ctx.fillRect(Math.round(sx + Math.cos(a) * r), Math.round(top + img.height / 2 + Math.sin(a) * img.height * 0.4), 1, 3);
           }
         }
+        if (p.state === 'sad') drawTears(ctx, m, p, sx, top, img.width, sy - p.z, flip);
         if (p.state === 'dizzy') {
           // Estrellitas de mareo.
           const a = (m.frame / 5) % (Math.PI * 2);
@@ -357,6 +359,37 @@ function drawBanner(ctx: CanvasRenderingContext2D, m: Match): void {
   } else if (m.phase === 'restart' && m.restart && m.phaseTimer < 60) {
     const t = { throw: 'LATERAL', goalkick: 'SAQUE DE ARCO', corner: 'CORNER' }[m.restart.kind];
     center(ctx, t, 150, '#f8f8f8', 2);
+  }
+}
+
+/**
+ * Llanto de Goal 3: a los que se comieron el gol les salen dos chorros de lágrimas de los ojos
+ * que caen en arco hacia los costados y salpican el piso.
+ */
+function drawTears(ctx: CanvasRenderingContext2D, m: Match, p: Player, sx: number, top: number, w: number, floor: number, flip: boolean): void {
+  const face = flip ? -1 : 1; // hacia dónde mira
+  // Ojos: en la parte de arriba del dibujo, hacia el lado de la cara.
+  const eyeX = sx + face * Math.round(w * 0.15);
+  const eyeY = top + 7;
+  for (const dir of [-1, 1]) {
+    // Fuente de lágrimas: sale de los ojos, sube un poco y cae en arco hacia el costado hasta el piso.
+    for (let i = 0; i < 9; i++) {
+      const t = ((m.frame * 1.5 + i * 4 + p.id * 3) % 36) / 36;
+      const x = eyeX + dir * (2 + t * 13);
+      const y = eyeY - Math.sin(Math.min(1, t * 2.2) * Math.PI) * 4 + t * t * (floor - eyeY);
+      if (y > floor) continue;
+      ctx.fillStyle = '#103870';
+      ctx.fillRect(Math.round(x) - 1, Math.round(y), 1, 2);
+      ctx.fillStyle = i & 1 ? '#58d8f8' : '#b8f0f8';
+      ctx.fillRect(Math.round(x), Math.round(y), 2, 2);
+    }
+    // Salpicadura en el piso.
+    const sp = (m.frame >> 2) & 1;
+    const px = eyeX + dir * 15;
+    ctx.fillStyle = '#58d8f8';
+    ctx.fillRect(Math.round(px - 2 - sp), Math.round(floor - sp), 1, 1);
+    ctx.fillRect(Math.round(px + 2 + sp), Math.round(floor - sp), 1, 1);
+    ctx.fillRect(Math.round(px - 1), Math.round(floor), 3, 1);
   }
 }
 
