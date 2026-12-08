@@ -6,6 +6,7 @@
  * a verificación fotográfica. Los ajustes solo se hacen cuando hay evidencia.
  */
 import { LAMINA, type LaminaSprite } from './lamina-data';
+import { HISTORICAL_FACES } from './perfiles-historicos';
 
 export type FaceReview = 'reference-pending' | 'photo-checked';
 
@@ -15,6 +16,12 @@ export interface FaceIdentity {
   note?: string;
   source?: string;
 }
+
+/** Ficha histórica editorial para cada jugador (hipótesis hasta cotejo visual individual). */
+export function historicalAppearance(key: string): string | null {
+  return HISTORICAL_FACES[key]?.appearance ?? null;
+}
+
 
 export const FACE_IDENTITIES: Record<string, FaceIdentity> = {
   "ribera:ARQ": { reference: "Gatti", review: 'reference-pending' },
@@ -59,7 +66,7 @@ export const FACE_IDENTITIES: Record<string, FaceIdentity> = {
   "gimnasia:DEL": { reference: "Sosa", review: 'reference-pending' },
   "velez:ARQ": { reference: "Chilavert", review: 'reference-pending' },
   "velez:DEF": { reference: "Trotta", review: 'reference-pending' },
-  "velez:VOL": { reference: "Bassedas", review: 'photo-checked', note: 'Cabello oscuro abundante, corto, con textura; NO calvo, sin barba.', source: 'https://velez.com.ar/homenajes/notas/2014/02/16/003219_' },
+  "velez:VOL": { reference: "Bassedas", review: 'photo-checked', note: 'Cabello oscuro abundante, corto, con textura; NO calvo, sin barba.', source: 'https://velez.com.ar/junta-historica/notas/2019/08/29/145923_campeon-de-america-25-anos-de-gloria' },
   "velez:ENG": { reference: "Bianchi", review: 'reference-pending' },
   "velez:DEL": { reference: "Asad", review: 'reference-pending' },
   "newells:ARQ": { reference: "Scoponi", review: 'reference-pending' },
