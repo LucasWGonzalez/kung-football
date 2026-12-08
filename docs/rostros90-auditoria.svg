@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1632" height="1200" viewBox="0 0 1632 1200">
-<rect width="1632" height="1200" fill="#10192b"/>
-<text x="25" y="43" font-size="29" font-family="sans-serif" font-weight="bold" fill="white">KUNG FOOTBALL · AUDITORÍA VISUAL DE 90 ROSTROS</text>
-<text x="25" y="69" font-size="16" font-family="sans-serif" fill="#b4cee4">7 contrastes fotográficos y correcciones de pelo; 83 por contrastar · A escala 4×, solo cabeza (filas 0–14)</text>
-<rect x="20" y="85" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="33" y="110" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">BOCA</text>
-<rect x="28" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(28 128) scale(4)">
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1200" viewBox="0 0 1620 1200">
+<rect width="1620" height="1200" fill="#10192b"/>
+<text x="23" y="43" font-size="29" font-family="sans-serif" font-weight="bold" fill="#fff">KUNG FOOTBALL · AUDITORÍA DE LOS 90 ROSTROS</text>
+<text x="23" y="67" font-size="16" font-family="sans-serif" fill="#c1d6e2">21 contrastados con imágenes (7 corregidos + 14 conservados) · 69 pendientes de fotografía individual</text>
+<rect x="12" y="82" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="23" y="108" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">BOCA</text>
+<rect x="19" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(19 126) scale(4)">
 <path fill="#050504" d="M12 2h1v1h-1zM15 2h2v1h-2zM19 2h1v1h-1zM9 3h1v1h-1zM12 3h3v1h-3zM16 3h2v1h-2zM19 3h2v1h-2zM9 4h4v1h-4zM16 4h4v1h-4zM21 4h2v1h-2zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h12v1h-12zM7 6h2v1h-2zM10 6h7v1h-7zM22 6h2v1h-2zM5 7h1v1h-1zM7 7h6v1h-6zM23 7h1v1h-1zM5 8h6v1h-6zM23 8h1v1h-1zM5 9h1v1h-1zM7 9h2v1h-2zM19 9h3v1h-3zM23 9h1v1h-1zM7 10h2v1h-2zM15 10h1v1h-1zM17 10h3v1h-3zM22 10h2v1h-2zM4 11h1v1h-1zM7 11h2v1h-2zM12 11h4v1h-4zM19 11h1v1h-1zM21 11h2v1h-2zM5 12h10v1h-10zM19 12h1v1h-1zM22 12h1v1h-1zM6 13h7v1h-7zM14 13h1v1h-1zM23 13h1v1h-1zM4 14h1v1h-1zM7 14h5v1h-5zM23 14h1v1h-1z"/>
 <path fill="#28231a" d="M13 2h1v1h-1zM15 3h1v1h-1zM15 4h1v1h-1zM10 5h2v1h-2zM9 6h1v1h-1zM17 6h1v1h-1zM13 7h1v1h-1zM6 9h1v1h-1zM6 10h1v1h-1zM11 11h1v1h-1zM17 11h1v1h-1zM15 13h1v1h-1zM5 14h2v1h-2zM14 14h1v1h-1z"/>
 <path fill="#6a857f" d="M11 3h1v1h-1zM20 4h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM23 11h1v1h-1z"/>
@@ -18,10 +18,10 @@
 <path fill="#f0b03d" d="M16 12h2v1h-2zM20 12h2v1h-2zM16 13h7v1h-7zM15 14h8v1h-8z"/>
 <path fill="#f87502" d="M13 13h1v1h-1z"/>
 </g>
-<text x="76" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Gatti</text>
-<text x="76" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="131" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(131 128) scale(4)">
+<text x="68" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Gatti</text>
+<text x="68" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="122" y="118" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(122 126) scale(4)">
 <path fill="#000202" d="M13 2h6v1h-6zM11 3h3v1h-3zM18 3h3v1h-3zM10 4h1v1h-1zM21 4h1v1h-1zM9 5h1v1h-1zM22 5h1v1h-1zM8 6h1v1h-1zM23 6h1v1h-1zM8 7h2v1h-2zM23 7h1v1h-1zM8 8h1v1h-1zM23 8h1v1h-1zM8 9h1v1h-1zM16 9h2v1h-2zM23 9h1v1h-1zM8 10h2v1h-2zM11 10h3v1h-3zM17 10h3v1h-3zM21 10h2v1h-2zM8 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM18 11h2v1h-2zM21 11h2v1h-2zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM5 13h6v1h-6zM22 13h1v1h-1zM4 14h2v1h-2zM10 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#85502f" d="M14 3h4v1h-4zM11 4h5v1h-5zM17 4h4v1h-4zM10 5h2v1h-2zM13 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM9 6h2v1h-2zM12 6h2v1h-2zM10 7h2v1h-2zM13 7h2v1h-2zM9 8h1v1h-1zM11 8h4v1h-4zM9 9h5v1h-5zM10 10h1v1h-1zM9 11h1v1h-1zM9 12h1v1h-1z"/>
 <path fill="#3f271a" d="M16 4h1v1h-1zM12 5h1v1h-1zM21 5h1v1h-1zM11 6h1v1h-1zM12 7h1v1h-1zM10 8h1v1h-1z"/>
@@ -34,10 +34,10 @@
 <path fill="#073a8a" d="M6 14h3v1h-3z"/>
 <path fill="#021b43" d="M9 14h1v1h-1z"/>
 </g>
-<text x="179" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Bermúdez</text>
-<text x="179" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="234" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(234 128) scale(4)">
+<text x="171" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bermúdez</text>
+<text x="171" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="225" y="118" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(225 126) scale(4)">
 <path fill="#0b0e0e" d="M14 2h2v1h-2zM20 2h2v1h-2zM11 3h4v1h-4zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM9 4h1v1h-1zM11 4h3v1h-3zM19 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM8 5h4v1h-4zM15 5h3v1h-3zM21 5h3v1h-3zM7 6h2v1h-2zM10 6h4v1h-4zM15 6h1v1h-1zM17 6h4v1h-4zM7 7h1v1h-1zM9 7h6v1h-6zM18 7h1v1h-1zM21 7h2v1h-2zM6 8h1v1h-1zM8 8h7v1h-7zM22 8h1v1h-1zM6 9h8v1h-8zM15 9h2v1h-2zM22 9h1v1h-1zM7 10h7v1h-7zM15 10h3v1h-3zM22 10h1v1h-1zM7 11h3v1h-3zM12 11h1v1h-1zM17 11h2v1h-2zM21 11h1v1h-1zM7 12h3v1h-3zM13 12h1v1h-1zM18 12h1v1h-1zM5 13h5v1h-5zM22 13h1v1h-1zM3 14h2v1h-2z"/>
 <path fill="#343333" d="M15 3h1v1h-1zM15 4h2v1h-2zM9 6h1v1h-1z"/>
 <path fill="#010101" d="M16 3h1v1h-1zM10 4h1v1h-1zM18 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM21 6h3v1h-3zM19 7h2v1h-2zM20 8h1v1h-1zM6 10h1v1h-1zM18 10h2v1h-2zM13 11h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM4 13h1v1h-1zM9 14h1v1h-1zM22 14h1v1h-1z"/>
@@ -57,10 +57,10 @@
 <path fill="#09408e" d="M5 14h4v1h-4z"/>
 <path fill="#b28c5d" d="M10 14h1v1h-1z"/>
 </g>
-<text x="282" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Battaglia</text>
-<text x="282" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="337" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(337 128) scale(4)">
+<text x="274" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Battaglia</text>
+<text x="274" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="328" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(328 126) scale(4)">
 <path fill="#050505" d="M10 2h11v1h-11zM9 3h13v1h-13zM8 4h14v1h-14zM8 5h6v1h-6zM18 5h5v1h-5zM7 6h7v1h-7zM22 6h1v1h-1zM8 7h7v1h-7zM23 7h1v1h-1zM7 8h7v1h-7zM16 8h2v1h-2zM23 8h1v1h-1zM7 9h3v1h-3zM12 9h2v1h-2zM16 9h8v1h-8zM7 10h3v1h-3zM12 10h2v1h-2zM18 10h2v1h-2zM21 10h2v1h-2zM7 11h3v1h-3zM12 11h2v1h-2zM18 11h2v1h-2zM22 11h1v1h-1zM4 12h6v1h-6zM22 12h1v1h-1zM3 13h2v1h-2zM9 13h3v1h-3zM22 13h1v1h-1zM2 14h1v1h-1zM11 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#2e4344" d="M7 4h1v1h-1z"/>
 <path fill="#3a4d54" d="M22 4h1v1h-1z"/>
@@ -78,10 +78,10 @@
 <path fill="#033373" d="M4 14h1v1h-1z"/>
 <path fill="#c5a368" d="M20 14h1v1h-1z"/>
 </g>
-<text x="385" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Riquelme</text>
-<text x="385" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="440" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(440 128) scale(4)">
+<text x="377" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Riquelme</text>
+<text x="377" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="431" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(431 126) scale(4)">
 <path fill="#030505" d="M11 2h7v1h-7zM9 3h3v1h-3zM14 3h1v1h-1zM17 3h5v1h-5zM8 4h1v1h-1zM19 4h1v1h-1zM21 4h2v1h-2zM8 5h1v1h-1zM22 5h1v1h-1zM5 6h2v1h-2zM8 6h1v1h-1zM16 6h1v1h-1zM23 6h1v1h-1zM5 7h1v1h-1zM23 7h1v1h-1zM5 8h2v1h-2zM13 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM6 9h1v1h-1zM22 9h2v1h-2zM4 10h2v1h-2zM12 10h1v1h-1zM15 10h2v1h-2zM22 10h1v1h-1zM4 11h2v1h-2zM9 11h2v1h-2zM16 11h7v1h-7zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM5 13h2v1h-2zM8 13h1v1h-1zM12 13h1v1h-1zM17 13h2v1h-2zM21 13h2v1h-2zM3 14h4v1h-4zM8 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#f7dd02" d="M12 3h2v1h-2zM15 3h1v1h-1zM10 4h1v1h-1zM12 4h7v1h-7zM20 4h1v1h-1zM9 5h12v1h-12zM9 6h6v1h-6zM17 6h6v1h-6zM6 7h7v1h-7zM19 7h1v1h-1zM8 8h1v1h-1zM10 8h3v1h-3zM7 9h5v1h-5zM6 10h5v1h-5zM7 11h2v1h-2zM7 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1z"/>
 <path fill="#e5b70a" d="M16 3h1v1h-1z"/>
@@ -98,12 +98,12 @@
 <path fill="#ececeb" d="M16 12h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1z"/>
 <path fill="#f9b46a" d="M10 14h2v1h-2z"/>
 </g>
-<text x="488" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Palermo</text>
-<text x="488" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="557" y="85" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="570" y="110" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">RIVER</text>
-<rect x="565" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(565 128) scale(4)">
+<text x="480" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Palermo</text>
+<text x="480" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="546" y="82" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="557" y="108" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">RIVER</text>
+<rect x="553" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(553 126) scale(4)">
 <path fill="#000000" d="M12 2h7v1h-7zM11 3h2v1h-2zM19 3h2v1h-2zM9 4h3v1h-3zM15 4h3v1h-3zM20 4h2v1h-2zM8 5h3v1h-3zM13 5h1v1h-1zM15 5h6v1h-6zM22 5h1v1h-1zM7 6h2v1h-2zM13 6h6v1h-6zM22 6h1v1h-1zM7 7h2v1h-2zM13 7h6v1h-6zM21 7h2v1h-2zM6 8h1v1h-1zM11 8h4v1h-4zM22 8h1v1h-1zM6 9h8v1h-8zM22 9h1v1h-1zM7 10h2v1h-2zM10 10h4v1h-4zM16 10h5v1h-5zM22 10h1v1h-1zM7 11h2v1h-2zM10 11h4v1h-4zM18 11h1v1h-1zM20 11h2v1h-2zM8 12h2v1h-2zM12 12h2v1h-2zM18 12h1v1h-1zM21 12h1v1h-1zM8 13h3v1h-3zM22 13h1v1h-1zM4 14h7v1h-7zM22 14h1v1h-1z"/>
 <path fill="#4e4f4f" d="M13 3h5v1h-5zM12 4h3v1h-3zM18 4h2v1h-2zM11 5h2v1h-2zM14 5h1v1h-1zM21 5h1v1h-1zM9 6h4v1h-4zM9 7h4v1h-4zM7 8h4v1h-4zM9 11h1v1h-1z"/>
 <path fill="#161617" d="M18 3h1v1h-1zM21 10h1v1h-1zM10 12h1v1h-1zM12 13h2v1h-2z"/>
@@ -119,10 +119,10 @@
 <path fill="#fcfaf7" d="M16 11h2v1h-2zM17 12h1v1h-1z"/>
 <path fill="#efeded" d="M16 12h1v1h-1z"/>
 </g>
-<text x="613" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Carrizo</text>
-<text x="613" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="668" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(668 128) scale(4)">
+<text x="602" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Carrizo</text>
+<text x="602" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="656" y="118" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(656 126) scale(4)">
 <path fill="#030505" d="M13 2h5v1h-5zM12 3h1v1h-1zM17 3h3v1h-3zM9 4h3v1h-3zM20 4h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM23 5h1v1h-1zM7 6h2v1h-2zM12 6h1v1h-1zM15 6h2v1h-2zM19 6h2v1h-2zM23 6h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM15 7h5v1h-5zM22 7h2v1h-2zM6 8h2v1h-2zM10 8h14v1h-14zM5 9h2v1h-2zM13 9h2v1h-2zM19 9h5v1h-5zM4 10h2v1h-2zM8 10h2v1h-2zM12 10h5v1h-5zM22 10h1v1h-1zM4 11h1v1h-1zM7 11h7v1h-7zM15 11h4v1h-4zM20 11h3v1h-3zM5 12h1v1h-1zM7 12h1v1h-1zM9 12h5v1h-5zM17 12h2v1h-2zM20 12h2v1h-2zM5 13h6v1h-6zM17 13h2v1h-2zM21 13h2v1h-2zM3 14h8v1h-8zM22 14h1v1h-1z"/>
 <path fill="#252525" d="M13 3h1v1h-1zM17 4h1v1h-1zM13 6h1v1h-1zM21 6h1v1h-1zM11 9h1v1h-1z"/>
 <path fill="#4e4f4f" d="M14 3h3v1h-3zM12 4h5v1h-5zM18 4h2v1h-2zM9 5h1v1h-1zM11 5h2v1h-2zM15 5h3v1h-3zM19 5h1v1h-1zM9 6h2v1h-2zM17 6h2v1h-2zM22 6h1v1h-1zM7 7h2v1h-2zM10 7h5v1h-5zM20 7h2v1h-2zM8 8h2v1h-2zM7 9h3v1h-3zM12 9h1v1h-1zM6 10h2v1h-2zM10 10h2v1h-2zM5 11h2v1h-2zM8 12h1v1h-1z"/>
@@ -133,10 +133,10 @@
 <path fill="#eeedec" d="M16 12h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1z"/>
 <path fill="#f4bc6c" d="M11 13h1v1h-1z"/>
 </g>
-<text x="716" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Passarella</text>
-<text x="716" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="771" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(771 128) scale(4)">
+<text x="705" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Passarella</text>
+<text x="705" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="759" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(759 126) scale(4)">
 <path fill="#749499" d="M12 2h1v1h-1zM19 3h2v1h-2z"/>
 <path fill="#030303" d="M13 2h5v1h-5zM11 3h1v1h-1zM18 3h1v1h-1zM9 4h2v1h-2zM18 4h4v1h-4zM8 5h1v1h-1zM15 5h3v1h-3zM22 5h1v1h-1zM8 6h1v1h-1zM13 6h2v1h-2zM23 6h1v1h-1zM7 7h1v1h-1zM10 7h3v1h-3zM17 7h3v1h-3zM22 7h2v1h-2zM7 8h1v1h-1zM13 8h4v1h-4zM20 8h4v1h-4zM11 9h12v1h-12zM5 10h1v1h-1zM9 10h2v1h-2zM13 10h2v1h-2zM16 10h1v1h-1zM22 10h1v1h-1zM5 11h9v1h-9zM16 11h3v1h-3zM21 11h2v1h-2zM6 12h4v1h-4zM12 12h2v1h-2zM18 12h1v1h-1zM20 12h2v1h-2zM6 13h4v1h-4zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h6v1h-6zM22 14h1v1h-1z"/>
 <path fill="#2a170c" d="M12 3h1v1h-1zM9 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1z"/>
@@ -154,10 +154,10 @@
 <path fill="#e8e9e8" d="M17 12h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1z"/>
 <path fill="#ffe59c" d="M12 13h1v1h-1z"/>
 </g>
-<text x="819" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Alonso</text>
-<text x="819" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="874" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(874 128) scale(4)">
+<text x="808" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Alonso</text>
+<text x="808" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="862" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(862 126) scale(4)">
 <path fill="#050505" d="M12 2h7v1h-7zM10 3h2v1h-2zM17 3h4v1h-4zM8 4h4v1h-4zM13 4h2v1h-2zM16 4h2v1h-2zM20 4h3v1h-3zM7 5h10v1h-10zM18 5h3v1h-3zM22 5h1v1h-1zM7 6h1v1h-1zM10 6h14v1h-14zM6 7h1v1h-1zM8 7h5v1h-5zM14 7h2v1h-2zM17 7h3v1h-3zM21 7h3v1h-3zM6 8h7v1h-7zM17 8h2v1h-2zM21 8h3v1h-3zM6 9h6v1h-6zM14 9h2v1h-2zM22 9h1v1h-1zM6 10h6v1h-6zM14 10h4v1h-4zM21 10h2v1h-2zM7 11h2v1h-2zM11 11h1v1h-1zM16 11h3v1h-3zM20 11h2v1h-2zM7 12h2v1h-2zM11 12h1v1h-1zM16 12h2v1h-2zM20 12h2v1h-2zM4 13h5v1h-5zM16 13h2v1h-2zM21 13h1v1h-1zM3 14h2v1h-2zM8 14h1v1h-1z"/>
 <path fill="#2a3636" d="M9 3h1v1h-1zM21 5h1v1h-1z"/>
 <path fill="#464445" d="M12 3h5v1h-5zM12 4h1v1h-1zM15 4h1v1h-1zM18 4h2v1h-2zM17 5h1v1h-1zM8 6h2v1h-2zM7 7h1v1h-1zM7 14h1v1h-1z"/>
@@ -168,10 +168,10 @@
 <path fill="#cac0bb" d="M18 12h1v1h-1z"/>
 <path fill="#503e29" d="M21 14h1v1h-1z"/>
 </g>
-<text x="922" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Ortega</text>
-<text x="922" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="977" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(977 128) scale(4)">
+<text x="911" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Ortega</text>
+<text x="911" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="965" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(965 126) scale(4)">
 <path fill="#040606" d="M11 2h6v1h-6zM9 3h3v1h-3zM16 3h3v1h-3zM8 4h2v1h-2zM12 4h4v1h-4zM18 4h3v1h-3zM7 5h2v1h-2zM11 5h3v1h-3zM16 5h6v1h-6zM6 6h2v1h-2zM10 6h2v1h-2zM14 6h2v1h-2zM19 6h4v1h-4zM6 7h2v1h-2zM10 7h2v1h-2zM13 7h2v1h-2zM21 7h2v1h-2zM5 8h1v1h-1zM8 8h6v1h-6zM22 8h1v1h-1zM5 9h9v1h-9zM15 9h3v1h-3zM22 9h1v1h-1zM5 10h8v1h-8zM16 10h7v1h-7zM6 11h4v1h-4zM12 11h1v1h-1zM17 11h2v1h-2zM20 11h2v1h-2zM6 12h4v1h-4zM12 12h1v1h-1zM17 12h2v1h-2zM21 12h1v1h-1zM7 13h3v1h-3zM21 13h1v1h-1zM4 14h6v1h-6zM21 14h1v1h-1z"/>
 <path fill="#464446" d="M12 3h4v1h-4zM10 4h2v1h-2zM16 4h2v1h-2zM9 5h2v1h-2zM14 5h2v1h-2zM8 6h2v1h-2zM8 7h2v1h-2zM12 7h1v1h-1zM7 8h1v1h-1z"/>
 <path fill="#515152" d="M12 6h2v1h-2z"/>
@@ -181,12 +181,12 @@
 <path fill="#1d1b17" d="M15 10h1v1h-1z"/>
 <path fill="#eeecec" d="M16 11h1v1h-1zM16 12h1v1h-1z"/>
 </g>
-<text x="1025" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Labruna</text>
-<text x="1025" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="1094" y="85" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="1107" y="110" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">INDEPENDIENTE</text>
-<rect x="1102" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1102 128) scale(4)">
+<text x="1014" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Labruna</text>
+<text x="1014" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="1080" y="82" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="1091" y="108" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">INDEPENDIENTE</text>
+<rect x="1087" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(1087 126) scale(4)">
 <path fill="#000101" d="M17 2h3v1h-3zM11 3h5v1h-5zM20 3h1v1h-1zM10 4h2v1h-2zM17 4h3v1h-3zM21 4h1v1h-1zM9 5h2v1h-2zM14 5h2v1h-2zM18 5h2v1h-2zM21 5h2v1h-2zM7 6h2v1h-2zM14 6h5v1h-5zM20 6h3v1h-3zM7 7h2v1h-2zM11 7h4v1h-4zM18 7h1v1h-1zM20 7h3v1h-3zM6 8h1v1h-1zM9 8h6v1h-6zM18 8h2v1h-2zM21 8h1v1h-1zM6 9h9v1h-9zM16 9h2v1h-2zM21 9h1v1h-1zM7 10h7v1h-7zM16 10h3v1h-3zM21 10h1v1h-1zM7 11h3v1h-3zM12 11h2v1h-2zM18 11h2v1h-2zM21 11h1v1h-1zM8 12h2v1h-2zM12 12h2v1h-2zM18 12h2v1h-2zM21 12h1v1h-1zM5 13h5v1h-5zM22 13h1v1h-1zM3 14h3v1h-3zM9 14h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#100e0e" d="M16 3h1v1h-1z"/>
 <path fill="#616060" d="M17 3h3v1h-3z"/>
@@ -201,10 +201,10 @@
 <path fill="#1b2829" d="M22 12h1v1h-1z"/>
 <path fill="#fd7c06" d="M6 14h3v1h-3z"/>
 </g>
-<text x="1150" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Santoro</text>
-<text x="1150" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="1205" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1205 128) scale(4)">
+<text x="1136" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Santoro</text>
+<text x="1136" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="1190" y="118" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1190 126) scale(4)">
 <path fill="#111a1b" d="M12 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM17 3h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM17 10h1v1h-1zM16 11h1v1h-1z"/>
 <path fill="#090b0b" d="M13 2h2v1h-2zM18 2h1v1h-1zM11 3h2v1h-2zM15 3h2v1h-2zM19 3h2v1h-2zM9 4h3v1h-3zM16 4h1v1h-1zM20 4h3v1h-3zM7 5h3v1h-3zM13 5h2v1h-2zM17 5h1v1h-1zM19 5h1v1h-1zM23 5h1v1h-1zM6 6h1v1h-1zM13 6h8v1h-8zM23 6h1v1h-1zM6 7h2v1h-2zM11 7h13v1h-13zM5 8h7v1h-7zM13 8h1v1h-1zM21 8h2v1h-2zM5 9h1v1h-1zM10 9h4v1h-4zM22 9h1v1h-1zM5 10h1v1h-1zM8 10h5v1h-5zM15 10h2v1h-2zM22 10h1v1h-1zM5 11h5v1h-5zM12 11h1v1h-1zM17 11h2v1h-2zM20 11h2v1h-2zM6 12h4v1h-4zM12 12h1v1h-1zM17 12h1v1h-1zM20 12h2v1h-2zM7 13h3v1h-3zM22 13h1v1h-1zM5 14h5v1h-5zM22 14h1v1h-1z"/>
 <path fill="#506a6f" d="M19 2h1v1h-1z"/>
@@ -217,10 +217,10 @@
 <path fill="#564325" d="M21 13h1v1h-1z"/>
 <path fill="#fde090" d="M10 14h1v1h-1z"/>
 </g>
-<text x="1253" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Pavoni</text>
-<text x="1253" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="1308" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1308 128) scale(4)">
+<text x="1239" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Pavoni</text>
+<text x="1239" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1293" y="118" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1293 126) scale(4)">
 <path fill="#020303" d="M13 2h3v1h-3zM9 3h4v1h-4zM16 3h2v1h-2zM19 3h1v1h-1zM8 4h2v1h-2zM14 4h1v1h-1zM17 4h3v1h-3zM5 5h2v1h-2zM8 5h2v1h-2zM14 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM5 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM13 6h4v1h-4zM21 6h1v1h-1zM4 7h2v1h-2zM10 7h10v1h-10zM22 7h2v1h-2zM3 8h3v1h-3zM7 8h1v1h-1zM10 8h4v1h-4zM15 8h1v1h-1zM17 8h5v1h-5zM23 8h1v1h-1zM2 9h2v1h-2zM6 9h3v1h-3zM11 9h2v1h-2zM18 9h6v1h-6zM3 10h1v1h-1zM6 10h6v1h-6zM14 10h3v1h-3zM21 10h2v1h-2zM3 11h3v1h-3zM7 11h5v1h-5zM15 11h3v1h-3zM21 11h2v1h-2zM2 12h1v1h-1zM5 12h4v1h-4zM11 12h1v1h-1zM17 12h1v1h-1zM19 12h3v1h-3zM2 13h7v1h-7zM11 13h1v1h-1zM17 13h1v1h-1zM20 13h2v1h-2zM3 14h6v1h-6zM21 14h1v1h-1z"/>
 <path fill="#2c2420" d="M13 3h1v1h-1zM15 4h1v1h-1zM8 8h1v1h-1zM12 10h1v1h-1zM20 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1zM12 14h1v1h-1z"/>
 <path fill="#493c34" d="M14 3h2v1h-2zM10 4h4v1h-4zM16 4h1v1h-1zM10 5h4v1h-4zM16 5h2v1h-2zM19 5h1v1h-1zM6 6h1v1h-1zM8 6h3v1h-3zM12 6h1v1h-1zM17 6h4v1h-4zM6 7h4v1h-4zM20 7h2v1h-2zM6 8h1v1h-1zM9 8h1v1h-1zM22 8h1v1h-1zM4 9h2v1h-2zM9 9h2v1h-2zM4 10h2v1h-2zM6 11h1v1h-1zM19 11h1v1h-1zM3 12h2v1h-2zM13 14h1v1h-1z"/>
@@ -235,10 +235,10 @@
 <path fill="#f6ddbd" d="M18 12h1v1h-1zM16 13h1v1h-1z"/>
 <path fill="#f3d387" d="M9 13h1v1h-1z"/>
 </g>
-<text x="1356" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Bertoni</text>
-<text x="1356" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="1411" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1411 128) scale(4)">
+<text x="1342" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bertoni</text>
+<text x="1342" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1396" y="118" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1396 126) scale(4)">
 <path fill="#050504" d="M10 2h6v1h-6zM8 3h2v1h-2zM16 3h2v1h-2zM7 4h2v1h-2zM18 4h1v1h-1zM7 5h1v1h-1zM19 5h2v1h-2zM4 6h2v1h-2zM7 6h1v1h-1zM20 6h1v1h-1zM4 7h1v1h-1zM20 7h2v1h-2zM4 8h1v1h-1zM9 8h1v1h-1zM21 8h1v1h-1zM3 9h1v1h-1zM5 9h2v1h-2zM8 9h3v1h-3zM21 9h1v1h-1zM2 10h8v1h-8zM14 10h1v1h-1zM21 10h1v1h-1zM3 11h8v1h-8zM16 11h2v1h-2zM19 11h2v1h-2zM4 12h3v1h-3zM10 12h2v1h-2zM16 12h1v1h-1zM19 12h1v1h-1zM4 13h3v1h-3zM10 13h2v1h-2zM16 13h1v1h-1zM20 13h1v1h-1zM4 14h3v1h-3zM21 14h1v1h-1z"/>
 <path fill="#29221f" d="M7 3h1v1h-1zM15 3h1v1h-1zM19 4h1v1h-1zM21 6h1v1h-1zM7 7h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM11 11h1v1h-1zM21 11h1v1h-1zM20 12h1v1h-1zM20 14h1v1h-1z"/>
 <path fill="#4d423c" d="M10 3h1v1h-1zM17 4h1v1h-1zM8 5h1v1h-1zM6 6h1v1h-1zM5 7h2v1h-2zM8 7h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM2 9h1v1h-1zM15 11h1v1h-1zM3 12h1v1h-1zM19 13h1v1h-1z"/>
@@ -250,10 +250,10 @@
 <path fill="#a35528" d="M14 11h1v1h-1z"/>
 <path fill="#dcc7b9" d="M18 12h1v1h-1z"/>
 </g>
-<text x="1459" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Bochini</text>
-<text x="1459" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="1514" y="120" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1514 128) scale(4)">
+<text x="1445" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bochini</text>
+<text x="1445" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1499" y="118" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1499 126) scale(4)">
 <path fill="#030202" d="M10 2h7v1h-7zM8 3h2v1h-2zM16 3h2v1h-2zM7 4h2v1h-2zM12 4h4v1h-4zM17 4h2v1h-2zM5 5h2v1h-2zM11 5h5v1h-5zM17 5h3v1h-3zM4 6h2v1h-2zM9 6h3v1h-3zM16 6h5v1h-5zM4 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM16 7h3v1h-3zM20 7h2v1h-2zM4 8h1v1h-1zM6 8h2v1h-2zM10 8h3v1h-3zM21 8h1v1h-1zM4 9h9v1h-9zM22 9h1v1h-1zM5 10h7v1h-7zM14 10h3v1h-3zM22 10h1v1h-1zM5 11h4v1h-4zM11 11h1v1h-1zM14 11h4v1h-4zM19 11h3v1h-3zM6 12h2v1h-2zM11 12h1v1h-1zM17 12h1v1h-1zM20 12h2v1h-2zM6 13h2v1h-2zM17 13h1v1h-1zM21 13h1v1h-1zM2 14h3v1h-3zM7 14h2v1h-2z"/>
 <path fill="#525251" d="M10 3h6v1h-6zM9 4h3v1h-3zM16 4h1v1h-1zM7 5h4v1h-4zM6 6h3v1h-3zM5 7h2v1h-2zM10 7h1v1h-1zM9 8h1v1h-1z"/>
 <path fill="#85a9a9" d="M6 4h1v1h-1zM3 7h1v1h-1zM3 8h1v1h-1zM4 10h1v1h-1zM4 11h1v1h-1z"/>
@@ -270,12 +270,12 @@
 <path fill="#f61516" d="M5 14h2v1h-2z"/>
 <path fill="#59472c" d="M21 14h1v1h-1z"/>
 </g>
-<text x="1562" y="232" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Erico</text>
-<text x="1562" y="248" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="20" y="265" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="33" y="290" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">RACING</text>
-<rect x="28" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(28 308) scale(4)">
+<text x="1548" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Erico</text>
+<text x="1548" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="12" y="263" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="23" y="289" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">RACING</text>
+<rect x="19" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(19 307) scale(4)">
 <path fill="#030404" d="M14 2h6v1h-6zM11 3h4v1h-4zM17 3h5v1h-5zM10 4h3v1h-3zM21 4h2v1h-2zM9 5h2v1h-2zM15 5h3v1h-3zM22 5h1v1h-1zM9 6h1v1h-1zM12 6h12v1h-12zM8 7h1v1h-1zM11 7h4v1h-4zM22 7h2v1h-2zM8 8h1v1h-1zM10 8h5v1h-5zM22 8h2v1h-2zM8 9h7v1h-7zM17 9h2v1h-2zM22 9h1v1h-1zM8 10h6v1h-6zM17 10h3v1h-3zM22 10h1v1h-1zM8 11h3v1h-3zM13 11h1v1h-1zM19 11h1v1h-1zM21 11h2v1h-2zM8 12h2v1h-2zM13 12h1v1h-1zM19 12h1v1h-1zM5 13h5v1h-5zM22 13h1v1h-1zM3 14h3v1h-3zM9 14h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#493d33" d="M15 3h2v1h-2zM13 4h5v1h-5zM19 4h2v1h-2zM11 5h1v1h-1zM13 5h2v1h-2zM21 5h1v1h-1zM10 6h2v1h-2zM9 7h1v1h-1zM9 8h1v1h-1z"/>
 <path fill="#59493f" d="M18 4h1v1h-1zM12 5h1v1h-1zM18 5h3v1h-3z"/>
@@ -291,10 +291,10 @@
 <path fill="#d8af76" d="M21 13h1v1h-1z"/>
 <path fill="#fc7e01" d="M6 14h3v1h-3z"/>
 </g>
-<text x="76" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Cejas</text>
-<text x="76" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="131" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(131 308) scale(4)">
+<text x="68" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Cejas</text>
+<text x="68" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="122" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(122 307) scale(4)">
 <path fill="#070606" d="M11 2h7v1h-7zM10 3h2v1h-2zM16 3h3v1h-3zM9 4h7v1h-7zM18 4h4v1h-4zM8 5h1v1h-1zM14 5h4v1h-4zM20 5h3v1h-3zM6 6h3v1h-3zM11 6h2v1h-2zM17 6h4v1h-4zM22 6h2v1h-2zM6 7h3v1h-3zM11 7h3v1h-3zM19 7h5v1h-5zM6 8h1v1h-1zM10 8h4v1h-4zM21 8h2v1h-2zM8 9h6v1h-6zM22 9h1v1h-1zM5 10h1v1h-1zM7 10h7v1h-7zM15 10h3v1h-3zM22 10h1v1h-1zM5 11h1v1h-1zM7 11h7v1h-7zM17 11h3v1h-3zM21 11h1v1h-1zM5 12h5v1h-5zM12 12h2v1h-2zM17 12h2v1h-2zM21 12h1v1h-1zM6 13h4v1h-4zM13 13h1v1h-1zM17 13h2v1h-2zM5 14h5v1h-5zM22 14h1v1h-1z"/>
 <path fill="#7ea8aa" d="M9 3h1v1h-1z"/>
 <path fill="#565859" d="M12 3h4v1h-4zM16 4h2v1h-2zM11 5h2v1h-2zM18 5h1v1h-1zM9 6h2v1h-2zM13 6h1v1h-1zM21 6h1v1h-1zM9 7h2v1h-2zM17 7h2v1h-2zM7 8h3v1h-3zM7 9h1v1h-1zM6 11h1v1h-1z"/>
@@ -314,10 +314,10 @@
 <path fill="#5e4829" d="M21 13h1v1h-1z"/>
 <path fill="#eea658" d="M14 14h1v1h-1z"/>
 </g>
-<text x="179" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Perfumo</text>
-<text x="179" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="234" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(234 308) scale(4)">
+<text x="171" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Perfumo</text>
+<text x="171" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="225" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(225 307) scale(4)">
 <path fill="#030404" d="M13 2h4v1h-4zM11 3h3v1h-3zM16 3h1v1h-1zM19 3h1v1h-1zM9 4h2v1h-2zM12 4h1v1h-1zM17 4h2v1h-2zM20 4h1v1h-1zM7 5h2v1h-2zM11 5h2v1h-2zM18 5h4v1h-4zM6 6h1v1h-1zM11 6h2v1h-2zM16 6h1v1h-1zM5 7h1v1h-1zM9 7h2v1h-2zM14 7h4v1h-4zM21 7h1v1h-1zM23 7h1v1h-1zM5 8h2v1h-2zM11 8h5v1h-5zM17 8h3v1h-3zM21 8h3v1h-3zM6 9h4v1h-4zM11 9h3v1h-3zM16 9h2v1h-2zM19 9h4v1h-4zM4 10h4v1h-4zM10 10h5v1h-5zM21 10h3v1h-3zM4 11h1v1h-1zM9 11h7v1h-7zM21 11h3v1h-3zM4 12h10v1h-10zM16 12h3v1h-3zM20 12h3v1h-3zM5 13h1v1h-1zM7 13h3v1h-3zM13 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM6 14h4v1h-4zM13 14h1v1h-1zM17 14h1v1h-1zM20 14h2v1h-2z"/>
 <path fill="#1e2d30" d="M10 3h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM6 7h1v1h-1zM6 13h1v1h-1z"/>
 <path fill="#4c5053" d="M14 3h2v1h-2zM11 4h1v1h-1zM14 4h3v1h-3zM10 5h1v1h-1zM13 5h5v1h-5zM7 6h4v1h-4zM13 6h2v1h-2zM17 6h3v1h-3zM7 7h2v1h-2zM11 7h3v1h-3zM18 7h3v1h-3zM22 7h1v1h-1zM7 8h2v1h-2zM20 8h1v1h-1zM10 9h1v1h-1zM8 10h2v1h-2zM5 11h4v1h-4z"/>
@@ -334,10 +334,10 @@
 <path fill="#94bcbd" d="M5 14h1v1h-1z"/>
 <path fill="#df954f" d="M11 14h1v1h-1z"/>
 </g>
-<text x="282" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Paz</text>
-<text x="282" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="337" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(337 308) scale(4)">
+<text x="274" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Paz</text>
+<text x="274" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="328" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(328 307) scale(4)">
 <path fill="#000000" d="M11 2h6v1h-6zM9 3h3v1h-3zM16 3h4v1h-4zM8 4h3v1h-3zM19 4h2v1h-2zM7 5h2v1h-2zM13 5h4v1h-4zM19 5h1v1h-1zM21 5h2v1h-2zM6 6h1v1h-1zM13 6h6v1h-6zM20 6h1v1h-1zM22 6h1v1h-1zM6 7h1v1h-1zM10 7h3v1h-3zM21 7h2v1h-2zM6 8h3v1h-3zM11 8h4v1h-4zM21 8h2v1h-2zM4 9h1v1h-1zM10 9h3v1h-3zM21 9h1v1h-1zM4 10h3v1h-3zM8 10h5v1h-5zM15 10h4v1h-4zM21 10h1v1h-1zM5 11h8v1h-8zM17 11h2v1h-2zM20 11h2v1h-2zM4 12h1v1h-1zM6 12h4v1h-4zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h1v1h-1zM5 13h4v1h-4zM21 13h1v1h-1zM5 14h4v1h-4zM21 14h1v1h-1z"/>
 <path fill="#2a2a2c" d="M12 3h1v1h-1zM9 5h1v1h-1zM7 6h1v1h-1zM7 7h1v1h-1zM13 7h1v1h-1z"/>
 <path fill="#4d4c50" d="M13 3h3v1h-3zM11 4h7v1h-7zM10 5h3v1h-3zM17 5h2v1h-2zM20 5h1v1h-1zM9 6h4v1h-4zM19 6h1v1h-1zM21 6h1v1h-1zM9 8h2v1h-2zM5 9h5v1h-5zM7 10h1v1h-1z"/>
@@ -358,10 +358,10 @@
 <path fill="#89744c" d="M17 13h1v1h-1z"/>
 <path fill="#fcc77b" d="M12 14h1v1h-1z"/>
 </g>
-<text x="385" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Milito</text>
-<text x="385" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="440" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(440 308) scale(4)">
+<text x="377" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Milito</text>
+<text x="377" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="431" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(431 307) scale(4)">
 <path fill="#050706" d="M12 2h6v1h-6zM10 3h2v1h-2zM17 3h3v1h-3zM9 4h2v1h-2zM19 4h1v1h-1zM21 5h1v1h-1zM7 6h2v1h-2zM21 6h1v1h-1zM7 7h1v1h-1zM21 7h1v1h-1zM7 8h1v1h-1zM22 8h1v1h-1zM7 9h1v1h-1zM15 9h3v1h-3zM22 9h1v1h-1zM7 10h1v1h-1zM15 10h8v1h-8zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM17 11h2v1h-2zM20 11h3v1h-3zM7 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM17 12h2v1h-2zM21 12h1v1h-1zM5 13h5v1h-5zM12 13h1v1h-1zM21 13h2v1h-2zM3 14h2v1h-2zM9 14h1v1h-1zM12 14h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#fad191" d="M12 3h5v1h-5zM11 4h3v1h-3zM16 4h1v1h-1zM10 5h10v1h-10zM9 6h12v1h-12zM8 7h1v1h-1zM12 7h9v1h-9zM13 8h9v1h-9zM14 9h1v1h-1zM18 9h4v1h-4zM14 10h1v1h-1zM11 11h1v1h-1zM13 11h3v1h-3zM10 12h2v1h-2zM13 12h3v1h-3zM20 12h1v1h-1zM13 13h8v1h-8zM10 14h2v1h-2zM14 14h8v1h-8z"/>
 <path fill="#384b4f" d="M8 4h1v1h-1z"/>
@@ -380,12 +380,12 @@
 <path fill="#e5954c" d="M11 13h1v1h-1z"/>
 <path fill="#47a8e0" d="M5 14h1v1h-1zM8 14h1v1h-1z"/>
 </g>
-<text x="488" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">López</text>
-<text x="488" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="557" y="265" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="570" y="290" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">SAN LORENZO</text>
-<rect x="565" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(565 308) scale(4)">
+<text x="480" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">López</text>
+<text x="480" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="546" y="263" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="557" y="289" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">SAN LORENZO</text>
+<rect x="553" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(553 307) scale(4)">
 <path fill="#050707" d="M13 2h6v1h-6zM12 3h2v1h-2zM15 3h1v1h-1zM17 3h4v1h-4zM10 4h1v1h-1zM13 4h1v1h-1zM15 4h2v1h-2zM18 4h1v1h-1zM20 4h2v1h-2zM9 5h1v1h-1zM11 5h4v1h-4zM16 5h2v1h-2zM19 5h1v1h-1zM21 5h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM13 6h11v1h-11zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h2v1h-2zM18 7h3v1h-3zM22 7h2v1h-2zM8 8h6v1h-6zM22 8h1v1h-1zM8 9h6v1h-6zM22 9h1v1h-1zM8 10h6v1h-6zM16 10h2v1h-2zM22 10h1v1h-1zM8 11h2v1h-2zM12 11h2v1h-2zM16 11h4v1h-4zM21 11h2v1h-2zM8 12h2v1h-2zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h5v1h-5zM18 13h1v1h-1zM21 13h2v1h-2zM4 14h2v1h-2zM9 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#172323" d="M11 3h1v1h-1zM11 4h1v1h-1zM3 14h1v1h-1z"/>
 <path fill="#55483e" d="M14 3h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1z"/>
@@ -402,10 +402,10 @@
 <path fill="#ede3d9" d="M19 12h1v1h-1z"/>
 <path fill="#f87a02" d="M6 14h3v1h-3z"/>
 </g>
-<text x="613" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Torrico</text>
-<text x="613" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="668" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(668 308) scale(4)">
+<text x="602" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Torrico</text>
+<text x="602" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="656" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(656 307) scale(4)">
 <path fill="#060605" d="M11 2h2v1h-2zM16 2h2v1h-2zM10 3h2v1h-2zM13 3h3v1h-3zM8 4h2v1h-2zM14 4h2v1h-2zM18 4h2v1h-2zM12 5h1v1h-1zM19 5h2v1h-2zM11 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM21 6h1v1h-1zM5 7h1v1h-1zM9 7h2v1h-2zM13 7h1v1h-1zM18 7h1v1h-1zM21 7h3v1h-3zM5 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM23 8h1v1h-1zM5 9h2v1h-2zM14 9h2v1h-2zM19 9h2v1h-2zM23 9h1v1h-1zM4 10h1v1h-1zM9 10h2v1h-2zM12 10h1v1h-1zM14 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM4 11h1v1h-1zM12 11h2v1h-2zM15 11h2v1h-2zM20 11h1v1h-1zM22 11h1v1h-1zM10 12h3v1h-3zM15 12h3v1h-3zM19 12h2v1h-2zM23 12h1v1h-1zM3 13h2v1h-2zM7 13h1v1h-1zM9 13h4v1h-4zM16 13h2v1h-2zM19 13h1v1h-1zM23 13h1v1h-1zM3 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM16 14h2v1h-2zM20 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#4d676a" d="M13 2h1v1h-1z"/>
 <path fill="#c38938" d="M12 3h1v1h-1zM16 3h2v1h-2zM11 4h3v1h-3zM16 4h2v1h-2zM9 5h2v1h-2zM13 5h3v1h-3zM18 5h1v1h-1zM8 6h3v1h-3zM12 6h2v1h-2zM15 6h2v1h-2zM18 6h3v1h-3zM6 7h2v1h-2zM11 7h2v1h-2zM14 7h2v1h-2zM17 7h1v1h-1zM20 7h1v1h-1zM7 8h5v1h-5zM14 8h1v1h-1zM20 8h3v1h-3zM8 9h1v1h-1zM11 9h3v1h-3zM22 9h1v1h-1zM5 10h3v1h-3zM13 10h1v1h-1zM6 11h1v1h-1zM8 11h3v1h-3zM14 11h1v1h-1zM5 12h1v1h-1zM7 12h2v1h-2zM5 13h1v1h-1zM8 13h1v1h-1zM21 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1z"/>
@@ -424,10 +424,10 @@
 <path fill="#f4f3f2" d="M15 13h1v1h-1z"/>
 <path fill="#fabf6f" d="M11 14h1v1h-1z"/>
 </g>
-<text x="716" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Coloccini</text>
-<text x="716" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="771" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(771 308) scale(4)">
+<text x="705" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Coloccini</text>
+<text x="705" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="759" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(759 307) scale(4)">
 <path fill="#060707" d="M13 2h6v1h-6zM11 3h2v1h-2zM18 3h3v1h-3zM9 4h2v1h-2zM15 4h2v1h-2zM20 4h2v1h-2zM8 5h1v1h-1zM13 5h5v1h-5zM19 5h1v1h-1zM21 5h2v1h-2zM7 6h2v1h-2zM10 6h11v1h-11zM22 6h1v1h-1zM7 7h1v1h-1zM10 7h3v1h-3zM18 7h5v1h-5zM6 8h2v1h-2zM9 8h5v1h-5zM22 8h1v1h-1zM6 9h1v1h-1zM8 9h5v1h-5zM22 9h1v1h-1zM6 10h1v1h-1zM8 10h5v1h-5zM16 10h4v1h-4zM22 10h1v1h-1zM6 11h3v1h-3zM12 11h1v1h-1zM18 11h2v1h-2zM21 11h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM7 13h2v1h-2zM22 13h1v1h-1zM7 14h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#223132" d="M10 3h1v1h-1zM18 5h1v1h-1z"/>
 <path fill="#4a4949" d="M13 3h1v1h-1zM15 3h2v1h-2zM11 4h1v1h-1zM13 4h2v1h-2zM18 4h2v1h-2zM9 5h1v1h-1zM9 6h1v1h-1zM21 6h1v1h-1zM8 7h2v1h-2zM8 8h1v1h-1zM7 9h1v1h-1zM7 10h1v1h-1z"/>
@@ -442,10 +442,10 @@
 <path fill="#ffe19a" d="M11 12h1v1h-1zM16 12h1v1h-1z"/>
 <path fill="#fabe72" d="M12 13h1v1h-1zM12 14h1v1h-1z"/>
 </g>
-<text x="819" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Ortigoza</text>
-<text x="819" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="874" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(874 308) scale(4)">
+<text x="808" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Ortigoza</text>
+<text x="808" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="862" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(862 307) scale(4)">
 <path fill="#090a0b" d="M12 2h7v1h-7zM10 3h3v1h-3zM17 3h4v1h-4zM9 4h1v1h-1zM20 4h2v1h-2zM8 5h1v1h-1zM13 5h1v1h-1zM22 5h1v1h-1zM7 6h1v1h-1zM22 6h1v1h-1zM7 7h1v1h-1zM22 7h1v1h-1zM7 8h1v1h-1zM22 8h1v1h-1zM6 9h1v1h-1zM12 9h1v1h-1zM15 9h3v1h-3zM22 9h1v1h-1zM6 10h1v1h-1zM8 10h5v1h-5zM17 10h3v1h-3zM21 10h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM17 11h2v1h-2zM21 11h1v1h-1zM7 12h2v1h-2zM22 12h1v1h-1zM7 13h2v1h-2zM22 13h1v1h-1zM4 14h5v1h-5zM22 14h1v1h-1z"/>
 <path fill="#64574e" d="M13 3h2v1h-2zM10 4h2v1h-2zM15 4h1v1h-1zM9 5h2v1h-2zM8 6h3v1h-3zM9 7h1v1h-1z"/>
 <path fill="#3e352f" d="M15 3h2v1h-2zM13 4h2v1h-2zM17 4h1v1h-1zM19 4h1v1h-1zM11 5h1v1h-1zM19 5h3v1h-3zM11 6h3v1h-3zM20 6h1v1h-1zM8 7h1v1h-1zM10 7h4v1h-4zM8 8h5v1h-5zM7 9h2v1h-2zM11 9h1v1h-1zM7 10h1v1h-1zM7 11h1v1h-1z"/>
@@ -462,10 +462,10 @@
 <path fill="#e2b880" d="M17 12h1v1h-1z"/>
 <path fill="#fbbc70" d="M12 14h1v1h-1z"/>
 </g>
-<text x="922" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Romagnoli</text>
-<text x="922" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="977" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(977 308) scale(4)">
+<text x="911" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Romagnoli</text>
+<text x="911" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="965" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(965 307) scale(4)">
 <path fill="#030404" d="M13 2h4v1h-4zM18 2h3v1h-3zM10 3h3v1h-3zM16 3h2v1h-2zM20 3h1v1h-1zM8 4h3v1h-3zM14 4h1v1h-1zM20 4h2v1h-2zM7 5h2v1h-2zM12 5h4v1h-4zM18 5h2v1h-2zM21 5h1v1h-1zM6 6h2v1h-2zM10 6h12v1h-12zM6 7h1v1h-1zM8 7h14v1h-14zM6 8h1v1h-1zM9 8h3v1h-3zM17 8h5v1h-5zM5 9h1v1h-1zM8 9h5v1h-5zM20 9h1v1h-1zM5 10h7v1h-7zM20 10h1v1h-1zM5 11h7v1h-7zM14 11h4v1h-4zM20 11h1v1h-1zM6 12h2v1h-2zM10 12h2v1h-2zM16 12h2v1h-2zM19 12h2v1h-2zM6 13h2v1h-2zM11 13h1v1h-1zM16 13h2v1h-2zM19 13h1v1h-1zM7 14h1v1h-1zM20 14h1v1h-1z"/>
 <path fill="#646364" d="M13 3h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM15 4h3v1h-3zM22 4h1v1h-1z"/>
 <path fill="#535152" d="M14 3h2v1h-2zM19 3h1v1h-1zM12 4h1v1h-1zM19 4h1v1h-1zM9 5h3v1h-3zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM8 6h2v1h-2zM7 7h1v1h-1zM8 8h1v1h-1z"/>
@@ -480,12 +480,12 @@
 <path fill="#ffde9c" d="M8 13h1v1h-1zM16 14h2v1h-2z"/>
 <path fill="#dd8740" d="M9 13h1v1h-1z"/>
 </g>
-<text x="1025" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Sanfilippo</text>
-<text x="1025" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="1094" y="265" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="1107" y="290" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">HURACÁN</text>
-<rect x="1102" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1102 308) scale(4)">
+<text x="1014" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sanfilippo</text>
+<text x="1014" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1080" y="263" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="1091" y="289" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">HURACÁN</text>
+<rect x="1087" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1087 307) scale(4)">
 <path fill="#85acad" d="M12 2h1v1h-1zM5 12h2v1h-2z"/>
 <path fill="#080908" d="M13 2h6v1h-6zM11 3h2v1h-2zM18 3h2v1h-2zM9 4h2v1h-2zM20 4h1v1h-1zM8 5h1v1h-1zM13 5h4v1h-4zM20 5h2v1h-2zM7 6h1v1h-1zM12 6h1v1h-1zM20 6h2v1h-2zM7 7h1v1h-1zM9 7h5v1h-5zM21 7h1v1h-1zM7 8h7v1h-7zM21 8h1v1h-1zM7 9h6v1h-6zM16 9h2v1h-2zM21 9h1v1h-1zM7 10h3v1h-3zM12 10h1v1h-1zM16 10h3v1h-3zM21 10h1v1h-1zM7 11h2v1h-2zM12 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM7 12h2v1h-2zM18 12h1v1h-1zM20 12h2v1h-2zM5 13h1v1h-1zM21 13h1v1h-1zM2 14h2v1h-2zM12 14h1v1h-1zM21 14h1v1h-1z"/>
 <path fill="#695447" d="M13 3h1v1h-1zM11 4h1v1h-1zM9 5h1v1h-1zM8 6h1v1h-1zM9 11h1v1h-1zM9 13h1v1h-1z"/>
@@ -506,10 +506,10 @@
 <path fill="#532506" d="M4 14h1v1h-1z"/>
 <path fill="#f57a05" d="M5 14h5v1h-5z"/>
 </g>
-<text x="1150" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Díaz</text>
-<text x="1150" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="1205" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1205 308) scale(4)">
+<text x="1136" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Díaz</text>
+<text x="1136" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1190" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1190 307) scale(4)">
 <path fill="#070807" d="M12 2h6v1h-6zM10 3h3v1h-3zM17 3h3v1h-3zM9 4h2v1h-2zM14 4h3v1h-3zM19 4h2v1h-2zM8 5h2v1h-2zM12 5h2v1h-2zM15 5h3v1h-3zM21 5h2v1h-2zM7 6h1v1h-1zM13 6h7v1h-7zM21 6h2v1h-2zM6 7h2v1h-2zM9 7h1v1h-1zM11 7h2v1h-2zM14 7h6v1h-6zM21 7h2v1h-2zM6 8h1v1h-1zM8 8h1v1h-1zM11 8h7v1h-7zM21 8h1v1h-1zM5 9h1v1h-1zM7 9h2v1h-2zM10 9h4v1h-4zM21 9h1v1h-1zM5 10h8v1h-8zM21 10h1v1h-1zM6 11h7v1h-7zM15 11h4v1h-4zM20 11h2v1h-2zM6 12h4v1h-4zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h1v1h-1zM7 13h3v1h-3zM17 13h2v1h-2zM21 13h1v1h-1zM7 14h3v1h-3zM21 14h1v1h-1z"/>
 <path fill="#61564e" d="M13 3h4v1h-4zM12 4h2v1h-2zM17 4h2v1h-2zM10 5h1v1h-1zM18 5h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM20 6h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1z"/>
 <path fill="#9cc3c7" d="M8 4h1v1h-1z"/>
@@ -528,10 +528,10 @@
 <path fill="#463721" d="M20 13h1v1h-1z"/>
 <path fill="#f1bf83" d="M17 14h1v1h-1z"/>
 </g>
-<text x="1253" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Carrascosa</text>
-<text x="1253" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="1308" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1308 308) scale(4)">
+<text x="1239" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Carrascosa</text>
+<text x="1239" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1293" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1293 307) scale(4)">
 <path fill="#0a0909" d="M13 2h5v1h-5zM11 3h2v1h-2zM16 3h2v1h-2zM9 4h2v1h-2zM13 4h2v1h-2zM18 4h2v1h-2zM9 5h1v1h-1zM12 5h2v1h-2zM16 5h2v1h-2zM21 5h2v1h-2zM7 6h2v1h-2zM15 6h2v1h-2zM20 6h1v1h-1zM22 6h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM13 7h3v1h-3zM17 7h6v1h-6zM4 8h3v1h-3zM9 8h5v1h-5zM16 8h3v1h-3zM20 8h3v1h-3zM4 9h1v1h-1zM9 9h1v1h-1zM12 9h5v1h-5zM21 9h2v1h-2zM5 10h9v1h-9zM21 10h1v1h-1zM6 11h7v1h-7zM15 11h4v1h-4zM20 11h2v1h-2zM7 12h6v1h-6zM17 12h1v1h-1zM20 12h1v1h-1zM7 13h3v1h-3zM12 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM7 14h3v1h-3zM21 14h1v1h-1z"/>
 <path fill="#5c391f" d="M13 3h2v1h-2zM11 4h2v1h-2zM16 4h2v1h-2zM10 5h2v1h-2zM14 5h2v1h-2zM18 5h3v1h-3zM9 6h2v1h-2zM12 6h2v1h-2zM18 6h1v1h-1zM7 7h2v1h-2zM11 7h2v1h-2zM16 7h1v1h-1zM7 8h2v1h-2zM15 8h1v1h-1zM5 9h4v1h-4zM10 9h2v1h-2z"/>
 <path fill="#452b19" d="M15 3h1v1h-1zM17 6h1v1h-1zM21 6h1v1h-1zM9 7h1v1h-1zM14 8h1v1h-1zM6 12h1v1h-1z"/>
@@ -544,10 +544,10 @@
 <path fill="#7da3a2" d="M6 13h1v1h-1z"/>
 <path fill="#e8954a" d="M11 14h1v1h-1z"/>
 </g>
-<text x="1356" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Ardiles</text>
-<text x="1356" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="1411" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1411 308) scale(4)">
+<text x="1342" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Ardiles</text>
+<text x="1342" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1396" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1396 307) scale(4)">
 <path fill="#080808" d="M11 2h6v1h-6zM9 3h4v1h-4zM16 3h4v1h-4zM7 4h2v1h-2zM18 4h3v1h-3zM6 5h2v1h-2zM11 5h1v1h-1zM13 5h3v1h-3zM19 5h3v1h-3zM4 6h2v1h-2zM10 6h2v1h-2zM13 6h5v1h-5zM22 6h1v1h-1zM4 7h3v1h-3zM8 7h3v1h-3zM13 7h11v1h-11zM3 8h2v1h-2zM8 8h3v1h-3zM12 8h2v1h-2zM16 8h8v1h-8zM3 9h1v1h-1zM7 9h3v1h-3zM12 9h2v1h-2zM19 9h5v1h-5zM2 10h1v1h-1zM5 10h4v1h-4zM11 10h3v1h-3zM21 10h2v1h-2zM2 11h6v1h-6zM10 11h3v1h-3zM15 11h4v1h-4zM20 11h3v1h-3zM3 12h9v1h-9zM17 12h2v1h-2zM20 12h2v1h-2zM3 13h6v1h-6zM17 13h1v1h-1zM20 13h1v1h-1zM5 14h4v1h-4zM21 14h1v1h-1z"/>
 <path fill="#688d94" d="M17 2h1v1h-1z"/>
 <path fill="#4f4e53" d="M13 3h3v1h-3zM9 4h9v1h-9zM8 5h2v1h-2zM12 5h1v1h-1zM16 5h3v1h-3zM6 6h3v1h-3zM12 6h1v1h-1zM19 6h1v1h-1zM7 7h1v1h-1zM11 7h2v1h-2zM5 8h3v1h-3zM11 8h1v1h-1zM4 9h3v1h-3zM10 9h2v1h-2zM3 10h2v1h-2zM10 10h1v1h-1zM8 11h2v1h-2z"/>
@@ -566,10 +566,10 @@
 <path fill="#755a35" d="M12 14h1v1h-1z"/>
 <path fill="#fbc77a" d="M16 14h2v1h-2z"/>
 </g>
-<text x="1459" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Brindisi</text>
-<text x="1459" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="1514" y="300" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1514 308) scale(4)">
+<text x="1445" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Brindisi</text>
+<text x="1445" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1499" y="299" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1499 307) scale(4)">
 <path fill="#030404" d="M13 2h3v1h-3zM7 3h7v1h-7zM7 4h1v1h-1zM11 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM6 5h1v1h-1zM14 5h1v1h-1zM19 5h2v1h-2zM5 6h1v1h-1zM16 6h1v1h-1zM22 6h1v1h-1zM5 7h2v1h-2zM9 7h4v1h-4zM14 7h3v1h-3zM19 7h1v1h-1zM22 7h1v1h-1zM2 8h3v1h-3zM8 8h5v1h-5zM14 8h2v1h-2zM17 8h1v1h-1zM20 8h1v1h-1zM8 9h8v1h-8zM17 9h5v1h-5zM23 9h1v1h-1zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h3v1h-3zM20 10h4v1h-4zM2 11h1v1h-1zM5 11h3v1h-3zM11 11h6v1h-6zM20 11h4v1h-4zM5 12h2v1h-2zM9 12h4v1h-4zM16 12h2v1h-2zM20 12h4v1h-4zM8 13h5v1h-5zM17 13h1v1h-1zM20 13h4v1h-4zM2 14h2v1h-2zM6 14h3v1h-3zM11 14h2v1h-2zM21 14h1v1h-1z"/>
 <path fill="#6a6157" d="M14 3h2v1h-2zM8 4h2v1h-2zM14 4h2v1h-2zM18 4h1v1h-1zM8 5h6v1h-6zM16 5h1v1h-1zM18 5h1v1h-1zM8 6h1v1h-1zM11 6h3v1h-3zM17 6h2v1h-2zM20 6h1v1h-1zM7 7h2v1h-2zM21 7h1v1h-1zM6 8h2v1h-2zM3 9h4v1h-4zM10 10h1v1h-1zM3 11h2v1h-2zM8 11h3v1h-3zM3 12h1v1h-1zM8 12h1v1h-1zM3 13h1v1h-1zM5 13h3v1h-3z"/>
 <path fill="#161c1b" d="M16 3h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM2 9h1v1h-1zM4 12h1v1h-1zM15 12h1v1h-1zM4 13h1v1h-1zM19 13h1v1h-1zM4 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1z"/>
@@ -589,12 +589,12 @@
 <path fill="#b0b2b0" d="M16 13h1v1h-1z"/>
 <path fill="#c5b9a7" d="M16 14h1v1h-1z"/>
 </g>
-<text x="1562" y="412" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Houseman</text>
-<text x="1562" y="428" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="20" y="445" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="33" y="470" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">ESTUDIANTES</text>
-<rect x="28" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(28 488) scale(4)">
+<text x="1548" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Houseman</text>
+<text x="1548" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="12" y="444" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="23" y="470" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">ESTUDIANTES</text>
+<rect x="19" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(19 488) scale(4)">
 <path fill="#060606" d="M12 2h7v1h-7zM12 3h1v1h-1zM18 3h3v1h-3zM11 4h1v1h-1zM13 4h3v1h-3zM21 4h1v1h-1zM9 5h2v1h-2zM12 5h7v1h-7zM20 5h1v1h-1zM9 6h1v1h-1zM12 6h2v1h-2zM18 6h4v1h-4zM23 6h1v1h-1zM8 7h1v1h-1zM11 7h4v1h-4zM19 7h5v1h-5zM8 8h1v1h-1zM10 8h5v1h-5zM22 8h2v1h-2zM8 9h7v1h-7zM16 9h2v1h-2zM22 9h1v1h-1zM8 10h6v1h-6zM16 10h4v1h-4zM22 10h1v1h-1zM8 11h3v1h-3zM13 11h1v1h-1zM18 11h2v1h-2zM21 11h2v1h-2zM5 12h6v1h-6zM13 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM4 13h7v1h-7zM22 13h1v1h-1zM3 14h3v1h-3zM9 14h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#141313" d="M11 3h1v1h-1zM22 5h1v1h-1zM11 6h1v1h-1zM17 6h1v1h-1zM10 7h1v1h-1z"/>
 <path fill="#4c493d" d="M13 3h5v1h-5zM16 4h1v1h-1zM19 4h1v1h-1zM11 5h1v1h-1zM19 5h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM9 7h1v1h-1z"/>
@@ -608,10 +608,10 @@
 <path fill="#8a6b43" d="M18 13h2v1h-2z"/>
 <path fill="#fe7402" d="M6 14h3v1h-3z"/>
 </g>
-<text x="76" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Andújar</text>
-<text x="76" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="131" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(131 488) scale(4)">
+<text x="68" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Andújar</text>
+<text x="68" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="122" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(122 488) scale(4)">
 <path fill="#060707" d="M12 2h6v1h-6zM11 3h2v1h-2zM18 3h2v1h-2zM9 4h3v1h-3zM19 4h3v1h-3zM8 5h1v1h-1zM16 5h1v1h-1zM21 5h2v1h-2zM7 6h2v1h-2zM15 6h2v1h-2zM20 6h1v1h-1zM22 6h2v1h-2zM7 7h1v1h-1zM14 7h1v1h-1zM17 7h2v1h-2zM20 7h2v1h-2zM23 7h1v1h-1zM5 8h3v1h-3zM16 8h2v1h-2zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM5 9h1v1h-1zM13 9h2v1h-2zM18 9h1v1h-1zM22 9h2v1h-2zM5 10h2v1h-2zM8 10h1v1h-1zM10 10h4v1h-4zM16 10h3v1h-3zM22 10h1v1h-1zM6 11h1v1h-1zM8 11h6v1h-6zM17 11h3v1h-3zM21 11h2v1h-2zM5 12h1v1h-1zM9 12h2v1h-2zM12 12h2v1h-2zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h5v1h-5zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h6v1h-6zM12 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#9a593b" d="M13 3h4v1h-4zM12 4h5v1h-5zM9 5h1v1h-1zM11 5h2v1h-2zM17 5h1v1h-1zM9 6h3v1h-3zM9 7h2v1h-2z"/>
 <path fill="#834e37" d="M17 3h1v1h-1zM17 4h1v1h-1zM10 5h1v1h-1zM20 5h1v1h-1zM6 9h2v1h-2z"/>
@@ -626,10 +626,10 @@
 <path fill="#9b9898" d="M17 12h1v1h-1zM17 13h1v1h-1z"/>
 <path fill="#f1a859" d="M20 12h1v1h-1zM11 13h1v1h-1z"/>
 </g>
-<text x="179" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Aguirre Suárez</text>
-<text x="179" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="234" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(234 488) scale(4)">
+<text x="171" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Aguirre Suárez</text>
+<text x="171" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="225" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(225 488) scale(4)">
 <path fill="#030404" d="M11 2h8v1h-8zM9 3h3v1h-3zM18 3h2v1h-2zM8 4h2v1h-2zM20 4h1v1h-1zM7 5h1v1h-1zM16 5h2v1h-2zM22 5h1v1h-1zM6 6h1v1h-1zM14 6h1v1h-1zM19 6h3v1h-3zM23 6h1v1h-1zM6 7h1v1h-1zM11 7h2v1h-2zM17 7h7v1h-7zM5 8h2v1h-2zM15 8h5v1h-5zM22 8h2v1h-2zM5 9h1v1h-1zM12 9h7v1h-7zM22 9h1v1h-1zM5 10h1v1h-1zM9 10h9v1h-9zM22 10h1v1h-1zM5 11h2v1h-2zM8 11h6v1h-6zM18 11h2v1h-2zM21 11h2v1h-2zM6 12h1v1h-1zM8 12h2v1h-2zM12 12h2v1h-2zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h5v1h-5zM12 13h2v1h-2zM18 13h1v1h-1zM21 13h1v1h-1zM3 14h7v1h-7zM21 14h2v1h-2z"/>
 <path fill="#77503a" d="M12 3h4v1h-4zM10 4h3v1h-3zM16 4h3v1h-3zM9 5h1v1h-1zM19 5h2v1h-2zM8 6h1v1h-1zM15 6h3v1h-3zM13 7h3v1h-3zM11 8h3v1h-3zM6 9h5v1h-5zM15 11h1v1h-1z"/>
 <path fill="#4d3323" d="M16 3h1v1h-1zM15 4h1v1h-1zM10 5h1v1h-1zM18 5h1v1h-1zM8 8h3v1h-3z"/>
@@ -647,10 +647,10 @@
 <path fill="#c4c3c3" d="M17 12h1v1h-1zM17 13h1v1h-1z"/>
 <path fill="#f8fafe" d="M19 13h1v1h-1z"/>
 </g>
-<text x="282" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Juan Ramón Verón</text>
-<text x="282" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="337" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(337 488) scale(4)">
+<text x="274" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Juan Ramón Verón</text>
+<text x="274" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="328" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(328 488) scale(4)">
 <path fill="#000000" d="M12 2h5v1h-5zM10 3h2v1h-2zM17 3h2v1h-2zM9 4h1v1h-1zM19 4h1v1h-1zM8 5h1v1h-1zM21 6h1v1h-1zM22 8h1v1h-1zM6 9h1v1h-1zM16 9h1v1h-1zM22 9h1v1h-1zM6 10h1v1h-1zM16 10h4v1h-4zM21 10h2v1h-2zM18 11h1v1h-1zM21 11h2v1h-2zM7 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h3v1h-3zM18 13h1v1h-1zM21 13h1v1h-1zM3 14h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#f6ddb4" d="M12 3h5v1h-5zM10 4h2v1h-2zM16 4h3v1h-3zM9 5h2v1h-2zM18 5h2v1h-2zM9 6h1v1h-1zM19 6h2v1h-2z"/>
 <path fill="#fed59c" d="M12 4h1v1h-1zM17 5h1v1h-1zM17 6h1v1h-1zM17 7h1v1h-1zM19 7h2v1h-2zM18 8h1v1h-1zM21 8h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM10 11h1v1h-1zM20 13h1v1h-1zM20 14h2v1h-2z"/>
@@ -675,10 +675,10 @@
 <path fill="#f4f2f3" d="M16 13h1v1h-1zM6 14h1v1h-1z"/>
 <path fill="#6e0204" d="M7 14h1v1h-1z"/>
 </g>
-<text x="385" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Juan Sebastián Verón</text>
-<text x="385" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="440" y="480" width="97" height="91" fill="#fff7cb" stroke="#f7c538" stroke-width="3"/>
-<g transform="translate(440 488) scale(4)">
+<text x="377" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Juan Sebastián Verón</text>
+<text x="377" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="431" y="480" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
+<g transform="translate(431 488) scale(4)">
 <path fill="#030303" d="M10 2h6v1h-6zM8 3h3v1h-3zM16 3h2v1h-2zM7 4h1v1h-1zM9 4h3v1h-3zM16 4h3v1h-3zM6 5h1v1h-1zM9 5h2v1h-2zM17 5h2v1h-2zM5 6h2v1h-2zM8 6h2v1h-2zM19 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM19 7h2v1h-2zM4 8h1v1h-1zM7 8h4v1h-4zM20 8h1v1h-1zM4 9h8v1h-8zM20 9h1v1h-1zM4 10h8v1h-8zM14 10h2v1h-2zM20 10h1v1h-1zM4 11h8v1h-8zM14 11h4v1h-4zM19 11h2v1h-2zM5 12h3v1h-3zM10 12h2v1h-2zM16 12h1v1h-1zM19 12h1v1h-1zM5 13h3v1h-3zM16 13h1v1h-1zM19 13h1v1h-1zM4 14h4v1h-4zM20 14h1v1h-1z"/>
 <path fill="#2e2c25" d="M11 3h5v1h-5zM8 4h1v1h-1zM7 5h2v1h-2zM17 12h1v1h-1z"/>
 <path fill="#f8c885" d="M12 4h1v1h-1zM11 5h4v1h-4zM11 6h6v1h-6zM11 7h7v1h-7zM11 8h7v1h-7zM12 9h7v1h-7zM12 10h2v1h-2zM16 10h4v1h-4zM12 11h2v1h-2zM18 11h1v1h-1zM8 12h2v1h-2zM12 12h2v1h-2zM18 12h1v1h-1zM8 13h1v1h-1zM12 13h2v1h-2zM18 13h1v1h-1zM8 14h1v1h-1zM10 14h9v1h-9z"/>
@@ -694,12 +694,12 @@
 <path fill="#be8f52" d="M10 13h1v1h-1z"/>
 <path fill="#9f8056" d="M19 14h1v1h-1z"/>
 </g>
-<text x="488" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Calderón</text>
-<text x="488" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#f4d14b">FOTO / CAMBIO</text>
-<rect x="557" y="445" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="570" y="470" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">GIMNASIA</text>
-<rect x="565" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(565 488) scale(4)">
+<text x="480" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Calderón</text>
+<text x="480" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">FOTO: CORREGIDO</text>
+<rect x="546" y="444" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="557" y="470" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">GIMNASIA</text>
+<rect x="553" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(553 488) scale(4)">
 <path fill="#080606" d="M13 2h6v1h-6zM12 3h1v1h-1zM19 3h2v1h-2zM11 4h1v1h-1zM14 4h2v1h-2zM21 4h1v1h-1zM10 5h1v1h-1zM13 5h6v1h-6zM22 5h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM17 6h5v1h-5zM23 6h1v1h-1zM9 7h1v1h-1zM11 7h4v1h-4zM19 7h5v1h-5zM8 8h7v1h-7zM22 8h2v1h-2zM8 9h7v1h-7zM8 10h7v1h-7zM17 10h1v1h-1zM8 11h3v1h-3zM13 11h1v1h-1zM17 11h6v1h-6zM5 12h6v1h-6zM13 12h1v1h-1zM19 12h1v1h-1zM21 12h2v1h-2zM5 13h6v1h-6zM19 13h1v1h-1zM22 13h1v1h-1zM3 14h3v1h-3zM10 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#535145" d="M13 3h5v1h-5zM12 4h2v1h-2zM16 4h5v1h-5zM11 5h2v1h-2zM19 5h1v1h-1zM10 6h2v1h-2z"/>
 <path fill="#302a23" d="M18 3h1v1h-1zM22 6h1v1h-1z"/>
@@ -719,10 +719,10 @@
 <path fill="#fdffff" d="M20 13h1v1h-1z"/>
 <path fill="#fc7a05" d="M6 14h4v1h-4z"/>
 </g>
-<text x="613" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Sessa</text>
-<text x="613" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="668" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(668 488) scale(4)">
+<text x="602" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sessa</text>
+<text x="602" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="656" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(656 488) scale(4)">
 <path fill="#060807" d="M12 2h8v1h-8zM11 3h2v1h-2zM20 3h1v1h-1zM9 4h2v1h-2zM13 4h3v1h-3zM21 4h1v1h-1zM8 5h2v1h-2zM14 5h3v1h-3zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM8 6h1v1h-1zM11 6h2v1h-2zM14 6h8v1h-8zM23 6h1v1h-1zM10 7h5v1h-5zM18 7h6v1h-6zM7 8h1v1h-1zM9 8h6v1h-6zM19 8h1v1h-1zM22 8h2v1h-2zM6 9h1v1h-1zM9 9h6v1h-6zM16 9h1v1h-1zM22 9h1v1h-1zM6 10h8v1h-8zM16 10h2v1h-2zM22 10h1v1h-1zM7 11h4v1h-4zM12 11h2v1h-2zM18 11h5v1h-5zM7 12h3v1h-3zM13 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM7 13h3v1h-3zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h6v1h-6zM22 14h1v1h-1z"/>
 <path fill="#2c2c31" d="M13 3h1v1h-1zM18 3h2v1h-2zM11 4h1v1h-1zM20 4h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM21 5h1v1h-1zM9 6h2v1h-2zM13 6h1v1h-1zM7 7h3v1h-3zM8 8h1v1h-1zM8 9h1v1h-1z"/>
 <path fill="#58585c" d="M14 3h4v1h-4zM12 4h1v1h-1zM16 4h4v1h-4zM10 5h1v1h-1zM12 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1z"/>
@@ -736,10 +736,10 @@
 <path fill="#f8f7f7" d="M16 12h1v1h-1zM19 12h1v1h-1zM19 13h1v1h-1z"/>
 <path fill="#b8b6b6" d="M17 12h1v1h-1zM17 13h1v1h-1z"/>
 </g>
-<text x="716" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">San Esteban</text>
-<text x="716" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="771" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(771 488) scale(4)">
+<text x="705" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">San Esteban</text>
+<text x="705" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="759" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(759 488) scale(4)">
 <path fill="#08090a" d="M13 2h4v1h-4zM12 3h2v1h-2zM16 3h1v1h-1zM19 3h2v1h-2zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h2v1h-2zM20 4h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM6 7h2v1h-2zM16 7h3v1h-3zM20 7h1v1h-1zM22 7h1v1h-1zM6 8h1v1h-1zM11 8h2v1h-2zM14 8h8v1h-8zM23 8h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h5v1h-5zM17 9h5v1h-5zM23 9h1v1h-1zM5 10h2v1h-2zM8 10h1v1h-1zM10 10h5v1h-5zM18 10h1v1h-1zM21 10h3v1h-3zM6 11h1v1h-1zM10 11h5v1h-5zM16 11h1v1h-1zM21 11h2v1h-2zM5 12h2v1h-2zM8 12h6v1h-6zM17 12h2v1h-2zM20 12h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM8 13h3v1h-3zM12 13h2v1h-2zM17 13h2v1h-2zM20 13h1v1h-1zM3 14h1v1h-1zM8 14h3v1h-3zM12 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1z"/>
 <path fill="#374647" d="M10 3h1v1h-1zM14 3h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM8 5h3v1h-3zM13 5h1v1h-1zM17 5h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM9 7h3v1h-3zM13 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM9 8h2v1h-2zM7 9h1v1h-1zM7 10h1v1h-1zM8 11h1v1h-1zM7 12h1v1h-1zM6 13h1v1h-1zM5 14h2v1h-2z"/>
 <path fill="#4e5052" d="M15 3h1v1h-1zM11 4h1v1h-1zM19 4h1v1h-1zM19 5h1v1h-1zM11 6h4v1h-4zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM7 8h2v1h-2zM6 9h1v1h-1z"/>
@@ -752,10 +752,10 @@
 <path fill="#f2b96f" d="M19 13h1v1h-1zM11 14h1v1h-1z"/>
 <path fill="#f8f7f6" d="M18 14h1v1h-1z"/>
 </g>
-<text x="819" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Troglio</text>
-<text x="819" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="874" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(874 488) scale(4)">
+<text x="808" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Troglio</text>
+<text x="808" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="862" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(862 488) scale(4)">
 <path fill="#040605" d="M13 2h1v1h-1zM16 2h2v1h-2zM10 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h2v1h-2zM17 4h2v1h-2zM20 4h2v1h-2zM8 5h2v1h-2zM12 5h1v1h-1zM17 5h1v1h-1zM20 5h2v1h-2zM7 6h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM15 7h6v1h-6zM22 7h2v1h-2zM6 8h1v1h-1zM8 8h9v1h-9zM18 8h4v1h-4zM23 8h1v1h-1zM5 9h1v1h-1zM7 9h7v1h-7zM18 9h1v1h-1zM21 9h3v1h-3zM5 10h1v1h-1zM7 10h5v1h-5zM13 10h1v1h-1zM21 10h2v1h-2zM5 11h8v1h-8zM15 11h3v1h-3zM20 11h3v1h-3zM5 12h8v1h-8zM17 12h2v1h-2zM20 12h2v1h-2zM6 13h3v1h-3zM12 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM7 14h2v1h-2zM17 14h1v1h-1zM20 14h1v1h-1z"/>
 <path fill="#34322f" d="M11 3h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM10 6h7v1h-7zM19 6h2v1h-2zM10 7h2v1h-2zM13 7h2v1h-2zM6 10h1v1h-1zM12 10h1v1h-1z"/>
 <path fill="#1e1d1a" d="M13 3h1v1h-1zM20 3h1v1h-1zM8 4h1v1h-1zM7 7h1v1h-1zM15 10h1v1h-1z"/>
@@ -775,10 +775,10 @@
 <path fill="#fcf0d8" d="M18 14h1v1h-1z"/>
 <path fill="#99bec2" d="M21 14h1v1h-1z"/>
 </g>
-<text x="922" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Guillermo B. Schelotto</text>
-<text x="922" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="977" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(977 488) scale(4)">
+<text x="911" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Guillermo B. Schelotto</text>
+<text x="911" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="965" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(965 488) scale(4)">
 <path fill="#020202" d="M11 2h7v1h-7zM9 3h3v1h-3zM19 3h1v1h-1zM8 4h2v1h-2zM12 4h3v1h-3zM20 4h1v1h-1zM11 5h5v1h-5zM21 5h1v1h-1zM7 6h1v1h-1zM9 6h12v1h-12zM22 6h1v1h-1zM6 7h2v1h-2zM9 7h4v1h-4zM16 7h7v1h-7zM6 8h1v1h-1zM8 8h6v1h-6zM18 8h5v1h-5zM6 9h8v1h-8zM22 9h2v1h-2zM6 10h7v1h-7zM22 10h2v1h-2zM6 11h7v1h-7zM16 11h7v1h-7zM7 12h2v1h-2zM12 12h1v1h-1zM17 12h1v1h-1zM20 12h2v1h-2zM7 13h2v1h-2zM12 13h1v1h-1zM17 13h1v1h-1zM21 13h1v1h-1zM4 14h5v1h-5zM21 14h2v1h-2z"/>
 <path fill="#131310" d="M18 2h1v1h-1zM13 7h1v1h-1zM20 13h1v1h-1z"/>
 <path fill="#515253" d="M12 3h6v1h-6zM10 4h2v1h-2zM15 4h5v1h-5zM9 5h1v1h-1zM17 5h3v1h-3zM21 6h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM22 12h1v1h-1zM16 13h1v1h-1z"/>
@@ -795,12 +795,12 @@
 <path fill="#fce4c2" d="M17 14h1v1h-1z"/>
 <path fill="#503f2e" d="M20 14h1v1h-1z"/>
 </g>
-<text x="1025" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Sosa</text>
-<text x="1025" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="1094" y="445" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="1107" y="470" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">VÉLEZ</text>
-<rect x="1102" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1102 488) scale(4)">
+<text x="1014" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sosa</text>
+<text x="1014" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1080" y="444" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="1091" y="470" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">VÉLEZ</text>
+<rect x="1087" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1087 488) scale(4)">
 <path fill="#040506" d="M12 2h8v1h-8zM11 3h2v1h-2zM19 3h3v1h-3zM10 4h1v1h-1zM20 4h2v1h-2zM9 5h1v1h-1zM12 5h12v1h-12zM8 6h1v1h-1zM11 6h3v1h-3zM18 6h6v1h-6zM7 7h1v1h-1zM9 7h4v1h-4zM23 7h1v1h-1zM7 8h1v1h-1zM9 8h4v1h-4zM23 8h1v1h-1zM7 9h7v1h-7zM16 9h4v1h-4zM23 9h1v1h-1zM7 10h7v1h-7zM17 10h4v1h-4zM22 10h2v1h-2zM7 11h3v1h-3zM13 11h1v1h-1zM18 11h2v1h-2zM22 11h1v1h-1zM8 12h2v1h-2zM13 12h1v1h-1zM18 12h2v1h-2zM22 12h1v1h-1zM5 13h5v1h-5zM23 13h1v1h-1zM4 14h2v1h-2zM9 14h2v1h-2zM23 14h1v1h-1z"/>
 <path fill="#515042" d="M13 3h6v1h-6zM12 4h1v1h-1zM10 5h2v1h-2zM9 6h2v1h-2zM8 7h1v1h-1zM13 7h1v1h-1z"/>
 <path fill="#25211a" d="M11 4h1v1h-1zM22 4h1v1h-1zM8 8h1v1h-1zM21 10h1v1h-1z"/>
@@ -812,10 +812,10 @@
 <path fill="#f2f0ee" d="M17 11h1v1h-1zM20 11h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1z"/>
 <path fill="#fb7806" d="M6 14h3v1h-3z"/>
 </g>
-<text x="1150" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Chilavert</text>
-<text x="1150" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="1205" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1205 488) scale(4)">
+<text x="1136" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Chilavert</text>
+<text x="1136" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1190" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1190 488) scale(4)">
 <path fill="#030304" d="M13 2h6v1h-6zM12 3h1v1h-1zM17 3h4v1h-4zM9 4h4v1h-4zM18 4h1v1h-1zM21 4h1v1h-1zM8 5h1v1h-1zM14 5h3v1h-3zM19 5h1v1h-1zM22 5h1v1h-1zM7 6h1v1h-1zM15 6h3v1h-3zM19 6h2v1h-2zM22 6h1v1h-1zM6 7h3v1h-3zM13 7h3v1h-3zM17 7h6v1h-6zM5 8h3v1h-3zM10 8h4v1h-4zM18 8h2v1h-2zM21 8h2v1h-2zM5 9h1v1h-1zM10 9h4v1h-4zM4 10h1v1h-1zM6 10h9v1h-9zM16 10h1v1h-1zM5 11h2v1h-2zM8 11h6v1h-6zM16 11h4v1h-4zM21 11h1v1h-1zM3 12h1v1h-1zM8 12h3v1h-3zM13 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM4 13h7v1h-7zM13 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h6v1h-6zM22 14h1v1h-1z"/>
 <path fill="#262524" d="M13 3h1v1h-1zM21 5h1v1h-1zM5 10h1v1h-1zM7 11h1v1h-1zM4 12h4v1h-4zM19 12h1v1h-1z"/>
 <path fill="#494848" d="M14 3h3v1h-3zM13 4h5v1h-5zM20 4h1v1h-1zM9 5h5v1h-5zM17 5h2v1h-2zM20 5h1v1h-1zM8 6h7v1h-7zM18 6h1v1h-1zM9 7h2v1h-2zM12 7h1v1h-1zM8 8h2v1h-2zM6 9h4v1h-4z"/>
@@ -828,10 +828,10 @@
 <path fill="#faf9f9" d="M17 12h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1z"/>
 <path fill="#b26f40" d="M12 13h1v1h-1z"/>
 </g>
-<text x="1253" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Trotta</text>
-<text x="1253" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="1308" y="480" width="97" height="91" fill="#fff7cb" stroke="#f7c538" stroke-width="3"/>
-<g transform="translate(1308 488) scale(4)">
+<text x="1239" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Trotta</text>
+<text x="1239" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1293" y="480" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
+<g transform="translate(1293 488) scale(4)">
 <path fill="#709da1" d="M10 2h1v1h-1z"/>
 <path fill="#060706" d="M11 2h6v1h-6zM10 3h1v1h-1zM17 3h1v1h-1zM9 4h1v1h-1zM8 5h1v1h-1zM16 5h4v1h-4zM7 6h1v1h-1zM16 6h5v1h-5zM7 7h1v1h-1zM19 7h2v1h-2zM7 8h1v1h-1zM9 8h1v1h-1zM20 8h1v1h-1zM7 9h3v1h-3zM21 9h1v1h-1zM7 10h4v1h-4zM15 10h2v1h-2zM21 10h1v1h-1zM7 11h2v1h-2zM16 11h2v1h-2zM20 11h2v1h-2zM7 12h2v1h-2zM16 12h2v1h-2zM20 12h1v1h-1zM4 13h5v1h-5zM16 13h2v1h-2zM20 13h1v1h-1zM2 14h3v1h-3zM8 14h1v1h-1zM20 14h2v1h-2z"/>
 <path fill="#2b2921" d="M11 3h6v1h-6zM10 4h8v1h-8zM9 5h7v1h-7zM8 6h5v1h-5zM8 7h3v1h-3zM8 8h1v1h-1zM10 9h1v1h-1z"/>
@@ -850,10 +850,10 @@
 <path fill="#0043d7" d="M5 14h1v1h-1z"/>
 <path fill="#533e27" d="M9 14h1v1h-1z"/>
 </g>
-<text x="1356" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Bassedas</text>
-<text x="1356" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#f4d14b">FOTO / CAMBIO</text>
-<rect x="1411" y="480" width="97" height="91" fill="#fff7cb" stroke="#f7c538" stroke-width="3"/>
-<g transform="translate(1411 488) scale(4)">
+<text x="1342" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bassedas</text>
+<text x="1342" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">FOTO: CORREGIDO</text>
+<rect x="1396" y="480" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
+<g transform="translate(1396 488) scale(4)">
 <path fill="#020203" d="M10 2h6v1h-6zM9 3h1v1h-1zM15 3h3v1h-3zM8 4h1v1h-1zM17 4h2v1h-2zM7 5h1v1h-1zM18 5h2v1h-2zM5 6h3v1h-3zM19 6h1v1h-1zM4 7h1v1h-1zM19 7h2v1h-2zM10 8h1v1h-1zM20 8h1v1h-1zM3 9h1v1h-1zM14 9h2v1h-2zM20 9h1v1h-1zM8 10h1v1h-1zM16 10h2v1h-2zM19 10h2v1h-2zM0 11h3v1h-3zM7 11h2v1h-2zM16 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM16 12h1v1h-1zM20 12h2v1h-2zM0 13h1v1h-1zM7 13h1v1h-1zM21 13h2v1h-2zM1 14h1v1h-1zM7 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#223433" d="M8 3h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1z"/>
 <path fill="#43311a" d="M10 3h4v1h-4zM9 4h5v1h-5zM9 5h5v1h-5zM4 9h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1zM4 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/>
@@ -873,10 +873,10 @@
 <path fill="#c99865" d="M17 12h1v1h-1z"/>
 <path fill="#2a2721" d="M4 14h1v1h-1z"/>
 </g>
-<text x="1459" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Bianchi</text>
-<text x="1459" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#f4d14b">FOTO / CAMBIO</text>
-<rect x="1514" y="480" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1514 488) scale(4)">
+<text x="1445" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bianchi</text>
+<text x="1445" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">FOTO: CORREGIDO</text>
+<rect x="1499" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1499 488) scale(4)">
 <path fill="#0c0e0d" d="M13 2h3v1h-3zM10 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM9 4h2v1h-2zM12 4h2v1h-2zM16 4h1v1h-1zM18 4h1v1h-1zM5 5h2v1h-2zM8 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM4 6h2v1h-2zM13 6h2v1h-2zM19 6h1v1h-1zM4 7h1v1h-1zM8 7h2v1h-2zM13 7h6v1h-6zM21 7h1v1h-1zM3 8h1v1h-1zM8 8h2v1h-2zM11 8h3v1h-3zM15 8h5v1h-5zM22 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM9 9h5v1h-5zM16 9h6v1h-6zM3 10h9v1h-9zM17 10h2v1h-2zM20 10h1v1h-1zM22 10h1v1h-1zM1 11h2v1h-2zM5 11h7v1h-7zM14 11h2v1h-2zM20 11h2v1h-2zM3 12h8v1h-8zM17 12h1v1h-1zM19 12h1v1h-1zM2 13h6v1h-6zM10 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM3 14h5v1h-5zM16 14h1v1h-1zM20 14h1v1h-1z"/>
 <path fill="#90c3ca" d="M9 3h1v1h-1z"/>
 <path fill="#445859" d="M12 3h1v1h-1zM14 4h2v1h-2zM15 5h2v1h-2zM6 6h2v1h-2zM17 6h2v1h-2zM6 7h2v1h-2zM4 9h1v1h-1z"/>
@@ -893,12 +893,12 @@
 <path fill="#7e7d80" d="M15 12h1v1h-1z"/>
 <path fill="#f6f4f1" d="M18 12h1v1h-1zM14 13h2v1h-2zM17 13h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1z"/>
 </g>
-<text x="1562" y="592" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Asad</text>
-<text x="1562" y="608" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="20" y="625" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="33" y="650" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">NEWELL'S</text>
-<rect x="28" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(28 668) scale(4)">
+<text x="1548" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Asad</text>
+<text x="1548" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="12" y="625" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="23" y="651" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">NEWELL'S</text>
+<rect x="19" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(19 669) scale(4)">
 <path fill="#0d0e0e" d="M13 2h1v1h-1zM16 2h1v1h-1zM11 3h2v1h-2zM16 3h2v1h-2zM18 4h2v1h-2zM8 5h2v1h-2zM19 5h1v1h-1zM21 5h1v1h-1zM6 6h3v1h-3zM13 6h2v1h-2zM22 6h1v1h-1zM7 7h1v1h-1zM10 7h3v1h-3zM15 7h2v1h-2zM18 7h1v1h-1zM22 7h1v1h-1zM5 8h1v1h-1zM9 8h1v1h-1zM14 8h1v1h-1zM18 8h2v1h-2zM21 8h2v1h-2zM4 9h1v1h-1zM8 9h2v1h-2zM13 9h3v1h-3zM22 9h1v1h-1zM4 10h1v1h-1zM12 10h3v1h-3zM16 10h2v1h-2zM21 10h1v1h-1zM4 11h2v1h-2zM7 11h2v1h-2zM11 11h2v1h-2zM16 11h3v1h-3zM21 11h1v1h-1zM5 12h2v1h-2zM9 12h5v1h-5zM17 12h2v1h-2zM20 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM17 13h2v1h-2zM21 13h1v1h-1zM5 14h5v1h-5z"/>
 <path fill="#030101" d="M14 2h2v1h-2zM10 4h1v1h-1zM20 5h1v1h-1zM16 6h1v1h-1zM5 7h2v1h-2zM17 7h1v1h-1zM19 7h1v1h-1zM15 8h1v1h-1zM21 9h1v1h-1zM13 11h1v1h-1zM21 12h1v1h-1zM7 13h2v1h-2zM12 13h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#3f2515" d="M13 3h1v1h-1zM9 6h1v1h-1zM11 6h2v1h-2zM21 7h1v1h-1zM6 8h1v1h-1zM13 8h1v1h-1zM11 10h1v1h-1zM10 11h1v1h-1zM5 13h1v1h-1z"/>
@@ -915,10 +915,10 @@
 <path fill="#ffe6a8" d="M19 12h1v1h-1z"/>
 <path fill="#e9a35a" d="M11 14h1v1h-1z"/>
 </g>
-<text x="76" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Scoponi</text>
-<text x="76" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="131" y="660" width="97" height="91" fill="#fff7cb" stroke="#f7c538" stroke-width="3"/>
-<g transform="translate(131 668) scale(4)">
+<text x="68" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Scoponi</text>
+<text x="68" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="122" y="661" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
+<g transform="translate(122 669) scale(4)">
 <path fill="#040504" d="M11 2h5v1h-5zM8 3h4v1h-4zM15 3h2v1h-2zM18 3h1v1h-1zM8 4h1v1h-1zM17 4h2v1h-2zM6 5h1v1h-1zM8 5h1v1h-1zM5 6h2v1h-2zM18 6h1v1h-1zM11 7h2v1h-2zM15 7h1v1h-1zM21 7h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM4 9h1v1h-1zM19 9h1v1h-1zM21 9h2v1h-2zM4 10h1v1h-1zM7 10h1v1h-1zM11 10h2v1h-2zM21 10h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM15 11h2v1h-2zM21 11h1v1h-1zM4 12h1v1h-1zM7 12h3v1h-3zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM4 13h1v1h-1zM8 13h1v1h-1zM11 13h2v1h-2zM17 13h1v1h-1zM20 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1z"/>
 <path fill="#ad8250" d="M12 3h3v1h-3zM9 4h8v1h-8zM10 5h3v1h-3zM14 5h6v1h-6zM7 6h4v1h-4zM16 6h2v1h-2zM19 6h1v1h-1zM6 7h4v1h-4zM7 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM5 9h7v1h-7zM5 10h2v1h-2zM8 10h3v1h-3zM5 11h1v1h-1z"/>
 <path fill="#1a2729" d="M7 4h1v1h-1zM19 4h1v1h-1zM20 5h1v1h-1z"/>
@@ -939,10 +939,10 @@
 <path fill="#f7f0ea" d="M18 14h1v1h-1z"/>
 <path fill="#fcd297" d="M19 14h1v1h-1z"/>
 </g>
-<text x="179" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Heinze</text>
-<text x="179" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#f4d14b">FOTO / CAMBIO</text>
-<rect x="234" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(234 668) scale(4)">
+<text x="171" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Heinze</text>
+<text x="171" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">FOTO: CORREGIDO</text>
+<rect x="225" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(225 669) scale(4)">
 <path fill="#506c6f" d="M14 2h1v1h-1zM13 3h1v1h-1z"/>
 <path fill="#060605" d="M15 2h1v1h-1zM10 3h3v1h-3zM15 3h3v1h-3zM7 4h4v1h-4zM13 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM6 5h1v1h-1zM22 5h1v1h-1zM5 6h1v1h-1zM11 6h1v1h-1zM15 6h2v1h-2zM21 6h2v1h-2zM4 7h2v1h-2zM8 7h1v1h-1zM10 7h3v1h-3zM14 7h4v1h-4zM19 7h1v1h-1zM22 7h1v1h-1zM4 8h6v1h-6zM13 8h2v1h-2zM16 8h6v1h-6zM23 8h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h3v1h-3zM17 9h2v1h-2zM20 9h4v1h-4zM4 10h1v1h-1zM9 10h5v1h-5zM21 10h2v1h-2zM4 11h1v1h-1zM6 11h1v1h-1zM8 11h6v1h-6zM15 11h7v1h-7zM4 12h9v1h-9zM17 12h2v1h-2zM20 12h3v1h-3zM5 13h5v1h-5zM12 13h1v1h-1zM17 13h2v1h-2zM21 13h1v1h-1zM5 14h5v1h-5zM21 14h2v1h-2z"/>
 <path fill="#151a1a" d="M14 3h1v1h-1zM14 4h1v1h-1zM7 5h1v1h-1zM15 5h1v1h-1zM12 6h1v1h-1zM13 7h1v1h-1zM12 8h1v1h-1zM7 9h1v1h-1zM15 10h2v1h-2zM5 11h1v1h-1z"/>
@@ -959,10 +959,10 @@
 <path fill="#f5f4f2" d="M16 13h1v1h-1z"/>
 <path fill="#e6a65b" d="M11 14h1v1h-1z"/>
 </g>
-<text x="282" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Martino</text>
-<text x="282" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="337" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(337 668) scale(4)">
+<text x="274" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Martino</text>
+<text x="274" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="328" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(328 669) scale(4)">
 <path fill="#040404" d="M11 2h6v1h-6zM9 3h3v1h-3zM17 3h2v1h-2zM8 4h2v1h-2zM8 5h1v1h-1zM20 5h1v1h-1zM8 6h1v1h-1zM13 6h3v1h-3zM21 6h2v1h-2zM12 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM7 8h1v1h-1zM11 8h2v1h-2zM21 8h2v1h-2zM7 9h2v1h-2zM12 9h1v1h-1zM22 9h1v1h-1zM7 10h1v1h-1zM12 10h2v1h-2zM16 10h1v1h-1zM22 10h1v1h-1zM7 11h6v1h-6zM16 11h2v1h-2zM22 11h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM17 12h3v1h-3zM21 12h2v1h-2zM7 13h2v1h-2zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM7 14h2v1h-2zM18 14h1v1h-1zM21 14h1v1h-1z"/>
 <path fill="#97512b" d="M12 3h5v1h-5zM10 4h9v1h-9zM9 5h3v1h-3zM19 5h1v1h-1zM9 6h1v1h-1zM9 7h1v1h-1z"/>
 <path fill="#83a3a4" d="M19 4h2v1h-2z"/>
@@ -980,10 +980,10 @@
 <path fill="#f1f1f1" d="M16 13h1v1h-1zM16 14h1v1h-1z"/>
 <path fill="#e6a55e" d="M10 14h1v1h-1z"/>
 </g>
-<text x="385" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Maxi Rodríguez</text>
-<text x="385" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="440" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(440 668) scale(4)">
+<text x="377" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Maxi Rodríguez</text>
+<text x="377" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="431" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(431 669) scale(4)">
 <path fill="#020303" d="M12 2h4v1h-4zM10 3h2v1h-2zM16 3h4v1h-4zM7 4h3v1h-3zM13 4h2v1h-2zM19 4h2v1h-2zM6 5h2v1h-2zM10 5h2v1h-2zM13 5h3v1h-3zM21 5h2v1h-2zM6 6h1v1h-1zM10 6h4v1h-4zM16 6h3v1h-3zM22 6h1v1h-1zM5 7h2v1h-2zM9 7h5v1h-5zM18 7h5v1h-5zM5 8h1v1h-1zM7 8h4v1h-4zM13 8h1v1h-1zM22 8h1v1h-1zM5 9h4v1h-4zM12 9h2v1h-2zM17 9h1v1h-1zM22 9h1v1h-1zM5 10h8v1h-8zM16 10h2v1h-2zM22 10h1v1h-1zM6 11h6v1h-6zM17 11h3v1h-3zM21 11h2v1h-2zM6 12h3v1h-3zM11 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM7 13h2v1h-2zM11 13h1v1h-1zM18 13h1v1h-1zM21 13h2v1h-2zM4 14h5v1h-5zM22 14h1v1h-1z"/>
 <path fill="#4c413c" d="M12 3h4v1h-4zM10 4h3v1h-3zM15 4h4v1h-4zM8 5h2v1h-2zM12 5h1v1h-1zM17 5h1v1h-1zM19 5h2v1h-2zM7 6h3v1h-3zM14 6h1v1h-1zM19 6h3v1h-3zM7 7h2v1h-2zM6 8h1v1h-1zM11 8h2v1h-2zM9 9h2v1h-2z"/>
 <path fill="#38312d" d="M16 5h1v1h-1zM18 5h1v1h-1zM15 9h1v1h-1zM15 10h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1z"/>
@@ -997,12 +997,12 @@
 <path fill="#eaa55f" d="M10 13h1v1h-1zM10 14h1v1h-1z"/>
 <path fill="#e6e5e0" d="M17 13h1v1h-1z"/>
 </g>
-<text x="488" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Scocco</text>
-<text x="488" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="557" y="625" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="570" y="650" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">ROSARIO CENTRAL</text>
-<rect x="565" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(565 668) scale(4)">
+<text x="480" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Scocco</text>
+<text x="480" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="546" y="625" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="557" y="651" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">ROSARIO CENTRAL</text>
+<rect x="553" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(553 669) scale(4)">
 <path fill="#080809" d="M12 2h6v1h-6zM10 3h4v1h-4zM15 3h1v1h-1zM17 3h3v1h-3zM9 4h3v1h-3zM18 4h3v1h-3zM9 5h1v1h-1zM19 5h2v1h-2zM8 6h1v1h-1zM21 6h2v1h-2zM8 7h1v1h-1zM21 7h2v1h-2zM8 8h1v1h-1zM22 8h1v1h-1zM8 9h1v1h-1zM16 9h2v1h-2zM22 9h1v1h-1zM8 10h5v1h-5zM17 10h3v1h-3zM21 10h2v1h-2zM8 11h2v1h-2zM12 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h4v1h-4zM22 13h1v1h-1zM4 14h2v1h-2zM8 14h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#534231" d="M14 3h1v1h-1zM11 5h2v1h-2zM9 6h4v1h-4zM10 7h3v1h-3zM9 8h4v1h-4zM9 9h4v1h-4z"/>
 <path fill="#281d14" d="M16 3h1v1h-1zM17 5h1v1h-1zM13 14h1v1h-1z"/>
@@ -1022,10 +1022,10 @@
 <path fill="#182e30" d="M3 14h1v1h-1z"/>
 <path fill="#fc8209" d="M6 14h2v1h-2z"/>
 </g>
-<text x="613" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Broun</text>
-<text x="613" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="668" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(668 668) scale(4)">
+<text x="602" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Broun</text>
+<text x="602" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="656" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(656 669) scale(4)">
 <path fill="#050606" d="M11 2h8v1h-8zM10 3h2v1h-2zM19 3h2v1h-2zM9 4h1v1h-1zM13 4h3v1h-3zM20 4h2v1h-2zM8 5h1v1h-1zM11 5h12v1h-12zM7 6h2v1h-2zM10 6h4v1h-4zM18 6h5v1h-5zM7 7h3v1h-3zM12 7h1v1h-1zM22 7h2v1h-2zM6 8h2v1h-2zM11 8h3v1h-3zM22 8h2v1h-2zM6 9h1v1h-1zM9 9h4v1h-4zM16 9h3v1h-3zM23 9h1v1h-1zM6 10h8v1h-8zM17 10h3v1h-3zM21 10h3v1h-3zM6 11h3v1h-3zM12 11h2v1h-2zM18 11h1v1h-1zM21 11h1v1h-1zM8 12h1v1h-1zM12 12h2v1h-2zM18 12h1v1h-1zM5 13h4v1h-4zM22 13h1v1h-1zM5 14h5v1h-5zM22 14h1v1h-1z"/>
 <path fill="#4c5050" d="M12 3h6v1h-6zM10 4h3v1h-3zM16 4h4v1h-4zM9 5h1v1h-1zM9 6h1v1h-1zM10 7h2v1h-2zM8 8h3v1h-3zM7 9h2v1h-2z"/>
 <path fill="#3b3d3b" d="M18 3h1v1h-1zM22 11h1v1h-1z"/>
@@ -1038,10 +1038,10 @@
 <path fill="#e8b77f" d="M19 11h1v1h-1z"/>
 <path fill="#95c0c4" d="M3 14h1v1h-1z"/>
 </g>
-<text x="716" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Bauza</text>
-<text x="716" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="771" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(771 668) scale(4)">
+<text x="705" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bauza</text>
+<text x="705" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="759" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(759 669) scale(4)">
 <path fill="#060808" d="M13 2h4v1h-4zM10 3h4v1h-4zM16 3h2v1h-2zM9 4h2v1h-2zM18 4h4v1h-4zM8 5h1v1h-1zM22 5h1v1h-1zM10 6h2v1h-2zM14 6h4v1h-4zM19 6h2v1h-2zM22 6h1v1h-1zM6 7h1v1h-1zM13 7h3v1h-3zM18 7h3v1h-3zM22 7h2v1h-2zM6 8h1v1h-1zM8 8h2v1h-2zM12 8h2v1h-2zM16 8h5v1h-5zM22 8h2v1h-2zM5 9h1v1h-1zM7 9h2v1h-2zM10 9h4v1h-4zM18 9h2v1h-2zM21 9h3v1h-3zM4 10h1v1h-1zM7 10h1v1h-1zM10 10h4v1h-4zM15 10h2v1h-2zM21 10h3v1h-3zM4 11h1v1h-1zM10 11h3v1h-3zM15 11h3v1h-3zM21 11h1v1h-1zM5 12h1v1h-1zM7 12h6v1h-6zM17 12h2v1h-2zM20 12h2v1h-2zM5 13h5v1h-5zM12 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM5 14h5v1h-5zM20 14h2v1h-2z"/>
 <path fill="#648a8f" d="M17 2h1v1h-1zM22 11h1v1h-1z"/>
 <path fill="#453e38" d="M14 3h2v1h-2zM11 4h7v1h-7zM10 5h5v1h-5zM17 5h5v1h-5zM9 6h1v1h-1zM13 6h1v1h-1zM18 6h1v1h-1zM21 6h1v1h-1zM8 7h1v1h-1zM10 7h3v1h-3zM16 7h1v1h-1zM21 7h1v1h-1zM7 8h1v1h-1zM10 8h2v1h-2zM9 9h1v1h-1zM5 10h2v1h-2zM9 10h1v1h-1zM5 11h4v1h-4z"/>
@@ -1060,10 +1060,10 @@
 <path fill="#f9f9f8" d="M16 13h1v1h-1zM18 13h1v1h-1z"/>
 <path fill="#e7a35b" d="M11 14h1v1h-1z"/>
 </g>
-<text x="819" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Palma</text>
-<text x="819" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="874" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(874 668) scale(4)">
+<text x="808" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Palma</text>
+<text x="808" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="862" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(862 669) scale(4)">
 <path fill="#030202" d="M10 2h3v1h-3zM14 2h4v1h-4zM7 3h3v1h-3zM13 3h1v1h-1zM17 3h1v1h-1zM6 4h2v1h-2zM12 4h2v1h-2zM19 4h2v1h-2zM5 5h4v1h-4zM15 5h1v1h-1zM18 5h3v1h-3zM5 6h3v1h-3zM11 6h2v1h-2zM16 6h1v1h-1zM10 7h4v1h-4zM16 7h1v1h-1zM19 7h1v1h-1zM21 7h2v1h-2zM4 8h1v1h-1zM8 8h2v1h-2zM12 8h8v1h-8zM21 8h2v1h-2zM4 9h3v1h-3zM8 9h2v1h-2zM11 9h5v1h-5zM17 9h4v1h-4zM23 9h1v1h-1zM3 10h6v1h-6zM11 10h3v1h-3zM18 10h6v1h-6zM9 11h5v1h-5zM15 11h4v1h-4zM21 11h2v1h-2zM3 12h1v1h-1zM7 12h6v1h-6zM17 12h2v1h-2zM20 12h3v1h-3zM3 13h3v1h-3zM7 13h6v1h-6zM17 13h1v1h-1zM20 13h4v1h-4zM2 14h1v1h-1zM7 14h3v1h-3zM11 14h2v1h-2zM17 14h1v1h-1zM20 14h4v1h-4z"/>
 <path fill="#24201e" d="M10 3h1v1h-1zM12 3h1v1h-1zM18 3h2v1h-2zM10 6h1v1h-1zM6 7h1v1h-1zM15 7h1v1h-1zM20 8h1v1h-1z"/>
 <path fill="#4b423d" d="M11 3h1v1h-1zM14 3h3v1h-3zM8 4h4v1h-4zM14 4h4v1h-4zM9 5h6v1h-6zM16 5h2v1h-2zM8 6h2v1h-2zM13 6h2v1h-2zM17 6h4v1h-4zM7 7h3v1h-3zM14 7h1v1h-1zM17 7h2v1h-2zM20 7h1v1h-1zM5 8h3v1h-3zM11 8h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM21 9h1v1h-1zM9 10h2v1h-2zM3 11h6v1h-6zM4 12h3v1h-3zM6 13h1v1h-1zM4 14h2v1h-2z"/>
@@ -1078,10 +1078,10 @@
 <path fill="#f8f3ea" d="M18 13h1v1h-1z"/>
 <path fill="#f9e1bb" d="M19 13h1v1h-1zM18 14h1v1h-1z"/>
 </g>
-<text x="922" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Kempes</text>
-<text x="922" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="977" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(977 668) scale(4)">
+<text x="911" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Kempes</text>
+<text x="911" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="965" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(965 669) scale(4)">
 <path fill="#060708" d="M12 2h5v1h-5zM9 3h3v1h-3zM16 3h3v1h-3zM8 4h1v1h-1zM19 4h1v1h-1zM7 5h1v1h-1zM19 5h2v1h-2zM6 6h1v1h-1zM20 6h1v1h-1zM6 7h1v1h-1zM21 7h1v1h-1zM21 8h1v1h-1zM6 9h1v1h-1zM21 9h1v1h-1zM6 10h1v1h-1zM8 10h4v1h-4zM16 10h2v1h-2zM21 10h1v1h-1zM6 11h1v1h-1zM8 11h4v1h-4zM17 11h2v1h-2zM20 11h2v1h-2zM6 12h3v1h-3zM11 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM17 13h1v1h-1zM20 13h2v1h-2zM4 14h4v1h-4zM21 14h1v1h-1z"/>
 <path fill="#665344" d="M12 3h2v1h-2zM15 3h1v1h-1zM10 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM9 5h3v1h-3zM7 6h1v1h-1zM9 6h2v1h-2zM8 7h1v1h-1zM10 7h2v1h-2zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM7 10h1v1h-1z"/>
 <path fill="#82674e" d="M14 3h1v1h-1zM17 4h1v1h-1z"/>
@@ -1096,12 +1096,12 @@
 <path fill="#f7f7f6" d="M16 12h1v1h-1zM16 13h1v1h-1z"/>
 <path fill="#f5d9b9" d="M18 12h1v1h-1z"/>
 </g>
-<text x="1025" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Ruben</text>
-<text x="1025" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="1094" y="625" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="1107" y="650" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">ARGENTINOS</text>
-<rect x="1102" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1102 668) scale(4)">
+<text x="1014" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Ruben</text>
+<text x="1014" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1080" y="625" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="1091" y="651" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">ARGENTINOS</text>
+<rect x="1087" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1087 669) scale(4)">
 <path fill="#5b797b" d="M13 2h1v1h-1z"/>
 <path fill="#050405" d="M14 2h4v1h-4zM10 3h4v1h-4zM17 3h3v1h-3zM9 4h1v1h-1zM19 4h2v1h-2zM8 5h1v1h-1zM20 5h2v1h-2zM7 6h2v1h-2zM12 6h2v1h-2zM15 6h4v1h-4zM21 6h2v1h-2zM7 7h1v1h-1zM9 7h3v1h-3zM14 7h5v1h-5zM22 7h1v1h-1zM6 8h1v1h-1zM9 8h3v1h-3zM13 8h1v1h-1zM19 8h2v1h-2zM22 8h1v1h-1zM6 9h1v1h-1zM8 9h6v1h-6zM21 9h2v1h-2zM6 10h7v1h-7zM16 10h2v1h-2zM21 10h2v1h-2zM7 11h6v1h-6zM17 11h5v1h-5zM7 12h3v1h-3zM12 12h1v1h-1zM18 12h1v1h-1zM20 12h2v1h-2zM8 13h2v1h-2zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h5v1h-5zM12 14h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#433933" d="M14 3h3v1h-3zM10 4h9v1h-9zM10 5h2v1h-2zM13 5h7v1h-7zM9 6h2v1h-2zM14 6h1v1h-1zM19 6h2v1h-2zM8 7h1v1h-1zM12 7h2v1h-2zM19 7h3v1h-3zM8 8h1v1h-1zM12 8h1v1h-1zM7 9h1v1h-1zM14 9h1v1h-1zM21 14h1v1h-1z"/>
@@ -1118,10 +1118,10 @@
 <path fill="#4e351a" d="M20 13h1v1h-1z"/>
 <path fill="#9c844d" d="M14 14h1v1h-1z"/>
 </g>
-<text x="1150" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Vidallé</text>
-<text x="1150" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="1205" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1205 668) scale(4)">
+<text x="1136" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Vidallé</text>
+<text x="1136" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1190" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1190 669) scale(4)">
 <path fill="#060607" d="M15 2h4v1h-4zM11 3h4v1h-4zM17 3h1v1h-1zM19 3h2v1h-2zM8 4h4v1h-4zM17 4h1v1h-1zM20 4h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM21 5h1v1h-1zM7 6h1v1h-1zM13 6h3v1h-3zM18 6h3v1h-3zM22 6h1v1h-1zM7 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM6 8h1v1h-1zM9 8h3v1h-3zM13 8h2v1h-2zM21 8h1v1h-1zM23 8h1v1h-1zM5 9h2v1h-2zM11 9h3v1h-3zM22 9h2v1h-2zM4 10h2v1h-2zM7 10h6v1h-6zM16 10h3v1h-3zM22 10h1v1h-1zM4 11h2v1h-2zM7 11h6v1h-6zM18 11h2v1h-2zM21 11h2v1h-2zM3 12h1v1h-1zM8 12h5v1h-5zM18 12h1v1h-1zM21 12h1v1h-1zM3 13h1v1h-1zM7 13h2v1h-2zM11 13h2v1h-2zM18 13h1v1h-1zM21 13h2v1h-2zM4 14h5v1h-5zM22 14h1v1h-1z"/>
 <path fill="#423c36" d="M15 3h2v1h-2zM18 3h1v1h-1zM12 4h4v1h-4zM18 4h2v1h-2zM9 5h4v1h-4zM15 5h1v1h-1zM18 5h3v1h-3zM8 6h5v1h-5zM21 6h1v1h-1zM8 7h3v1h-3zM12 7h2v1h-2zM22 7h1v1h-1zM7 8h2v1h-2zM12 8h1v1h-1zM22 8h1v1h-1zM7 9h4v1h-4zM6 10h1v1h-1zM6 11h1v1h-1zM4 12h4v1h-4zM4 13h2v1h-2z"/>
 <path fill="#23211d" d="M16 4h1v1h-1zM16 5h1v1h-1zM16 6h1v1h-1zM6 13h1v1h-1z"/>
@@ -1138,10 +1138,10 @@
 <path fill="#f9f5f2" d="M19 12h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1z"/>
 <path fill="#f2b068" d="M10 14h1v1h-1z"/>
 </g>
-<text x="1253" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Sorín</text>
-<text x="1253" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="1308" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1308 668) scale(4)">
+<text x="1239" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sorín</text>
+<text x="1239" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1293" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1293 669) scale(4)">
 <path fill="#000000" d="M12 2h5v1h-5zM11 3h2v1h-2zM17 3h2v1h-2zM8 4h3v1h-3zM19 4h2v1h-2zM8 5h1v1h-1zM14 5h2v1h-2zM20 5h2v1h-2zM6 6h2v1h-2zM12 6h8v1h-8zM21 6h2v1h-2zM6 7h2v1h-2zM10 7h4v1h-4zM18 7h6v1h-6zM6 8h1v1h-1zM9 8h4v1h-4zM21 8h3v1h-3zM4 9h2v1h-2zM8 9h5v1h-5zM22 9h2v1h-2zM3 10h1v1h-1zM7 10h2v1h-2zM16 10h3v1h-3zM22 10h1v1h-1zM3 11h1v1h-1zM7 11h6v1h-6zM17 11h3v1h-3zM21 11h2v1h-2zM3 12h2v1h-2zM6 12h4v1h-4zM12 12h1v1h-1zM18 12h2v1h-2zM21 12h2v1h-2zM4 13h6v1h-6zM12 13h1v1h-1zM18 13h2v1h-2zM21 13h1v1h-1zM4 14h6v1h-6zM13 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#0a1415" d="M10 3h1v1h-1zM7 5h1v1h-1zM13 5h1v1h-1zM23 10h1v1h-1z"/>
 <path fill="#483f3a" d="M13 3h4v1h-4zM11 4h8v1h-8zM9 5h4v1h-4zM16 5h4v1h-4zM8 6h4v1h-4zM20 6h1v1h-1zM8 7h2v1h-2zM7 8h2v1h-2zM6 9h2v1h-2zM4 10h3v1h-3zM9 10h4v1h-4zM5 11h1v1h-1zM5 12h1v1h-1z"/>
@@ -1157,10 +1157,10 @@
 <path fill="#eead61" d="M11 14h1v1h-1z"/>
 <path fill="#ffe49a" d="M12 14h1v1h-1z"/>
 </g>
-<text x="1356" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Batista</text>
-<text x="1356" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="1411" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1411 668) scale(4)">
+<text x="1342" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Batista</text>
+<text x="1342" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1396" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(1396 669) scale(4)">
 <path fill="#010101" d="M10 2h4v1h-4zM16 2h3v1h-3zM9 3h3v1h-3zM13 3h3v1h-3zM18 3h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM15 4h1v1h-1zM19 4h2v1h-2zM5 5h4v1h-4zM12 5h1v1h-1zM15 5h2v1h-2zM19 5h3v1h-3zM11 6h3v1h-3zM16 6h2v1h-2zM22 6h2v1h-2zM5 7h1v1h-1zM7 7h11v1h-11zM23 7h1v1h-1zM4 8h1v1h-1zM7 8h14v1h-14zM23 8h1v1h-1zM3 9h3v1h-3zM8 9h2v1h-2zM12 9h2v1h-2zM15 9h2v1h-2zM18 9h1v1h-1zM20 9h4v1h-4zM2 10h2v1h-2zM6 10h3v1h-3zM10 10h3v1h-3zM14 10h3v1h-3zM21 10h2v1h-2zM2 11h2v1h-2zM7 11h5v1h-5zM15 11h3v1h-3zM21 11h2v1h-2zM2 12h3v1h-3zM7 12h5v1h-5zM16 12h2v1h-2zM20 12h4v1h-4zM4 13h5v1h-5zM11 13h1v1h-1zM17 13h1v1h-1zM20 13h3v1h-3zM2 14h7v1h-7z"/>
 <path fill="#473f3a" d="M12 3h1v1h-1zM16 3h2v1h-2zM7 4h1v1h-1zM9 4h2v1h-2zM12 4h3v1h-3zM17 4h2v1h-2zM9 5h3v1h-3zM13 5h2v1h-2zM18 5h1v1h-1zM6 6h4v1h-4zM14 6h2v1h-2zM18 6h4v1h-4zM6 7h1v1h-1zM18 7h1v1h-1zM21 7h2v1h-2zM6 8h1v1h-1zM21 8h2v1h-2zM6 9h1v1h-1zM10 9h2v1h-2zM4 10h2v1h-2zM9 10h1v1h-1zM5 11h2v1h-2zM6 12h1v1h-1z"/>
 <path fill="#0c0e0e" d="M19 3h1v1h-1zM17 5h1v1h-1zM19 7h2v1h-2zM3 8h1v1h-1zM7 9h1v1h-1zM4 11h1v1h-1zM16 13h1v1h-1zM22 14h1v1h-1z"/>
@@ -1180,10 +1180,10 @@
 <path fill="#fdffff" d="M18 13h1v1h-1z"/>
 <path fill="#f2b16b" d="M10 14h1v1h-1z"/>
 </g>
-<text x="1459" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Maradona</text>
-<text x="1459" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="1514" y="660" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1514 668) scale(4)">
+<text x="1445" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Maradona</text>
+<text x="1445" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="1499" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1499 669) scale(4)">
 <path fill="#060606" d="M11 2h3v1h-3zM8 3h3v1h-3zM13 3h6v1h-6zM6 4h2v1h-2zM10 4h2v1h-2zM16 4h1v1h-1zM18 4h3v1h-3zM6 5h1v1h-1zM14 5h2v1h-2zM20 5h2v1h-2zM5 6h2v1h-2zM12 6h5v1h-5zM21 6h1v1h-1zM4 7h5v1h-5zM10 7h8v1h-8zM19 7h1v1h-1zM22 7h1v1h-1zM7 8h13v1h-13zM22 8h1v1h-1zM3 9h1v1h-1zM7 9h2v1h-2zM11 9h2v1h-2zM17 9h6v1h-6zM4 10h2v1h-2zM11 10h2v1h-2zM14 10h2v1h-2zM20 10h2v1h-2zM3 11h1v1h-1zM9 11h3v1h-3zM14 11h4v1h-4zM19 11h3v1h-3zM3 12h1v1h-1zM6 12h6v1h-6zM16 12h2v1h-2zM19 12h2v1h-2zM3 13h5v1h-5zM10 13h2v1h-2zM16 13h2v1h-2zM19 13h2v1h-2zM4 14h4v1h-4zM16 14h2v1h-2zM20 14h2v1h-2z"/>
 <path fill="#121a19" d="M14 2h1v1h-1zM19 5h1v1h-1zM4 6h1v1h-1zM3 8h1v1h-1z"/>
 <path fill="#49403a" d="M11 3h2v1h-2zM8 4h2v1h-2zM12 4h4v1h-4zM17 4h1v1h-1zM7 5h3v1h-3zM12 5h2v1h-2zM16 5h3v1h-3zM7 6h5v1h-5zM17 6h2v1h-2zM9 7h1v1h-1zM18 7h1v1h-1zM20 7h2v1h-2zM5 8h2v1h-2zM20 8h2v1h-2zM4 9h3v1h-3zM9 9h2v1h-2zM6 10h5v1h-5zM4 11h5v1h-5zM4 12h2v1h-2z"/>
@@ -1198,12 +1198,12 @@
 <path fill="#fcd196" d="M14 14h1v1h-1zM19 14h1v1h-1z"/>
 <path fill="#f8ead7" d="M15 14h1v1h-1z"/>
 </g>
-<text x="1562" y="772" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Borghi</text>
-<text x="1562" y="788" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="20" y="805" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="33" y="830" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">TALLERES</text>
-<rect x="28" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(28 848) scale(4)">
+<text x="1548" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Borghi</text>
+<text x="1548" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="12" y="806" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="23" y="832" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">TALLERES</text>
+<rect x="19" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(19 850) scale(4)">
 <path fill="#030303" d="M12 2h7v1h-7zM10 3h3v1h-3zM19 3h2v1h-2zM10 4h1v1h-1zM20 4h1v1h-1zM9 5h2v1h-2zM16 5h2v1h-2zM21 5h2v1h-2zM8 6h2v1h-2zM13 6h6v1h-6zM23 6h1v1h-1zM7 7h1v1h-1zM12 7h2v1h-2zM17 7h2v1h-2zM20 7h1v1h-1zM22 7h2v1h-2zM7 8h1v1h-1zM12 8h2v1h-2zM20 8h1v1h-1zM22 8h2v1h-2zM7 9h1v1h-1zM10 9h4v1h-4zM22 9h1v1h-1zM7 10h8v1h-8zM16 10h2v1h-2zM22 10h1v1h-1zM7 11h7v1h-7zM16 11h3v1h-3zM22 11h1v1h-1zM8 12h3v1h-3zM13 12h1v1h-1zM18 12h2v1h-2zM21 12h2v1h-2zM8 13h2v1h-2zM13 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h5v1h-5zM13 14h1v1h-1zM18 14h1v1h-1zM21 14h2v1h-2z"/>
 <path fill="#51351e" d="M13 3h5v1h-5zM11 4h9v1h-9zM11 5h1v1h-1zM13 5h3v1h-3zM18 5h2v1h-2zM10 6h2v1h-2zM19 6h4v1h-4zM11 7h1v1h-1zM21 7h1v1h-1zM8 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1z"/>
 <path fill="#1d130b" d="M18 3h1v1h-1zM20 5h1v1h-1zM19 7h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1z"/>
@@ -1218,10 +1218,10 @@
 <path fill="#f3f2f1" d="M17 13h1v1h-1z"/>
 <path fill="#f9dcb4" d="M19 13h1v1h-1zM19 14h1v1h-1z"/>
 </g>
-<text x="76" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Herrera</text>
-<text x="76" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="131" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(131 848) scale(4)">
+<text x="68" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Herrera</text>
+<text x="68" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="122" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(122 850) scale(4)">
 <path fill="#030303" d="M12 2h6v1h-6zM10 3h3v1h-3zM18 3h2v1h-2zM9 4h6v1h-6zM19 4h2v1h-2zM8 5h3v1h-3zM13 5h4v1h-4zM20 5h2v1h-2zM7 6h3v1h-3zM11 6h1v1h-1zM14 6h1v1h-1zM16 6h4v1h-4zM21 6h2v1h-2zM6 7h3v1h-3zM10 7h3v1h-3zM19 7h2v1h-2zM22 7h1v1h-1zM6 8h7v1h-7zM22 8h1v1h-1zM6 9h7v1h-7zM15 9h2v1h-2zM22 9h1v1h-1zM6 10h7v1h-7zM15 10h3v1h-3zM22 10h1v1h-1zM6 11h4v1h-4zM12 11h1v1h-1zM18 11h2v1h-2zM21 11h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h2v1h-2zM5 14h4v1h-4zM22 14h1v1h-1z"/>
 <path fill="#363534" d="M13 3h5v1h-5zM15 4h1v1h-1zM17 4h2v1h-2zM11 5h2v1h-2zM19 5h1v1h-1zM10 6h1v1h-1zM12 6h2v1h-2zM20 6h1v1h-1zM9 7h1v1h-1zM13 7h1v1h-1zM21 7h1v1h-1zM7 13h1v1h-1z"/>
 <path fill="#424141" d="M16 4h1v1h-1z"/>
@@ -1241,10 +1241,10 @@
 <path fill="#eaecf2" d="M16 12h1v1h-1zM16 13h1v1h-1z"/>
 <path fill="#fbfbfa" d="M17 12h1v1h-1zM17 13h1v1h-1z"/>
 </g>
-<text x="179" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Gandolfi</text>
-<text x="179" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="234" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(234 848) scale(4)">
+<text x="171" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Gandolfi</text>
+<text x="171" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="225" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(225 850) scale(4)">
 <path fill="#020202" d="M14 2h4v1h-4zM11 3h3v1h-3zM17 3h2v1h-2zM9 4h3v1h-3zM19 4h2v1h-2zM12 5h2v1h-2zM20 5h1v1h-1zM7 6h2v1h-2zM12 6h1v1h-1zM16 6h3v1h-3zM21 6h1v1h-1zM6 7h1v1h-1zM10 7h2v1h-2zM15 7h1v1h-1zM18 7h5v1h-5zM5 8h1v1h-1zM9 8h1v1h-1zM14 8h4v1h-4zM20 8h4v1h-4zM5 9h2v1h-2zM10 9h5v1h-5zM21 9h3v1h-3zM5 10h3v1h-3zM13 10h2v1h-2zM21 10h2v1h-2zM5 11h1v1h-1zM7 11h2v1h-2zM12 11h2v1h-2zM15 11h2v1h-2zM21 11h2v1h-2zM4 12h1v1h-1zM10 12h3v1h-3zM16 12h3v1h-3zM20 12h3v1h-3zM5 13h1v1h-1zM9 13h4v1h-4zM18 13h1v1h-1zM20 13h1v1h-1zM5 14h6v1h-6zM12 14h1v1h-1zM18 14h1v1h-1z"/>
 <path fill="#141514" d="M14 3h1v1h-1zM14 4h2v1h-2zM21 5h1v1h-1zM6 8h1v1h-1zM19 12h1v1h-1z"/>
 <path fill="#3d3d3d" d="M15 3h2v1h-2zM12 4h2v1h-2zM16 4h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM17 5h3v1h-3zM9 6h3v1h-3zM19 6h2v1h-2zM7 7h3v1h-3zM12 7h1v1h-1zM7 8h2v1h-2zM7 9h3v1h-3zM8 10h3v1h-3zM9 11h3v1h-3zM5 12h5v1h-5zM6 13h3v1h-3z"/>
@@ -1258,10 +1258,10 @@
 <path fill="#ece9e9" d="M16 13h1v1h-1zM16 14h1v1h-1z"/>
 <path fill="#616261" d="M17 13h1v1h-1zM17 14h1v1h-1z"/>
 </g>
-<text x="282" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Valencia</text>
-<text x="282" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="337" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(337 848) scale(4)">
+<text x="274" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Valencia</text>
+<text x="274" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="328" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(328 850) scale(4)">
 <path fill="#000000" d="M11 2h7v1h-7zM9 3h3v1h-3zM18 3h2v1h-2zM8 4h2v1h-2zM19 4h1v1h-1zM7 5h2v1h-2zM13 5h5v1h-5zM20 5h2v1h-2zM6 6h1v1h-1zM18 6h5v1h-5zM5 7h2v1h-2zM21 7h2v1h-2zM5 8h8v1h-8zM21 8h2v1h-2zM5 9h1v1h-1zM10 9h3v1h-3zM21 9h1v1h-1zM5 10h2v1h-2zM9 10h4v1h-4zM16 10h1v1h-1zM21 10h1v1h-1zM6 11h7v1h-7zM16 11h2v1h-2zM21 11h1v1h-1zM6 12h4v1h-4zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM6 13h3v1h-3zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM6 14h3v1h-3zM18 14h1v1h-1zM20 14h2v1h-2z"/>
 <path fill="#444443" d="M12 3h6v1h-6zM10 4h3v1h-3zM17 4h2v1h-2zM9 5h1v1h-1zM11 5h1v1h-1zM19 5h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM8 10h1v1h-1z"/>
 <path fill="#2b2a2b" d="M13 4h4v1h-4zM12 5h1v1h-1zM9 6h2v1h-2zM7 7h1v1h-1zM9 7h3v1h-3zM13 8h1v1h-1zM6 9h1v1h-1zM13 9h1v1h-1zM7 10h1v1h-1zM13 10h1v1h-1z"/>
@@ -1280,10 +1280,10 @@
 <path fill="#c27d44" d="M19 12h1v1h-1z"/>
 <path fill="#e9e8ea" d="M16 13h1v1h-1z"/>
 </g>
-<text x="385" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Willington</text>
-<text x="385" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="440" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(440 848) scale(4)">
+<text x="377" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Willington</text>
+<text x="377" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="431" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(431 850) scale(4)">
 <path fill="#4b6463" d="M11 2h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1z"/>
 <path fill="#030303" d="M12 2h4v1h-4zM10 3h2v1h-2zM15 3h3v1h-3zM8 4h2v1h-2zM12 4h2v1h-2zM18 4h1v1h-1zM6 5h1v1h-1zM12 5h4v1h-4zM18 5h3v1h-3zM6 6h1v1h-1zM14 6h3v1h-3zM18 6h1v1h-1zM20 6h1v1h-1zM5 7h4v1h-4zM10 7h4v1h-4zM15 7h5v1h-5zM21 7h1v1h-1zM4 8h4v1h-4zM10 8h3v1h-3zM15 8h3v1h-3zM19 8h3v1h-3zM4 9h1v1h-1zM9 9h1v1h-1zM12 9h2v1h-2zM17 9h2v1h-2zM20 9h3v1h-3zM4 10h3v1h-3zM9 10h1v1h-1zM12 10h2v1h-2zM17 10h2v1h-2zM20 10h3v1h-3zM4 11h3v1h-3zM9 11h3v1h-3zM20 11h3v1h-3zM2 12h3v1h-3zM6 12h6v1h-6zM14 12h2v1h-2zM20 12h2v1h-2zM2 13h1v1h-1zM5 13h2v1h-2zM8 13h3v1h-3zM12 13h1v1h-1zM16 13h2v1h-2zM19 13h3v1h-3zM3 14h7v1h-7zM11 14h2v1h-2zM16 14h1v1h-1zM19 14h2v1h-2z"/>
 <path fill="#94bcbf" d="M9 3h1v1h-1z"/>
@@ -1301,12 +1301,12 @@
 <path fill="#ffe89b" d="M10 14h1v1h-1z"/>
 <path fill="#322b20" d="M17 14h1v1h-1z"/>
 </g>
-<text x="488" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Bravo</text>
-<text x="488" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="557" y="805" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="570" y="830" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">BELGRANO</text>
-<rect x="565" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(565 848) scale(4)">
+<text x="480" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bravo</text>
+<text x="480" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="546" y="806" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="557" y="832" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">BELGRANO</text>
+<rect x="553" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(553 850) scale(4)">
 <path fill="#020303" d="M12 2h7v1h-7zM11 3h2v1h-2zM19 3h2v1h-2zM10 4h2v1h-2zM13 4h2v1h-2zM20 4h3v1h-3zM9 5h4v1h-4zM14 5h3v1h-3zM21 5h2v1h-2zM8 6h2v1h-2zM12 6h8v1h-8zM23 6h1v1h-1zM8 7h2v1h-2zM12 7h3v1h-3zM17 7h3v1h-3zM23 7h1v1h-1zM8 8h1v1h-1zM11 8h4v1h-4zM21 8h3v1h-3zM8 9h7v1h-7zM22 9h1v1h-1zM8 10h6v1h-6zM16 10h2v1h-2zM22 10h1v1h-1zM8 11h6v1h-6zM16 11h3v1h-3zM22 11h1v1h-1zM8 12h2v1h-2zM13 12h1v1h-1zM18 12h2v1h-2zM21 12h2v1h-2zM5 13h5v1h-5zM13 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h2v1h-2zM9 14h1v1h-1zM18 14h1v1h-1zM21 14h2v1h-2z"/>
 <path fill="#313333" d="M13 3h6v1h-6zM12 4h1v1h-1zM15 4h5v1h-5zM17 5h4v1h-4zM11 6h1v1h-1zM20 6h3v1h-3z"/>
 <path fill="#434341" d="M13 5h1v1h-1zM10 7h2v1h-2zM21 7h2v1h-2zM10 8h1v1h-1z"/>
@@ -1320,10 +1320,10 @@
 <path fill="#f9e9d2" d="M19 13h1v1h-1zM19 14h1v1h-1z"/>
 <path fill="#f47a03" d="M6 14h3v1h-3z"/>
 </g>
-<text x="613" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Olave</text>
-<text x="613" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="668" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(668 848) scale(4)">
+<text x="602" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Olave</text>
+<text x="602" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="656" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(656 850) scale(4)">
 <path fill="#040202" d="M11 2h6v1h-6zM9 3h3v1h-3zM17 3h2v1h-2zM8 4h2v1h-2zM18 4h2v1h-2zM8 5h1v1h-1zM12 5h3v1h-3zM20 5h2v1h-2zM7 6h1v1h-1zM10 6h8v1h-8zM21 6h1v1h-1zM6 7h2v1h-2zM10 7h4v1h-4zM15 7h6v1h-6zM22 7h1v1h-1zM6 8h2v1h-2zM9 8h5v1h-5zM19 8h4v1h-4zM6 9h5v1h-5zM21 9h2v1h-2zM6 10h6v1h-6zM15 10h2v1h-2zM21 10h1v1h-1zM7 11h5v1h-5zM15 11h4v1h-4zM21 11h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM17 12h5v1h-5zM8 13h1v1h-1zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM5 14h4v1h-4zM17 14h2v1h-2zM20 14h2v1h-2z"/>
 <path fill="#343435" d="M12 3h5v1h-5zM11 4h7v1h-7zM9 5h3v1h-3zM18 5h1v1h-1zM9 6h1v1h-1zM18 6h2v1h-2zM8 7h2v1h-2zM21 7h1v1h-1zM8 8h1v1h-1zM7 13h1v1h-1z"/>
 <path fill="#181819" d="M10 4h1v1h-1zM15 5h3v1h-3zM19 5h1v1h-1zM20 6h1v1h-1zM13 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 14h1v1h-1z"/>
@@ -1335,10 +1335,10 @@
 <path fill="#fbb55e" d="M10 13h1v1h-1zM10 14h1v1h-1z"/>
 <path fill="#95b9b8" d="M4 14h1v1h-1z"/>
 </g>
-<text x="716" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Aveldaño</text>
-<text x="716" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="771" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(771 848) scale(4)">
+<text x="705" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Aveldaño</text>
+<text x="705" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="759" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(759 850) scale(4)">
 <path fill="#060708" d="M12 2h7v1h-7zM10 3h3v1h-3zM18 3h2v1h-2zM9 4h2v1h-2zM20 4h2v1h-2zM21 5h1v1h-1zM8 6h1v1h-1zM14 6h2v1h-2zM21 6h2v1h-2zM8 7h1v1h-1zM13 7h1v1h-1zM16 7h2v1h-2zM22 7h1v1h-1zM7 8h1v1h-1zM13 8h1v1h-1zM18 8h5v1h-5zM7 9h1v1h-1zM13 9h1v1h-1zM21 9h1v1h-1zM7 10h1v1h-1zM12 10h2v1h-2zM21 10h1v1h-1zM7 11h1v1h-1zM10 11h3v1h-3zM15 11h3v1h-3zM21 11h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM7 13h1v1h-1zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM8 14h1v1h-1zM17 14h2v1h-2zM20 14h2v1h-2z"/>
 <path fill="#67370e" d="M13 3h5v1h-5zM17 4h3v1h-3zM13 5h2v1h-2zM20 5h1v1h-1zM12 6h2v1h-2zM16 6h2v1h-2zM10 7h3v1h-3zM18 7h1v1h-1zM20 7h1v1h-1zM9 8h4v1h-4zM8 9h5v1h-5zM8 10h4v1h-4zM8 11h1v1h-1zM8 12h1v1h-1z"/>
 <path fill="#a15b1d" d="M11 4h6v1h-6zM10 5h3v1h-3zM15 5h1v1h-1zM17 5h3v1h-3zM9 6h3v1h-3zM18 6h3v1h-3zM9 7h1v1h-1zM19 7h1v1h-1z"/>
@@ -1353,10 +1353,10 @@
 <path fill="#edeced" d="M16 13h1v1h-1zM16 14h1v1h-1z"/>
 <path fill="#142324" d="M7 14h1v1h-1z"/>
 </g>
-<text x="819" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Farré</text>
-<text x="819" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="874" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(874 848) scale(4)">
+<text x="808" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Farré</text>
+<text x="808" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="862" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(862 850) scale(4)">
 <path fill="#030404" d="M12 2h4v1h-4zM9 3h4v1h-4zM15 3h3v1h-3zM9 4h2v1h-2zM18 4h1v1h-1zM7 5h5v1h-5zM14 5h2v1h-2zM19 5h3v1h-3zM6 6h3v1h-3zM12 6h6v1h-6zM19 6h4v1h-4zM6 7h2v1h-2zM10 7h5v1h-5zM16 7h2v1h-2zM20 7h3v1h-3zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h6v1h-6zM16 8h5v1h-5zM22 8h1v1h-1zM4 9h2v1h-2zM9 9h4v1h-4zM15 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM4 10h6v1h-6zM12 10h1v1h-1zM21 10h3v1h-3zM4 11h2v1h-2zM7 11h6v1h-6zM15 11h3v1h-3zM21 11h2v1h-2zM4 12h9v1h-9zM17 12h2v1h-2zM20 12h3v1h-3zM6 13h3v1h-3zM11 13h2v1h-2zM17 13h1v1h-1zM20 13h2v1h-2zM6 14h3v1h-3zM17 14h1v1h-1zM20 14h2v1h-2z"/>
 <path fill="#404041" d="M13 3h2v1h-2zM11 4h7v1h-7zM12 5h1v1h-1zM16 5h3v1h-3zM9 6h3v1h-3zM18 6h1v1h-1zM8 7h2v1h-2zM15 7h1v1h-1zM18 7h2v1h-2zM7 8h2v1h-2zM15 8h1v1h-1zM21 8h1v1h-1zM6 9h3v1h-3zM10 10h2v1h-2zM5 14h1v1h-1z"/>
 <path fill="#121415" d="M18 3h1v1h-1zM6 11h1v1h-1z"/>
@@ -1371,10 +1371,10 @@
 <path fill="#fbc272" d="M19 13h1v1h-1zM10 14h1v1h-1z"/>
 <path fill="#3a555c" d="M4 14h1v1h-1z"/>
 </g>
-<text x="922" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Artime</text>
-<text x="922" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="977" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(977 848) scale(4)">
+<text x="911" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Artime</text>
+<text x="911" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="965" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(965 850) scale(4)">
 <path fill="#080909" d="M9 2h2v1h-2zM12 2h2v1h-2zM17 2h1v1h-1zM6 3h2v1h-2zM9 3h2v1h-2zM13 3h3v1h-3zM17 3h1v1h-1zM20 3h1v1h-1zM6 4h6v1h-6zM13 4h5v1h-5zM19 4h2v1h-2zM22 4h1v1h-1zM6 5h8v1h-8zM15 5h8v1h-8zM4 6h2v1h-2zM8 6h1v1h-1zM10 6h4v1h-4zM16 6h5v1h-5zM22 6h1v1h-1zM4 7h3v1h-3zM9 7h13v1h-13zM5 8h7v1h-7zM16 8h6v1h-6zM5 9h7v1h-7zM21 9h1v1h-1zM5 10h8v1h-8zM14 10h2v1h-2zM21 10h1v1h-1zM5 11h7v1h-7zM14 11h3v1h-3zM21 11h1v1h-1zM5 12h7v1h-7zM14 12h4v1h-4zM20 12h2v1h-2zM6 13h2v1h-2zM11 13h1v1h-1zM16 13h2v1h-2zM19 13h2v1h-2zM7 14h1v1h-1zM11 14h1v1h-1zM16 14h2v1h-2zM20 14h1v1h-1z"/>
 <path fill="#76a1a4" d="M16 2h1v1h-1zM16 3h1v1h-1z"/>
 <path fill="#323131" d="M12 3h1v1h-1zM14 5h1v1h-1zM6 6h2v1h-2zM9 6h1v1h-1zM7 7h1v1h-1zM4 11h1v1h-1z"/>
@@ -1388,12 +1388,12 @@
 <path fill="#eff3f5" d="M15 13h1v1h-1zM15 14h1v1h-1z"/>
 <path fill="#f9b058" d="M9 14h1v1h-1z"/>
 </g>
-<text x="1025" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Suárez</text>
-<text x="1025" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="1094" y="805" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="1107" y="830" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">LANÚS</text>
-<rect x="1102" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1102 848) scale(4)">
+<text x="1014" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Suárez</text>
+<text x="1014" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1080" y="806" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="1091" y="832" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">LANÚS</text>
+<rect x="1087" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1087 850) scale(4)">
 <path fill="#010302" d="M12 2h6v1h-6zM10 3h3v1h-3zM18 3h3v1h-3zM9 4h2v1h-2zM20 4h2v1h-2zM8 5h2v1h-2zM12 5h7v1h-7zM21 5h2v1h-2zM8 6h1v1h-1zM11 6h13v1h-13zM7 7h1v1h-1zM11 7h4v1h-4zM18 7h6v1h-6zM7 8h1v1h-1zM9 8h4v1h-4zM14 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM7 9h7v1h-7zM23 9h1v1h-1zM7 10h7v1h-7zM16 10h2v1h-2zM23 10h1v1h-1zM8 11h2v1h-2zM13 11h1v1h-1zM16 11h4v1h-4zM21 11h3v1h-3zM8 12h2v1h-2zM13 12h1v1h-1zM18 12h2v1h-2zM21 12h2v1h-2zM5 13h5v1h-5zM13 13h1v1h-1zM18 13h1v1h-1zM21 13h2v1h-2zM4 14h2v1h-2zM9 14h1v1h-1zM18 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#212e2e" d="M18 2h1v1h-1zM16 3h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM11 5h1v1h-1zM10 7h1v1h-1z"/>
 <path fill="#41403f" d="M13 3h3v1h-3zM17 3h1v1h-1zM12 4h1v1h-1zM16 4h4v1h-4zM10 5h1v1h-1zM19 5h2v1h-2zM9 6h2v1h-2zM9 7h1v1h-1zM8 8h1v1h-1z"/>
@@ -1409,10 +1409,10 @@
 <path fill="#fb8208" d="M6 14h3v1h-3z"/>
 <path fill="#e3b872" d="M21 14h1v1h-1z"/>
 </g>
-<text x="1150" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Marchesín</text>
-<text x="1150" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="1205" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1205 848) scale(4)">
+<text x="1136" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Marchesín</text>
+<text x="1136" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1190" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1190 850) scale(4)">
 <path fill="#050606" d="M11 2h8v1h-8zM10 3h2v1h-2zM18 3h2v1h-2zM8 4h3v1h-3zM16 4h1v1h-1zM20 4h2v1h-2zM8 5h1v1h-1zM12 5h6v1h-6zM20 5h2v1h-2zM6 6h2v1h-2zM11 6h10v1h-10zM22 6h2v1h-2zM6 7h2v1h-2zM9 7h5v1h-5zM20 7h4v1h-4zM7 8h7v1h-7zM22 8h2v1h-2zM7 9h6v1h-6zM22 9h2v1h-2zM7 10h6v1h-6zM15 10h2v1h-2zM22 10h1v1h-1zM7 11h3v1h-3zM12 11h1v1h-1zM15 11h4v1h-4zM22 11h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM17 12h3v1h-3zM21 12h2v1h-2zM7 13h2v1h-2zM12 13h1v1h-1zM17 13h2v1h-2zM21 13h1v1h-1zM4 14h5v1h-5zM18 14h1v1h-1zM21 14h2v1h-2z"/>
 <path fill="#212d2e" d="M9 3h1v1h-1zM12 3h1v1h-1zM17 3h1v1h-1zM9 5h1v1h-1zM18 5h1v1h-1zM10 6h1v1h-1zM21 6h1v1h-1zM17 14h1v1h-1z"/>
 <path fill="#383736" d="M13 3h4v1h-4zM11 4h5v1h-5zM17 4h3v1h-3zM10 5h1v1h-1zM19 5h1v1h-1zM8 6h2v1h-2zM8 7h1v1h-1z"/>
@@ -1428,10 +1428,10 @@
 <path fill="#f0f0ef" d="M16 13h1v1h-1z"/>
 <path fill="#f4ddbf" d="M19 13h1v1h-1zM16 14h1v1h-1z"/>
 </g>
-<text x="1253" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Goltz</text>
-<text x="1253" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="1308" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1308 848) scale(4)">
+<text x="1239" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Goltz</text>
+<text x="1239" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1293" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1293 850) scale(4)">
 <path fill="#000000" d="M11 2h7v1h-7zM8 3h4v1h-4zM18 3h2v1h-2zM7 4h2v1h-2zM19 4h2v1h-2zM7 5h1v1h-1zM6 6h1v1h-1zM18 6h2v1h-2zM16 7h2v1h-2zM20 7h1v1h-1zM14 8h2v1h-2zM21 8h1v1h-1zM14 9h2v1h-2zM21 9h1v1h-1zM3 10h1v1h-1zM13 10h1v1h-1zM21 10h1v1h-1zM3 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM21 11h1v1h-1zM3 12h1v1h-1zM8 12h4v1h-4zM16 12h2v1h-2zM21 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM11 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1z"/>
 <path fill="#9d581f" d="M12 3h6v1h-6zM9 4h10v1h-10zM8 5h6v1h-6zM17 5h3v1h-3zM7 6h4v1h-4zM15 6h3v1h-3zM20 6h1v1h-1zM7 7h4v1h-4zM13 7h3v1h-3zM6 8h3v1h-3zM11 8h3v1h-3zM6 9h4v1h-4zM12 9h2v1h-2zM6 10h1v1h-1zM10 10h1v1h-1zM5 11h1v1h-1z"/>
 <path fill="#446264" d="M6 4h1v1h-1zM6 5h1v1h-1zM4 8h1v1h-1zM21 14h1v1h-1z"/>
@@ -1455,10 +1455,10 @@
 <path fill="#f2f2f1" d="M16 14h1v1h-1z"/>
 <path fill="#f5e5ce" d="M18 14h1v1h-1z"/>
 </g>
-<text x="1356" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Valeri</text>
-<text x="1356" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="1411" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1411 848) scale(4)">
+<text x="1342" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Valeri</text>
+<text x="1342" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1396" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1396 850) scale(4)">
 <path fill="#030202" d="M11 2h7v1h-7zM9 3h3v1h-3zM16 3h3v1h-3zM8 4h2v1h-2zM19 4h2v1h-2zM7 5h2v1h-2zM14 5h4v1h-4zM20 5h2v1h-2zM7 6h1v1h-1zM10 6h8v1h-8zM21 6h1v1h-1zM7 7h1v1h-1zM13 7h1v1h-1zM17 7h4v1h-4zM22 7h1v1h-1zM6 8h1v1h-1zM13 8h1v1h-1zM19 8h4v1h-4zM6 9h4v1h-4zM11 9h2v1h-2zM22 9h1v1h-1zM6 10h7v1h-7zM15 10h2v1h-2zM22 10h1v1h-1zM6 11h3v1h-3zM11 11h2v1h-2zM15 11h3v1h-3zM22 11h1v1h-1zM7 12h2v1h-2zM11 12h2v1h-2zM18 12h4v1h-4zM7 13h2v1h-2zM11 13h2v1h-2zM18 13h1v1h-1zM20 13h2v1h-2zM4 14h5v1h-5zM20 14h2v1h-2z"/>
 <path fill="#3d3d3d" d="M12 3h4v1h-4zM10 4h9v1h-9zM9 5h4v1h-4zM18 5h2v1h-2zM8 6h2v1h-2zM18 6h3v1h-3zM8 7h5v1h-5zM21 7h1v1h-1zM7 8h6v1h-6zM10 9h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#1f201f" d="M13 5h1v1h-1z"/>
@@ -1476,10 +1476,10 @@
 <path fill="#606152" d="M17 14h1v1h-1z"/>
 <path fill="#12100a" d="M18 14h1v1h-1z"/>
 </g>
-<text x="1459" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Acosta</text>
-<text x="1459" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="1514" y="840" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1514 848) scale(4)">
+<text x="1445" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Acosta</text>
+<text x="1445" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1499" y="842" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1499 850) scale(4)">
 <path fill="#050404" d="M11 2h6v1h-6zM9 3h3v1h-3zM17 3h3v1h-3zM8 4h2v1h-2zM19 4h1v1h-1zM7 5h2v1h-2zM20 5h2v1h-2zM7 6h1v1h-1zM21 6h2v1h-2zM5 7h1v1h-1zM22 7h1v1h-1zM5 8h1v1h-1zM22 8h1v1h-1zM5 9h1v1h-1zM22 9h1v1h-1zM5 10h1v1h-1zM8 10h4v1h-4zM15 10h2v1h-2zM22 10h1v1h-1zM5 11h2v1h-2zM8 11h4v1h-4zM15 11h4v1h-4zM20 11h3v1h-3zM5 12h4v1h-4zM11 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM6 13h2v1h-2zM11 13h1v1h-1zM17 13h2v1h-2zM20 13h2v1h-2zM6 14h2v1h-2zM18 14h1v1h-1zM21 14h1v1h-1z"/>
 <path fill="#f5cd86" d="M12 3h5v1h-5zM11 4h5v1h-5zM11 5h8v1h-8zM11 6h10v1h-10zM10 7h12v1h-12zM11 8h11v1h-11zM11 9h11v1h-11zM12 10h3v1h-3zM17 10h5v1h-5zM12 11h3v1h-3zM19 11h1v1h-1zM9 12h2v1h-2zM12 12h4v1h-4zM19 12h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h4v1h-4zM19 13h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h4v1h-4zM19 14h2v1h-2z"/>
 <path fill="#422e27" d="M10 4h1v1h-1zM10 5h1v1h-1zM6 7h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM6 9h3v1h-3zM10 9h1v1h-1zM6 10h2v1h-2zM11 14h1v1h-1z"/>
@@ -1493,12 +1493,12 @@
 <path fill="#f1e5d6" d="M16 14h1v1h-1z"/>
 <path fill="#506c70" d="M22 14h1v1h-1z"/>
 </g>
-<text x="1562" y="952" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Sand</text>
-<text x="1562" y="968" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="20" y="985" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="33" y="1010" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">BANFIELD</text>
-<rect x="28" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(28 1028) scale(4)">
+<text x="1548" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sand</text>
+<text x="1548" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="12" y="987" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="23" y="1013" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">BANFIELD</text>
+<rect x="19" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(19 1031) scale(4)">
 <path fill="#050505" d="M12 2h7v1h-7zM11 3h2v1h-2zM18 3h3v1h-3zM10 4h1v1h-1zM14 4h4v1h-4zM20 4h1v1h-1zM9 5h3v1h-3zM16 5h3v1h-3zM21 5h2v1h-2zM9 6h1v1h-1zM12 6h8v1h-8zM21 6h3v1h-3zM8 7h1v1h-1zM10 7h3v1h-3zM17 7h7v1h-7zM8 8h1v1h-1zM11 8h2v1h-2zM19 8h2v1h-2zM22 8h2v1h-2zM10 9h5v1h-5zM22 9h1v1h-1zM8 10h6v1h-6zM16 10h3v1h-3zM22 10h1v1h-1zM8 11h2v1h-2zM12 11h2v1h-2zM18 11h2v1h-2zM21 11h2v1h-2zM8 12h2v1h-2zM13 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM8 13h2v1h-2zM13 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h5v1h-5zM21 14h1v1h-1z"/>
 <path fill="#76979a" d="M10 3h1v1h-1z"/>
 <path fill="#473e34" d="M13 3h5v1h-5zM11 4h2v1h-2zM18 4h2v1h-2zM12 5h3v1h-3zM19 5h2v1h-2zM10 6h2v1h-2zM20 6h1v1h-1zM9 7h1v1h-1zM21 8h1v1h-1z"/>
@@ -1512,10 +1512,10 @@
 <path fill="#d3bc8d" d="M19 12h1v1h-1z"/>
 <path fill="#8e723d" d="M10 13h1v1h-1zM10 14h1v1h-1z"/>
 </g>
-<text x="76" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Lucchetti</text>
-<text x="76" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="131" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(131 1028) scale(4)">
+<text x="68" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Lucchetti</text>
+<text x="68" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="122" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(122 1031) scale(4)">
 <path fill="#020202" d="M11 2h8v1h-8zM10 3h2v1h-2zM15 3h1v1h-1zM18 3h3v1h-3zM8 4h2v1h-2zM21 4h2v1h-2zM8 5h2v1h-2zM13 5h5v1h-5zM22 5h2v1h-2zM7 6h2v1h-2zM11 6h13v1h-13zM7 7h2v1h-2zM12 7h1v1h-1zM18 7h6v1h-6zM7 8h1v1h-1zM10 8h3v1h-3zM19 8h1v1h-1zM21 8h2v1h-2zM7 9h1v1h-1zM9 9h2v1h-2zM12 9h1v1h-1zM15 9h2v1h-2zM22 9h1v1h-1zM7 10h5v1h-5zM15 10h3v1h-3zM22 10h1v1h-1zM7 11h2v1h-2zM11 11h1v1h-1zM17 11h2v1h-2zM20 11h3v1h-3zM7 12h2v1h-2zM17 12h2v1h-2zM20 12h2v1h-2zM7 13h2v1h-2zM17 13h2v1h-2zM21 13h1v1h-1zM4 14h5v1h-5zM21 14h1v1h-1z"/>
 <path fill="#2e3f3f" d="M9 3h1v1h-1z"/>
 <path fill="#3d342b" d="M12 3h3v1h-3zM16 3h2v1h-2zM10 4h3v1h-3zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM10 5h3v1h-3zM18 5h4v1h-4zM9 6h2v1h-2zM9 7h3v1h-3zM8 8h2v1h-2zM8 9h1v1h-1zM13 9h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1z"/>
@@ -1529,10 +1529,10 @@
 <path fill="#f3b15e" d="M10 12h1v1h-1z"/>
 <path fill="#c7965a" d="M11 12h1v1h-1z"/>
 </g>
-<text x="179" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Sanguinetti</text>
-<text x="179" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="234" y="1020" width="97" height="91" fill="#fff7cb" stroke="#f7c538" stroke-width="3"/>
-<g transform="translate(234 1028) scale(4)">
+<text x="171" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sanguinetti</text>
+<text x="171" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="225" y="1023" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
+<g transform="translate(225 1031) scale(4)">
 <path fill="#0d0605" d="M11 2h7v1h-7zM10 3h3v1h-3zM17 3h3v1h-3zM10 4h1v1h-1zM19 4h1v1h-1zM8 5h2v1h-2zM15 5h2v1h-2zM20 5h2v1h-2zM7 6h3v1h-3zM12 6h3v1h-3zM18 6h2v1h-2zM23 6h1v1h-1zM6 7h2v1h-2zM18 7h2v1h-2zM23 7h1v1h-1zM7 8h1v1h-1zM10 8h3v1h-3zM16 8h2v1h-2zM21 8h1v1h-1zM23 8h1v1h-1zM5 9h6v1h-6zM14 9h4v1h-4zM21 9h1v1h-1zM23 9h1v1h-1zM6 10h4v1h-4zM12 10h3v1h-3zM22 10h1v1h-1zM6 11h1v1h-1zM11 11h4v1h-4zM16 11h3v1h-3zM22 11h1v1h-1zM5 12h9v1h-9zM17 12h2v1h-2zM20 12h3v1h-3zM6 13h4v1h-4zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h2v1h-2zM4 14h2v1h-2zM7 14h3v1h-3zM21 14h1v1h-1z"/>
 <path fill="#26221b" d="M13 3h4v1h-4zM11 4h8v1h-8zM10 5h5v1h-5zM17 5h3v1h-3zM10 6h2v1h-2zM15 6h3v1h-3zM20 6h1v1h-1zM8 7h10v1h-10zM20 7h1v1h-1zM5 10h1v1h-1zM4 11h1v1h-1zM4 12h1v1h-1zM5 13h1v1h-1zM6 14h1v1h-1z"/>
 <path fill="#41382f" d="M21 6h1v1h-1zM21 7h2v1h-2zM8 8h2v1h-2zM14 8h2v1h-2zM20 8h1v1h-1zM22 8h1v1h-1zM11 9h3v1h-3zM22 9h1v1h-1zM10 10h2v1h-2zM8 11h3v1h-3z"/>
@@ -1547,10 +1547,10 @@
 <path fill="#917954" d="M17 14h1v1h-1z"/>
 <path fill="#846d45" d="M18 14h1v1h-1z"/>
 </g>
-<text x="282" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Erviti</text>
-<text x="282" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#f4d14b">FOTO / CAMBIO</text>
-<rect x="337" y="1020" width="97" height="91" fill="#fff7cb" stroke="#f7c538" stroke-width="3"/>
-<g transform="translate(337 1028) scale(4)">
+<text x="274" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Erviti</text>
+<text x="274" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">FOTO: CORREGIDO</text>
+<rect x="328" y="1023" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
+<g transform="translate(328 1031) scale(4)">
 <path fill="#020303" d="M12 2h4v1h-4zM10 3h9v1h-9zM8 4h2v1h-2zM11 4h3v1h-3zM16 4h1v1h-1zM18 4h2v1h-2zM7 5h2v1h-2zM13 5h1v1h-1zM15 5h1v1h-1zM20 5h2v1h-2zM6 6h2v1h-2zM10 6h1v1h-1zM14 6h4v1h-4zM20 6h3v1h-3zM6 7h7v1h-7zM15 7h4v1h-4zM21 7h1v1h-1zM6 8h2v1h-2zM9 8h5v1h-5zM15 8h7v1h-7zM4 9h3v1h-3zM11 9h6v1h-6zM18 9h6v1h-6zM4 10h2v1h-2zM8 10h6v1h-6zM19 10h1v1h-1zM21 10h3v1h-3zM4 11h3v1h-3zM8 11h6v1h-6zM16 11h3v1h-3zM21 11h2v1h-2zM5 12h8v1h-8zM16 12h1v1h-1zM18 12h1v1h-1zM20 12h3v1h-3zM5 13h4v1h-4zM11 13h2v1h-2zM18 13h1v1h-1zM20 13h1v1h-1zM5 14h4v1h-4zM11 14h2v1h-2zM18 14h1v1h-1zM21 14h1v1h-1z"/>
 <path fill="#96bdc2" d="M8 3h1v1h-1z"/>
 <path fill="#fdba5f" d="M10 4h1v1h-1zM14 4h2v1h-2zM17 4h1v1h-1zM9 5h4v1h-4zM16 5h3v1h-3zM9 6h1v1h-1zM11 6h3v1h-3zM18 6h1v1h-1zM13 7h1v1h-1zM19 7h1v1h-1zM14 8h1v1h-1zM9 9h2v1h-2zM17 9h1v1h-1zM14 10h2v1h-2zM17 10h1v1h-1zM14 11h1v1h-1zM20 11h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1z"/>
@@ -1564,10 +1564,10 @@
 <path fill="#f1f0f0" d="M17 13h1v1h-1zM17 14h1v1h-1z"/>
 <path fill="#6e888c" d="M21 13h1v1h-1z"/>
 </g>
-<text x="385" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Garrafa Sánchez</text>
-<text x="385" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#f4d14b">FOTO / CAMBIO</text>
-<rect x="440" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(440 1028) scale(4)">
+<text x="377" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Garrafa Sánchez</text>
+<text x="377" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">FOTO: CORREGIDO</text>
+<rect x="431" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(431 1031) scale(4)">
 <path fill="#050606" d="M13 2h1v1h-1zM15 2h3v1h-3zM9 3h11v1h-11zM9 4h1v1h-1zM19 4h2v1h-2zM8 5h1v1h-1zM12 5h2v1h-2zM17 5h1v1h-1zM21 5h2v1h-2zM7 6h2v1h-2zM11 6h4v1h-4zM16 6h1v1h-1zM21 6h2v1h-2zM7 7h1v1h-1zM13 7h5v1h-5zM19 7h4v1h-4zM6 8h2v1h-2zM9 8h2v1h-2zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h4v1h-4zM6 9h1v1h-1zM8 9h5v1h-5zM21 9h2v1h-2zM6 10h1v1h-1zM8 10h6v1h-6zM15 10h3v1h-3zM21 10h1v1h-1zM7 11h6v1h-6zM15 11h4v1h-4zM21 11h1v1h-1zM7 12h3v1h-3zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM7 13h3v1h-3zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM5 14h1v1h-1zM8 14h2v1h-2z"/>
 <path fill="#433931" d="M10 4h5v1h-5zM16 4h3v1h-3zM9 5h3v1h-3zM14 5h3v1h-3zM18 5h3v1h-3zM9 6h2v1h-2zM15 6h1v1h-1zM17 6h1v1h-1zM19 6h2v1h-2zM8 7h5v1h-5zM8 8h1v1h-1zM11 8h1v1h-1zM7 9h1v1h-1zM7 10h1v1h-1z"/>
 <path fill="#51483e" d="M15 4h1v1h-1z"/>
@@ -1584,12 +1584,12 @@
 <path fill="#d99853" d="M12 14h1v1h-1z"/>
 <path fill="#382a19" d="M21 14h1v1h-1z"/>
 </g>
-<text x="488" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Cvitanich</text>
-<text x="488" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="557" y="985" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="570" y="1010" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">FERRO</text>
-<rect x="565" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(565 1028) scale(4)">
+<text x="480" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Cvitanich</text>
+<text x="480" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="546" y="987" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="557" y="1013" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">FERRO</text>
+<rect x="553" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(553 1031) scale(4)">
 <path fill="#040506" d="M13 2h7v1h-7zM11 3h2v1h-2zM19 3h3v1h-3zM10 4h2v1h-2zM17 4h2v1h-2zM21 4h2v1h-2zM9 5h2v1h-2zM15 5h2v1h-2zM21 5h3v1h-3zM9 6h2v1h-2zM13 6h3v1h-3zM20 6h4v1h-4zM12 7h4v1h-4zM20 7h4v1h-4zM7 8h7v1h-7zM17 8h2v1h-2zM22 8h1v1h-1zM7 9h1v1h-1zM10 9h7v1h-7zM22 9h1v1h-1zM7 10h2v1h-2zM10 10h4v1h-4zM16 10h3v1h-3zM22 10h1v1h-1zM8 11h6v1h-6zM18 11h2v1h-2zM21 11h1v1h-1zM8 12h3v1h-3zM13 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h6v1h-6zM13 13h1v1h-1zM18 13h1v1h-1zM21 13h2v1h-2zM4 14h2v1h-2zM10 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#3e372e" d="M13 3h6v1h-6zM12 4h3v1h-3zM16 4h1v1h-1zM19 4h1v1h-1zM11 5h4v1h-4zM18 5h3v1h-3zM11 6h2v1h-2zM16 6h4v1h-4zM9 7h2v1h-2zM16 7h3v1h-3zM15 8h2v1h-2zM9 9h1v1h-1zM19 13h1v1h-1z"/>
 <path fill="#4e433b" d="M15 4h1v1h-1zM20 4h1v1h-1zM17 5h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1z"/>
@@ -1606,10 +1606,10 @@
 <path fill="#efefee" d="M17 12h1v1h-1zM17 13h1v1h-1z"/>
 <path fill="#fc8408" d="M6 14h4v1h-4z"/>
 </g>
-<text x="613" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Barisio</text>
-<text x="613" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="668" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(668 1028) scale(4)">
+<text x="602" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Barisio</text>
+<text x="602" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="656" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(656 1031) scale(4)">
 <path fill="#080506" d="M11 2h8v1h-8zM10 3h2v1h-2zM18 3h3v1h-3zM8 4h2v1h-2zM21 4h2v1h-2zM8 5h2v1h-2zM13 5h7v1h-7zM22 5h2v1h-2zM7 6h3v1h-3zM13 6h8v1h-8zM22 6h2v1h-2zM7 7h1v1h-1zM18 7h3v1h-3zM22 7h2v1h-2zM7 8h1v1h-1zM10 8h4v1h-4zM22 8h1v1h-1zM7 9h5v1h-5zM13 9h1v1h-1zM22 9h1v1h-1zM7 10h6v1h-6zM16 10h2v1h-2zM22 10h1v1h-1zM7 11h3v1h-3zM12 11h1v1h-1zM17 11h3v1h-3zM21 11h2v1h-2zM7 12h3v1h-3zM12 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h5v1h-5zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h5v1h-5zM22 14h1v1h-1z"/>
 <path fill="#8ebec1" d="M9 3h1v1h-1zM22 13h1v1h-1z"/>
 <path fill="#473e36" d="M12 3h6v1h-6zM11 4h4v1h-4zM16 4h4v1h-4zM10 5h3v1h-3zM20 5h2v1h-2zM10 6h2v1h-2zM21 6h1v1h-1zM8 7h2v1h-2zM12 9h1v1h-1z"/>
@@ -1627,10 +1627,10 @@
 <path fill="#fdfefe" d="M19 13h1v1h-1z"/>
 <path fill="#e9ae62" d="M11 14h1v1h-1z"/>
 </g>
-<text x="716" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Cúper</text>
-<text x="716" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="771" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(771 1028) scale(4)">
+<text x="705" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Cúper</text>
+<text x="705" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="759" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(759 1031) scale(4)">
 <path fill="#000000" d="M10 2h7v1h-7zM9 3h3v1h-3zM16 3h2v1h-2zM19 3h2v1h-2zM8 4h2v1h-2zM17 4h3v1h-3zM21 4h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM21 5h2v1h-2zM6 6h2v1h-2zM11 6h2v1h-2zM17 6h1v1h-1zM22 6h2v1h-2zM6 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM23 7h1v1h-1zM6 8h1v1h-1zM15 8h3v1h-3zM19 8h3v1h-3zM23 8h1v1h-1zM4 9h2v1h-2zM8 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM18 9h4v1h-4zM4 10h1v1h-1zM7 10h2v1h-2zM12 10h2v1h-2zM20 10h2v1h-2zM3 11h4v1h-4zM11 11h3v1h-3zM15 11h3v1h-3zM21 11h2v1h-2zM3 12h3v1h-3zM9 12h4v1h-4zM17 12h2v1h-2zM20 12h2v1h-2zM4 13h6v1h-6zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM6 14h4v1h-4zM12 14h1v1h-1zM17 14h2v1h-2zM20 14h2v1h-2z"/>
 <path fill="#52483c" d="M12 3h4v1h-4zM10 4h7v1h-7zM20 4h1v1h-1zM9 5h2v1h-2zM13 5h4v1h-4zM18 5h3v1h-3zM8 6h3v1h-3zM13 6h3v1h-3zM18 6h2v1h-2zM8 7h2v1h-2zM12 7h3v1h-3zM18 7h2v1h-2zM21 7h2v1h-2zM7 8h2v1h-2zM11 8h4v1h-4zM22 8h1v1h-1zM9 9h1v1h-1zM6 10h1v1h-1zM9 10h3v1h-3zM7 11h3v1h-3zM6 12h3v1h-3z"/>
 <path fill="#7d9fa1" d="M6 5h1v1h-1z"/>
@@ -1646,10 +1646,10 @@
 <path fill="#deb777" d="M11 14h1v1h-1z"/>
 <path fill="#f5f2f0" d="M16 14h1v1h-1z"/>
 </g>
-<text x="819" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Saccardi</text>
-<text x="819" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="874" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(874 1028) scale(4)">
+<text x="808" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Saccardi</text>
+<text x="808" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="862" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(862 1031) scale(4)">
 <path fill="#293d3f" d="M13 2h1v1h-1z"/>
 <path fill="#050505" d="M14 2h2v1h-2zM10 3h2v1h-2zM13 3h4v1h-4zM18 3h1v1h-1zM8 4h1v1h-1zM10 4h3v1h-3zM16 4h1v1h-1zM18 4h2v1h-2zM7 5h3v1h-3zM14 5h1v1h-1zM16 5h3v1h-3zM20 5h2v1h-2zM6 6h2v1h-2zM11 6h1v1h-1zM14 6h1v1h-1zM17 6h2v1h-2zM21 6h2v1h-2zM6 7h1v1h-1zM8 7h1v1h-1zM10 7h6v1h-6zM19 7h1v1h-1zM21 7h2v1h-2zM5 8h4v1h-4zM12 8h6v1h-6zM19 8h2v1h-2zM22 8h1v1h-1zM5 9h2v1h-2zM10 9h2v1h-2zM13 9h5v1h-5zM19 9h3v1h-3zM23 9h1v1h-1zM4 10h2v1h-2zM7 10h1v1h-1zM9 10h3v1h-3zM13 10h3v1h-3zM17 10h2v1h-2zM20 10h4v1h-4zM3 11h2v1h-2zM6 11h2v1h-2zM9 11h6v1h-6zM21 11h2v1h-2zM3 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM10 12h3v1h-3zM15 12h3v1h-3zM21 12h1v1h-1zM23 12h1v1h-1zM3 13h2v1h-2zM6 13h1v1h-1zM8 13h5v1h-5zM17 13h2v1h-2zM20 13h4v1h-4zM4 14h8v1h-8zM17 14h1v1h-1zM20 14h3v1h-3z"/>
 <path fill="#081418" d="M12 3h1v1h-1zM15 6h1v1h-1zM18 9h1v1h-1z"/>
@@ -1664,10 +1664,10 @@
 <path fill="#b79751" d="M13 13h1v1h-1z"/>
 <path fill="#edecec" d="M16 13h1v1h-1zM16 14h1v1h-1z"/>
 </g>
-<text x="922" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Márcico</text>
-<text x="922" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="977" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(977 1028) scale(4)">
+<text x="911" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Márcico</text>
+<text x="911" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="965" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(965 1031) scale(4)">
 <path fill="#050505" d="M11 2h8v1h-8zM9 3h2v1h-2zM14 3h6v1h-6zM8 4h1v1h-1zM10 4h1v1h-1zM19 4h2v1h-2zM7 5h2v1h-2zM16 5h1v1h-1zM20 5h1v1h-1zM6 6h2v1h-2zM11 6h2v1h-2zM15 6h1v1h-1zM19 6h4v1h-4zM6 7h1v1h-1zM13 7h4v1h-4zM18 7h5v1h-5zM5 8h3v1h-3zM10 8h1v1h-1zM13 8h3v1h-3zM17 8h7v1h-7zM5 9h6v1h-6zM12 9h3v1h-3zM16 9h2v1h-2zM20 9h4v1h-4zM5 10h5v1h-5zM12 10h2v1h-2zM22 10h2v1h-2zM4 11h4v1h-4zM11 11h3v1h-3zM16 11h3v1h-3zM22 11h2v1h-2zM4 12h3v1h-3zM10 12h3v1h-3zM16 12h4v1h-4zM21 12h2v1h-2zM4 13h10v1h-10zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h5v1h-5zM12 14h2v1h-2zM18 14h1v1h-1zM21 14h2v1h-2z"/>
 <path fill="#52483c" d="M11 3h2v1h-2zM9 4h1v1h-1zM11 4h6v1h-6zM18 4h1v1h-1zM9 5h3v1h-3zM14 5h2v1h-2zM18 5h1v1h-1zM9 6h2v1h-2zM18 6h1v1h-1zM7 7h6v1h-6zM8 8h2v1h-2zM11 8h1v1h-1zM11 9h1v1h-1zM10 10h2v1h-2zM10 11h1v1h-1zM8 12h1v1h-1z"/>
 <path fill="#1f1a16" d="M13 3h1v1h-1zM12 5h2v1h-2zM13 6h1v1h-1zM13 12h1v1h-1z"/>
@@ -1681,12 +1681,12 @@
 <path fill="#f1f0f0" d="M17 13h1v1h-1zM19 13h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1z"/>
 <path fill="#35464b" d="M22 13h1v1h-1z"/>
 </g>
-<text x="1025" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Juárez</text>
-<text x="1025" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEL · PEND.</text>
-<rect x="1094" y="985" width="524" height="171" rx="7" fill="#1f3a58" stroke="#567a91"/>
-<text x="1107" y="1010" fill="#fff" font-size="20" font-weight="bold" font-family="sans-serif">PLATENSE</text>
-<rect x="1102" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1102 1028) scale(4)">
+<text x="1014" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Juárez</text>
+<text x="1014" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1080" y="987" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
+<text x="1091" y="1013" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">PLATENSE</text>
+<rect x="1087" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(1087 1031) scale(4)">
 <path fill="#030303" d="M12 2h7v1h-7zM10 3h2v1h-2zM18 3h2v1h-2zM9 4h1v1h-1zM19 4h3v1h-3zM9 5h1v1h-1zM13 5h5v1h-5zM21 5h2v1h-2zM8 6h1v1h-1zM16 6h3v1h-3zM21 6h2v1h-2zM8 7h1v1h-1zM10 7h6v1h-6zM19 7h2v1h-2zM22 7h2v1h-2zM8 8h1v1h-1zM10 8h3v1h-3zM15 8h1v1h-1zM21 8h3v1h-3zM8 9h8v1h-8zM23 9h1v1h-1zM8 10h3v1h-3zM13 10h2v1h-2zM17 10h2v1h-2zM23 10h1v1h-1zM8 11h3v1h-3zM13 11h2v1h-2zM19 11h2v1h-2zM22 11h2v1h-2zM8 12h3v1h-3zM14 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM5 13h6v1h-6zM19 13h1v1h-1zM22 13h1v1h-1zM4 14h2v1h-2zM10 14h1v1h-1zM23 14h1v1h-1z"/>
 <path fill="#474138" d="M12 3h6v1h-6zM10 4h5v1h-5zM17 4h2v1h-2zM10 5h2v1h-2zM18 5h3v1h-3zM9 6h7v1h-7zM20 6h1v1h-1zM9 7h1v1h-1zM21 7h1v1h-1zM13 8h2v1h-2z"/>
 <path fill="#12100f" d="M15 4h2v1h-2zM17 11h2v1h-2zM13 12h1v1h-1z"/>
@@ -1705,10 +1705,10 @@
 <path fill="#6e8f93" d="M23 13h1v1h-1z"/>
 <path fill="#fa8109" d="M6 14h4v1h-4z"/>
 </g>
-<text x="1150" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Cozzi</text>
-<text x="1150" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ARQ · PEND.</text>
-<rect x="1205" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1205 1028) scale(4)">
+<text x="1136" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Cozzi</text>
+<text x="1136" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="1190" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(1190 1031) scale(4)">
 <path fill="#080808" d="M12 2h7v1h-7zM10 3h2v1h-2zM18 3h3v1h-3zM9 4h2v1h-2zM14 4h4v1h-4zM20 4h2v1h-2zM9 5h1v1h-1zM12 5h2v1h-2zM17 5h3v1h-3zM21 5h2v1h-2zM8 6h1v1h-1zM13 6h4v1h-4zM18 6h5v1h-5zM8 7h1v1h-1zM11 7h3v1h-3zM18 7h6v1h-6zM7 8h1v1h-1zM12 8h2v1h-2zM21 8h3v1h-3zM7 9h1v1h-1zM9 9h3v1h-3zM13 9h1v1h-1zM22 9h1v1h-1zM7 10h6v1h-6zM16 10h2v1h-2zM22 10h1v1h-1zM7 11h3v1h-3zM12 11h1v1h-1zM16 11h4v1h-4zM21 11h2v1h-2zM7 12h3v1h-3zM12 12h1v1h-1zM18 12h2v1h-2zM21 12h1v1h-1zM7 13h3v1h-3zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h6v1h-6zM22 14h1v1h-1z"/>
 <path fill="#453c34" d="M12 3h6v1h-6zM12 4h2v1h-2zM18 4h2v1h-2zM10 5h2v1h-2zM14 5h3v1h-3zM9 6h4v1h-4zM9 8h2v1h-2zM13 13h1v1h-1z"/>
 <path fill="#2e2822" d="M11 4h1v1h-1zM20 5h1v1h-1zM17 6h1v1h-1zM9 7h2v1h-2zM8 8h1v1h-1zM11 8h1v1h-1zM13 10h1v1h-1zM13 11h1v1h-1zM13 12h1v1h-1zM21 14h1v1h-1z"/>
@@ -1721,10 +1721,10 @@
 <path fill="#ecebeb" d="M17 12h1v1h-1zM17 13h1v1h-1z"/>
 <path fill="#fdffff" d="M19 13h1v1h-1z"/>
 </g>
-<text x="1253" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Wergifker</text>
-<text x="1253" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">DEF · PEND.</text>
-<rect x="1308" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1308 1028) scale(4)">
+<text x="1239" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Wergifker</text>
+<text x="1239" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="1293" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
+<g transform="translate(1293 1031) scale(4)">
 <path fill="#070706" d="M13 2h6v1h-6zM12 3h1v1h-1zM18 3h2v1h-2zM9 4h1v1h-1zM11 4h1v1h-1zM15 4h2v1h-2zM19 4h3v1h-3zM8 5h4v1h-4zM14 5h2v1h-2zM21 5h2v1h-2zM7 6h2v1h-2zM14 6h2v1h-2zM17 6h2v1h-2zM7 7h2v1h-2zM17 7h4v1h-4zM22 7h2v1h-2zM6 8h1v1h-1zM9 8h3v1h-3zM16 8h1v1h-1zM20 8h4v1h-4zM6 9h1v1h-1zM9 9h3v1h-3zM13 9h3v1h-3zM21 9h2v1h-2zM6 10h1v1h-1zM12 10h4v1h-4zM21 10h2v1h-2zM5 11h3v1h-3zM10 11h4v1h-4zM16 11h3v1h-3zM22 11h1v1h-1zM5 12h9v1h-9zM18 12h2v1h-2zM21 12h2v1h-2zM6 13h4v1h-4zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h5v1h-5zM12 14h1v1h-1zM18 14h1v1h-1zM21 14h2v1h-2z"/>
 <path fill="#4e4338" d="M13 3h5v1h-5zM12 4h3v1h-3zM17 4h2v1h-2zM12 5h2v1h-2zM16 5h1v1h-1zM18 5h3v1h-3zM9 6h5v1h-5zM16 6h1v1h-1zM21 6h1v1h-1zM9 7h1v1h-1zM11 7h2v1h-2zM15 7h1v1h-1zM21 7h1v1h-1zM7 8h2v1h-2zM12 8h1v1h-1zM7 9h2v1h-2zM12 9h1v1h-1zM7 10h5v1h-5zM8 11h2v1h-2z"/>
 <path fill="#37312b" d="M17 5h1v1h-1zM19 6h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM13 8h3v1h-3z"/>
@@ -1741,10 +1741,10 @@
 <path fill="#f5f7f8" d="M16 13h2v1h-2zM17 14h1v1h-1zM19 14h1v1h-1z"/>
 <path fill="#ebeaeb" d="M19 13h1v1h-1zM16 14h1v1h-1z"/>
 </g>
-<text x="1356" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Espina</text>
-<text x="1356" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">VOL · PEND.</text>
-<rect x="1411" y="1020" width="97" height="91" fill="#c8e8ef" stroke="#90aebb" stroke-width="1"/>
-<g transform="translate(1411 1028) scale(4)">
+<text x="1342" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Espina</text>
+<text x="1342" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">FOTO: CONFORME</text>
+<rect x="1396" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<g transform="translate(1396 1031) scale(4)">
 <path fill="#0f0d0c" d="M11 2h7v1h-7zM10 3h2v1h-2zM17 3h4v1h-4zM9 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM20 4h2v1h-2zM12 5h6v1h-6zM21 5h2v1h-2zM18 6h4v1h-4zM7 7h1v1h-1zM20 7h3v1h-3zM7 8h1v1h-1zM22 8h1v1h-1zM7 9h1v1h-1zM22 9h1v1h-1zM7 10h1v1h-1zM16 10h3v1h-3zM22 10h1v1h-1zM7 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM7 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h2v1h-2zM7 14h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#3d372e" d="M12 3h1v1h-1zM15 3h2v1h-2zM12 4h1v1h-1zM18 4h1v1h-1zM10 5h1v1h-1zM19 5h1v1h-1zM9 6h2v1h-2zM12 6h2v1h-2zM8 7h5v1h-5zM8 8h2v1h-2zM11 8h2v1h-2zM8 9h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1z"/>
 <path fill="#4c433a" d="M13 3h2v1h-2zM11 4h1v1h-1zM17 4h1v1h-1zM11 5h1v1h-1zM13 7h1v1h-1zM10 8h1v1h-1zM9 9h4v1h-4zM8 10h5v1h-5zM8 11h1v1h-1z"/>
@@ -1763,10 +1763,10 @@
 <path fill="#4e6f71" d="M5 13h2v1h-2z"/>
 <path fill="#253d3d" d="M7 13h1v1h-1z"/>
 </g>
-<text x="1459" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Mainero</text>
-<text x="1459" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="normal" fill="#9bb7ca">ENG · PEND.</text>
-<rect x="1514" y="1020" width="97" height="91" fill="#fff7cb" stroke="#f7c538" stroke-width="3"/>
-<g transform="translate(1514 1028) scale(4)">
+<text x="1445" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Mainero</text>
+<text x="1445" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">SIN COTEJO</text>
+<rect x="1499" y="1023" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
+<g transform="translate(1499 1031) scale(4)">
 <path fill="#030304" d="M11 2h5v1h-5zM10 3h1v1h-1zM15 3h4v1h-4zM8 4h2v1h-2zM18 4h2v1h-2zM7 5h2v1h-2zM12 5h3v1h-3zM19 5h2v1h-2zM6 6h2v1h-2zM11 6h2v1h-2zM15 6h3v1h-3zM20 6h3v1h-3zM6 7h7v1h-7zM16 7h3v1h-3zM21 7h2v1h-2zM5 8h2v1h-2zM8 8h3v1h-3zM14 8h5v1h-5zM22 8h1v1h-1zM4 9h1v1h-1zM10 9h2v1h-2zM14 9h3v1h-3zM19 9h2v1h-2zM22 9h1v1h-1zM4 10h1v1h-1zM7 10h3v1h-3zM11 10h4v1h-4zM21 10h2v1h-2zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM13 11h1v1h-1zM16 11h2v1h-2zM21 11h2v1h-2zM5 12h1v1h-1zM9 12h5v1h-5zM16 12h3v1h-3zM21 12h1v1h-1zM5 13h2v1h-2zM8 13h5v1h-5zM18 13h1v1h-1zM20 13h2v1h-2zM3 14h7v1h-7zM12 14h2v1h-2zM18 14h1v1h-1zM20 14h2v1h-2z"/>
 <path fill="#e8b879" d="M11 3h4v1h-4zM10 4h8v1h-8zM9 5h3v1h-3zM15 5h4v1h-4zM8 6h3v1h-3zM13 6h1v1h-1zM18 6h1v1h-1zM13 7h2v1h-2zM19 7h2v1h-2zM7 8h1v1h-1zM11 8h2v1h-2zM21 8h1v1h-1zM9 9h1v1h-1zM12 9h2v1h-2zM21 9h1v1h-1z"/>
 <path fill="#d8a462" d="M14 6h1v1h-1zM19 6h1v1h-1zM15 7h1v1h-1zM13 8h1v1h-1zM5 9h4v1h-4zM5 10h2v1h-2zM10 10h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1z"/>
@@ -1783,6 +1783,6 @@
 <path fill="#f1f0f0" d="M16 13h2v1h-2zM16 14h2v1h-2z"/>
 <path fill="#edd4b4" d="M19 13h1v1h-1z"/>
 </g>
-<text x="1562" y="1132" text-anchor="middle" font-size="12" font-family="sans-serif" fill="white">Spontón</text>
-<text x="1562" y="1148" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="#f4d14b">FOTO / CAMBIO</text>
-<text x="25" y="1190" font-family="sans-serif" font-size="14" fill="#b4cee4">Los 7 contrastes confirman rasgos visibles, no certifican semejanza integral. Poses animadas todavía requieren actualizarse.</text></svg>
+<text x="1548" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Spontón</text>
+<text x="1548" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">FOTO: CORREGIDO</text>
+<text x="20" y="1190" fill="#cad9e3" font-family="sans-serif" font-size="13">Validación parcial de cabello y silueta facial; no significa aprobación final de todos los rasgos ni de las animaciones.</text></svg>
