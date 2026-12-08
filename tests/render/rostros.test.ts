@@ -1,0 +1,34 @@
+import { describe, expect, it } from 'vitest';
+import { LAMINA } from '../../src/render/lamina-data';
+import { faceInventory, faceSprite, FACE_IDENTITIES, FACE_PATCHES } from '../../src/render/rostros';
+
+describe('rostros de los 90 futbolistas', () => {
+  it('registra exactamente cinco personajes por cada uno de los 18 clubes', () => {
+    const inventory = faceInventory();
+    expect(inventory.total).toBe(90);
+    expect(inventory.missing).toEqual([]);
+    const teams = new Set(Object.keys(FACE_IDENTITIES).map(key => key.split(':')[0]));
+    expect(teams.size).toBe(18);
+    for (const team of teams) {
+      expect(Object.keys(FACE_IDENTITIES).filter(key => key.startsWith(team + ':')).length).toBe(5);
+    }
+  });
+  it('no altera cuerpos, pantalones ni botines al corregir las caras', () => {
+    for (const key of Object.keys(FACE_IDENTITIES)) {
+      const before = LAMINA[key];
+      const after = faceSprite(key)!;
+      expect(after.w).toBe(before.w);
+      expect(after.h).toBe(before.h);
+      expect(after.px.length).toBe(before.px.length);
+      expect(after.px.slice(before.w * 15)).toBe(before.px.slice(before.w * 15));
+    }
+  });
+  it('Bassedas tiene una corrección de cabello documentada, no una cabeza calva', () => {
+    expect(FACE_IDENTITIES['velez:VOL'].review).toBe('photo-checked');
+    expect(FACE_PATCHES['velez:VOL'].length).toBeGreaterThan(20);
+    expect(faceSprite('velez:VOL')?.px).not.toBe(LAMINA['velez:VOL'].px);
+  });
+  it('no presenta como corroboradas las otras caras sin fuente fotográfica', () => {
+    expect(faceInventory().photoChecked).toBe(1);
+  });
+});
