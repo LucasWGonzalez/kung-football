@@ -44,7 +44,14 @@ describe('rostros de los 90 futbolistas', () => {
       expect(faceSprite(key)?.px).not.toEqual(LAMINA[key].px);
     }
   });
-  it('mantiene señaladas como pendientes las 83 caras sin cotejo fotográfico', () => {
-    expect(faceInventory().photoChecked).toBe(7);
+  it('distingue los catorce parecidos ya compatibles sin alterarlos', () => {
+    for (const key of ['ribera:ARQ', 'ribera:ENG', 'ribera:DEL', 'nunez:ARQ', 'nunez:VOL', 'nunez:ENG', 'nunez:DEL', 'indep:ARQ', 'sanlorenzo:DEF', 'argentinos:ENG', 'platense:ARQ', 'platense:DEF', 'platense:VOL', 'newells:VOL']) {
+      expect(FACE_IDENTITIES[key].review).toBe('photo-checked');
+      expect(FACE_IDENTITIES[key].source).toBeTruthy();
+      expect(FACE_PATCHES[key]).toBeUndefined();
+    }
+  });
+  it('mantiene señaladas como pendientes las 69 caras sin cotejo fotográfico', () => {
+    expect(faceInventory().photoChecked).toBe(21);
   });
 });
