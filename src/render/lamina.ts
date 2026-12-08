@@ -2,13 +2,14 @@
 // Parado es su dibujo tal cual; las demás poses (render/poses.ts) usan su cabeza con cuerpos en su estilo.
 import type { PoseKey } from './sprites';
 import { buildPose, KITS_V09 } from './poses';
-import { LAMINA, type LaminaSprite } from './lamina-data';
+import { type LaminaSprite } from './lamina-data';
+import { faceSprite } from './rostros';
 import { POSES_DATA } from './lamina-poses-data';
 
 export type Img = HTMLCanvasElement;
 
 export function laminaFor(teamId: string | undefined, pos: string): LaminaSprite | null {
-  return (teamId && LAMINA[`${teamId}:${pos}`]) || null;
+  return teamId ? faceSprite(`${teamId}:${pos}`) : null;
 }
 
 /** Píxel (índice de paleta) del dibujo de la lámina, 0 = transparente. */
