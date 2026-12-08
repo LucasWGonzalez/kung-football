@@ -1,6 +1,7 @@
 import type { Match, Player } from '../engine/types';
 import { FIELD } from '../engine/constants';
 import { clockSeconds } from '../engine/match';
+import { atJumpPeak } from '../engine/actions';
 import { BOARD_W, drawField, standRows } from './field';
 import { boldWidth, drawBold, drawText, textWidth } from './font';
 import { HAIRS, HUD_BG, HUD_LINE, KITS, SKINS } from './palette';
@@ -234,6 +235,19 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
         const top = sy - p.z - img.height;
         ctx.drawImage(img, Math.round(sx - img.width / 2), Math.round(top));
         if (p.captain && m.teams[p.team].human) drawText(ctx, '1', Math.round(sx - 2), Math.round(top + HEAD_Y - 9), '#f8f8f8', 1, '#000000');
+        // Ayuda para el supertiro: saltando con la pelota, en el punto justo para apretar B
+        // aparece un destello amarillo sobre el jugador.
+        if (p.captain && m.teams[p.team].human && p.state === 'jump' && p.withBallJump && m.ball.owner === p.id && atJumpPeak(p)) {
+          const cx = Math.round(sx);
+          const cy = Math.round(top + HEAD_Y - 14);
+          ctx.fillStyle = (m.frame >> 1) & 1 ? '#f8f800' : '#f8f8f8';
+          ctx.fillRect(cx - 1, cy - 5, 2, 10);
+          ctx.fillRect(cx - 5, cy - 1, 10, 2);
+          ctx.fillRect(cx - 3, cy - 3, 2, 2);
+          ctx.fillRect(cx + 1, cy - 3, 2, 2);
+          ctx.fillRect(cx - 3, cy + 1, 2, 2);
+          ctx.fillRect(cx + 1, cy + 1, 2, 2);
+        }
         if (p.state === 'electro') {
           // Electrocutado: se ve el "esqueleto" parpadeando y rayitos alrededor.
           if ((m.frame >> 2) & 1) {

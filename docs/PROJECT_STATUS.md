@@ -1,10 +1,15 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.9.3 (bordes limpios y letra de Goal 3)** · Actualizado: 8 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.9.4 (Palermo con sus colores y ayuda para el supertiro)** · Actualizado: 8 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.9.4
+
+- **Palermo ya no cambia de color** (Lucas lo vio jugando): en 10 poses de la plantilla venía con camiseta blanca y pelo oscuro (correr, caminar, patear, gambeta, sobre la pelota, palomita, patada voladora, chilena y lateral). Las 8 que se pudieron armar ahora usan el cuerpo del volante de Boca con la cabeza de Palermo (`ONLY=ribera:DEL python3 tools/cuerpos_comunes.py …`); en chilena y lateral se ve su dibujo parado girado. Revisión: [palermo-corregido.png](palermo-corregido.png).
+- **Ayuda para el supertiro**: cuando el capitán salta con la pelota, en el momento justo para apretar B aparece un destello amarillo sobre su cabeza. Así se puede hacer el Reloj de Arena de Riquelme (o el supertiro de cualquier capitán) sin adivinar.
 
 ## Qué cambió en 0.9.3
 
@@ -155,7 +160,7 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 ## Pendiente
 
 1. Que Lucas juegue y diga si el balance, los especiales y los personajes se ven y se sienten bien.
-1b. Ya no hace falta dibujar los 17 equipos (cuerpo común, 0.7.0). Para mejorar: redibujar solo en Boca las poses que no se copian (agachado, chilena, barrida, caída, en el piso, rodando, lateral, mareado, electrocutado, sobre/bajo un compañero) y las de Palermo con pelo oscuro.
+1b. Ya no hace falta dibujar los 17 equipos (cuerpo común, 0.7.0). Para mejorar: redibujar solo en Boca las poses que no se copian (agachado, chilena, barrida, caída, en el piso, rodando, lateral, mareado, electrocutado, sobre/bajo un compañero). Palermo corregido en 0.9.4.
 2. Especiales y movimientos de equipo de los otros 16 equipos; efectos de hinchada de los clásicos (canchas, terreno y clima ya están).
 3. Clásicos con presentación propia.
 4. Supertiros distintos por jugador (hay cinco tipos: cañón, curva, zigzag, bomba y pique); falta medir los del original.

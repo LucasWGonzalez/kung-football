@@ -43,6 +43,12 @@ KITS = {
     'platense': ('#fdffff', '#533313', 'band', '#1a1a1a'),
 }
 POS = ['ARQ', 'DEF', 'VOL', 'ENG', 'DEL']
+# Modo "solo un jugador de Boca": ONLY=ribera:DEL arma ese jugador con el cuerpo del volante de Boca
+# (ya con los colores de Boca) y su cabeza. Sirve para las poses de la plantilla que vinieron mal.
+import os
+ONLY = os.environ.get('ONLY')
+if ONLY:
+    KITS = {ONLY.split(':')[0]: (None, None, None, None)}
 
 
 def rgb(h):
@@ -139,7 +145,7 @@ def find_head(model_head_cat, pose_cat, ok):
 
 out = {}
 report = {}
-for base_pos, targets in (('VOL', ['DEF', 'VOL', 'ENG', 'DEL']), ('ARQ', ['ARQ'])):
+for base_pos, targets in ((('VOL', [ONLY.split(':')[1]]),) if ONLY else (('VOL', ['DEF', 'VOL', 'ENG', 'DEL']), ('ARQ', ['ARQ']))):
     model = v09[f'ribera:{base_pos}']
     mg = grid(model)[:HEAD_ROWS]
     mcat = cat(model, mg)
@@ -189,7 +195,7 @@ for base_pos, targets in (('VOL', ['DEF', 'VOL', 'ENG', 'DEL']), ('ARQ', ['ARQ']
                     if r == 'skin':
                         canvas[yy, xx] = shade(tskin, l, 0.72)
                     elif r in ('shirt', 'trim'):
-                        if base_pos == 'ARQ':
+                        if base_pos == 'ARQ' or shirt is None:
                             continue
                         if upright and yy - M >= H - 8 and r == 'shirt':
                             canvas[yy, xx] = shade(shorts, l, 0.25) if hls(shorts)[1] > 0.12 else shade('#3a3a3a', l, 0.25)
