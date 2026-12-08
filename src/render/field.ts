@@ -178,7 +178,7 @@ function crowd(X: number, Y: number, st: Stadium, frame: number, excite: boolean
 }
 
 
-export const BOARD_W = 128; // ancho de cada cartel (en X de mundo)
+export const BOARD_W = 192; // ancho de cada cartel (en X de mundo)
 
 /** Rangos de filas de la tribuna y los carteles, según dónde está el lateral de arriba. */
 export function standRows(): { standEnd: number; boardEnd: number } {
@@ -223,7 +223,7 @@ export function drawField(buf: Uint8ClampedArray, cam: Camera, st: Stadium, w?: 
         const edge = Y === Math.floor(standEnd) || Y === Math.floor(boardEnd) - 1;
         col = edge ? BOARD_EDGE : k & 1 ? boardB : boardA;
         if (!edge && Math.floor(wx + 4096) % BOARD_W < 2) col = BOARD_EDGE;
-        if (!edge && Y === Math.floor(boardEnd) - 3 && !(k & 1)) col = hex(b2);
+        if (!edge && Y === Math.floor(boardEnd) - 2 && !(k & 1)) col = hex(b2); // franja abajo de las letras
       } else {
         const t = terrainAt(st.terrain, st.zones ?? null, X, Y);
         const line = onLine(wx, wy, s);

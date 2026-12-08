@@ -2,7 +2,7 @@ import type { Match, Player } from '../engine/types';
 import { FIELD } from '../engine/constants';
 import { clockSeconds } from '../engine/match';
 import { BOARD_W, drawField, standRows } from './field';
-import { drawText, textWidth } from './font';
+import { boldWidth, drawBold, drawText, textWidth } from './font';
 import { HAIRS, HUD_BG, HUD_LINE, KITS, SKINS } from './palette';
 import { type Camera, SCREEN_H, VIEW_H, VIEW_W, scaleAt, toScreen } from './project';
 import { hasOwnPose, laminaCanvas, laminaFace, laminaFor, POSES_WITH_BALL } from './lamina';
@@ -188,9 +188,12 @@ function drawBoards(ctx: CanvasRenderingContext2D, cam: Camera, st: Stadium): vo
     const mid = k * BOARD_W - 4096 + BOARD_W / 2;
     const sx = FIELD.cx + (mid - FIELD.cx) * s - cam.x;
     const text = k & 1 ? 'KUNG FOOTBALL' : st.name;
-    const w = text.length * 6;
     const dark = !(k & 1) && st.crowd[0] !== '#f8f8f8';
-    drawText(ctx, text, Math.round(sx - w / 2), Math.round(wy - cam.y - 3), k & 1 ? '#c01818' : dark ? '#f8f8f8' : '#202050');
+    const color = k & 1 ? '#c01818' : dark ? '#f8f8f8' : '#202050';
+    // Letra gruesa como en Goal 3; si el nombre es muy largo para el cartel, la chica.
+    const bw = boldWidth(text);
+    if (bw <= BOARD_W * s - 6) drawBold(ctx, text, Math.round(sx - bw / 2), Math.round(wy - cam.y - 4), color);
+    else drawText(ctx, text, Math.round(sx - textWidth(text) / 2), Math.round(wy - cam.y - 3), color);
   }
 }
 
@@ -313,8 +316,14 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
   drawHud(ctx, m);
 }
 
+// Segundo tono (mitad de abajo de cada letra) para los carteles, como en Goal 3.
+const LOW: Record<string, string> = { '#f8b800': '#c84c0c', '#f8f800': '#f8a000', '#f83800': '#a81000', '#f8f8f8': '#a8c8f8' };
+
 function center(ctx: CanvasRenderingContext2D, s: string, y: number, color: string, scale: number): void {
-  drawText(ctx, s, Math.round((VIEW_W - textWidth(s) * scale) / 2), y, color, scale, '#000000');
+  // Si no entra en la pantalla, va más chico.
+  let k = scale;
+  while (k > 1 && boldWidth(s, k) > VIEW_W - 8) k--;
+  drawBold(ctx, s, Math.round((VIEW_W - boldWidth(s, k)) / 2), y, color, k, { outline: '#000000', low: LOW[color] });
 }
 
 function drawBanner(ctx: CanvasRenderingContext2D, m: Match): void {
@@ -324,7 +333,7 @@ function drawBanner(ctx: CanvasRenderingContext2D, m: Match): void {
     if (m.env.stadium !== 'neutral' && m.half === 1 && m.score[0] + m.score[1] === 0) center(ctx, STADIUMS[m.env.stadium].name, 24, '#f8f8f8', 1);
   }
   else if (m.phase === 'goal') {
-    center(ctx, 'GOL!', 60, blink ? '#f8f800' : '#f83800', 5);
+    center(ctx, 'GOL!', 56, blink ? '#f8f800' : '#f83800', 5);
     center(ctx, m.teams[m.lastGoal ?? 0].name, 104, '#f8f8f8', 2);
   } else if (m.phase === 'halftime') center(ctx, 'ENTRETIEMPO', 70, '#f8f8f8', 2);
   else if (m.phase === 'end') {

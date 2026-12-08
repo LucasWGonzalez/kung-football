@@ -1,10 +1,15 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.9.2 (tribuna dibujada por Lucas)** · Actualizado: 7 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.9.3 (bordes limpios y letra de Goal 3)** · Actualizado: 8 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.9.3
+
+- **Bordes limpios en los jugadores** (Lucas: "hay algunos píxeles raros alrededor de los jugadores"): eran restos del fondo de la plantilla de movimientos, que vino suavizada: un halo gris o celeste grisáceo y puntitos blancos pegados al contorno. `tools/limpiar_bordes.py` los saca de las 1818 poses: píxeles de color fondo que tocan el exterior, blancos que sobresalen del contorno y grupitos sueltos de hasta 4 píxeles. No toca la pelota en las poses que la traen dibujada ni los blancos de las camisetas. Se corre una sola vez sobre lo que generan `poses_import.py` y `cuerpos_comunes.py`. Revisión: [bordes-y-letra.png](bordes-y-letra.png).
+- **Letra nueva, gruesa como la de Goal 3** (Lucas: "la tipografía de la cancha está muy sencilla"): fuente propia de 7×7 con trazos de dos píxeles (`drawBold` en `src/render/font.ts`). Los carteles grandes (SAQUE, GOL, FINAL, ENTRETIEMPO, el nombre del estadio, los saques) van con contorno negro, sombra y dos tonos; los carteles de publicidad y los títulos del menú también la usan. Los carteles se agrandaron para que entre el nombre del estadio. El panel de abajo sigue con la letra chica porque los nombres no entrarían.
 
 ## Qué cambió en 0.9.2
 

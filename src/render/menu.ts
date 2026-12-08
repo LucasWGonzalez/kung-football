@@ -2,7 +2,7 @@ import type { Buttons, Team } from '../engine/types';
 import { TEAMS, TEAM_ORDER, type TeamDef } from '../engine/teams';
 import { STADIUMS } from '../engine/specials';
 import type { MatchOptions } from '../engine/match';
-import { drawText, textWidth } from './font';
+import { boldWidth, drawBold, drawText, textWidth } from './font';
 import { KITS } from './palette';
 import { SCREEN_H, VIEW_W } from './project';
 
@@ -69,7 +69,7 @@ export function drawMenu(ctx: CanvasRenderingContext2D, s: MenuState): void {
   ctx.fillRect(0, 0, VIEW_W, SCREEN_H);
   ctx.fillStyle = '#e09838';
   ctx.fillRect(0, 196, VIEW_W, 44);
-  center(ctx, 'KUNG FOOTBALL', 18, '#f8b800', 2);
+  drawBold(ctx, 'KUNG FOOTBALL', Math.round((VIEW_W - boldWidth('KUNG FOOTBALL', 2)) / 2), 14, '#f8b800', 2, { outline: '#000000', low: '#c84c0c' });
   center(ctx, 'MODO PARODIA', 38, '#58d8f8');
   const rows: [string, string, number | null][] = [
     ['TU EQUIPO', TEAMS[TEAM_IDS[s.mine]].info.name, TEAMS[TEAM_IDS[s.mine]].info.shirt],
@@ -94,6 +94,6 @@ export function drawMenu(ctx: CanvasRenderingContext2D, s: MenuState): void {
   const homeName = owner ? opts.home!.info.name : '';
   if (homeName) center(ctx, `LOCAL: ${homeName}`, 152, '#58d8f8');
   const blink = s.row === 3 && Math.floor(s.frame / 15) % 2 === 0;
-  center(ctx, 'JUGAR', 168, s.row === 3 ? (blink ? '#f8f800' : '#f8f8f8') : '#a8a8a8', 2);
+  drawBold(ctx, 'JUGAR', Math.round((VIEW_W - boldWidth('JUGAR', 2)) / 2), 166, s.row === 3 ? (blink ? '#f8f800' : '#f8f8f8') : '#a8a8a8', 2, { outline: '#000000' });
   center(ctx, 'FLECHAS: ELEGIR   A: JUGAR', 214, '#000000');
 }
