@@ -68,7 +68,13 @@ describe('rostros de los 90 futbolistas', () => {
       expect(FACE_PATCHES[key]).toBeUndefined();
     }
   });
-  it('mantiene señaladas como pendientes las 42 caras sin cotejo fotográfico', () => {
-    expect(faceInventory().photoChecked).toBe(48);
+  it('incluye cinco cotejos adicionales de fotos de 2009 a 2017', () => {
+    for (const key of ['racing:ENG', 'racing:DEL', 'sanlorenzo:ARQ', 'sanlorenzo:ENG', 'estudiantes:ENG']) {
+      expect(FACE_IDENTITIES[key].review).toBe('photo-checked');
+      expect(FACE_IDENTITIES[key].source).toBeTruthy();
+    }
+  });
+  it('mantiene señaladas como pendientes las 37 caras sin cotejo fotográfico', () => {
+    expect(faceInventory().photoChecked).toBe(53);
   });
 });
