@@ -36,7 +36,15 @@ describe('rostros de los 90 futbolistas', () => {
     }
     expect(historicalAppearance('velez:VOL')).toContain('NO calvo');
   });
-  it('no presenta como corroboradas las otras caras sin fuente fotográfica', () => {
-    expect(faceInventory().photoChecked).toBe(1);
+  it('incluye los siete casos comparados con fotografías históricas', () => {
+    for (const key of ['velez:VOL', 'velez:ENG', 'platense:DEL', 'banfield:ENG', 'banfield:VOL', 'newells:DEF', 'estudiantes:DEL']) {
+      expect(FACE_IDENTITIES[key].review).toBe('photo-checked');
+      expect(FACE_IDENTITIES[key].source).toBeTruthy();
+      expect(FACE_PATCHES[key].length).toBeGreaterThan(0);
+      expect(faceSprite(key)?.px).not.toEqual(LAMINA[key].px);
+    }
+  });
+  it('mantiene señaladas como pendientes las 83 caras sin cotejo fotográfico', () => {
+    expect(faceInventory().photoChecked).toBe(7);
   });
 });
