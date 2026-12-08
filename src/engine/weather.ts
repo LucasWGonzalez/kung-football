@@ -55,7 +55,7 @@ export function newWeather(stadium: string, seed: number): Weather {
     wet: has('charcos') ? 1 : has('tormenta') ? 0.6 : 0.15,
     puddles,
     bolt: null,
-    boltWait: 500,
+    boltWait: 360,
     flash: 0,
     strike: null,
     twister: null,
@@ -90,7 +90,7 @@ export function electrocute(m: Match, p: Player): void {
     m.ball.noPickup = 10;
   }
   p.state = 'electro';
-  p.timer = 56;
+  p.timer = 72;
   p.vx = p.vy = 0;
   p.vz = 0;
   p.z = 0;
@@ -160,9 +160,9 @@ export function updateWeather(m: Match): void {
       if (--w.bolt.t <= 0) {
         const { x, y } = w.bolt;
         w.bolt = null;
-        w.flash = 16;
+        w.flash = 18;
         w.strike = { x, y };
-        for (const p of m.players) if (p.z < 8 && dist(p.x, p.y, x, y) < 18 && p.state !== 'electro') electrocute(m, p);
+        for (const p of m.players) if (p.z < 10 && dist(p.x, p.y, x, y) < 24 && p.state !== 'electro') electrocute(m, p);
         if (dist(b.x, b.y, x, y) < 26 && b.z < 20) {
           b.charged = 240; // la pelota queda electrificada
           if (b.owner >= 0) electrocute(m, m.players[b.owner]);
@@ -170,14 +170,29 @@ export function updateWeather(m: Match): void {
         }
       }
     } else if (--w.boltWait <= 0) {
-      // Apunta cerca de la pelota: así siempre se ve y complica la jugada.
-      w.bolt = { x: b.x + (rand(m) - 0.5) * 90, y: Math.min(st.bottom - 10, Math.max(st.top + 10, b.y + (rand(m) - 0.5) * 60)), t: 70 };
-      w.boltWait = 420 + Math.floor(rand(m) * 420);
+      // Apunta a un jugador de campo cerca de la pelota (así se ve y alguien se electrocuta);
+      // la sombra de la nube avisa y da tiempo a escapar corriendo.
+      const near = m.players.filter((p) => p.role !== 'GK' && dist(p.x, p.y, b.x, b.y) < 110);
+      const tgt = near.length ? near[Math.floor(rand(m) * near.length)] : null;
+      const tx = tgt ? tgt.x : b.x + (rand(m) - 0.5) * 60;
+      const ty = tgt ? tgt.y : b.y;
+      w.bolt = { x: tx, y: Math.min(st.bottom - 10, Math.max(st.top + 10, ty)), t: 60 };
+      w.boltWait = 300 + Math.floor(rand(m) * 300);
     }
   }
-  // Pelota electrificada: el que la agarra queda electrocutado (menos el arquero con guantes).
+  // Pelota electrificada: el que la agarra queda electrocutado (menos el arquero con guantes),
+  // y si viene rápido y le pega a alguien, también lo electrocuta.
   if (b.charged > 0) {
     b.charged--;
+    if (b.owner < 0 && Math.hypot(b.vx, b.vy) > 1.2)
+      for (const p of m.players)
+        if (p.id !== b.lastKicker && p.role !== 'GK' && p.state !== 'electro' && dist(p.x, p.y, b.x, b.y) < 8 && Math.abs(b.z - p.z) < 20) {
+          electrocute(m, p);
+          b.vx *= -0.4;
+          b.vy *= -0.4;
+          b.charged = Math.max(0, b.charged - 60);
+          break;
+        }
     if (b.owner >= 0) {
       const o = m.players[b.owner];
       if (o.role !== 'GK') {

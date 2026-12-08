@@ -132,21 +132,37 @@ export function drawBallAura(ctx: CanvasRenderingContext2D, m: Match, x: number,
 export function drawGroundWeather(ctx: CanvasRenderingContext2D, m: Match, cam: Camera): void {
   const w = m.env.weather;
   if (w.bolt) {
+    // Aviso: la sombra de la nube crece y parpadea; al final saltan chispitas del piso.
     const [sx, sy] = toScreen(cam, w.bolt.x, w.bolt.y, 0);
-    const grow = 1 - w.bolt.t / 70;
-    const r = 6 + grow * 14;
-    if (w.bolt.t > 20 || (m.frame >> 2) & 1) {
-      ctx.fillStyle = 'rgba(0,0,30,0.35)';
+    const grow = 1 - w.bolt.t / 60;
+    const r = 8 + grow * 18;
+    if (w.bolt.t > 24 || (m.frame >> 1) & 1) {
+      ctx.fillStyle = 'rgba(0,0,24,0.45)';
       ctx.beginPath();
       ctx.ellipse(Math.round(sx), Math.round(sy), r, r * 0.45, 0, 0, Math.PI * 2);
       ctx.fill();
     }
+    if (w.bolt.t < 24)
+      for (let i = 0; i < 6; i++) {
+        const a = h01(m.frame, i) * Math.PI * 2;
+        const d = h01(i, m.frame) * r * 0.8;
+        px(ctx, i & 1 ? '#f8f800' : '#f8f8f8', sx + Math.cos(a) * d, sy + Math.sin(a) * d * 0.45 - h01(i + 9, m.frame) * 4, 1, 2);
+      }
   }
-  if (w.strike && w.flash > 0) {
-    // Marca quemada donde cayó.
-    const [sx, sy] = toScreen(cam, w.strike.x, w.strike.y, 0);
-    ctx.fillStyle = 'rgba(20,10,0,0.6)';
-    ctx.fillRect(Math.round(sx - 6), Math.round(sy - 1), 12, 3);
+  if (w.strike && w.flash > 0) lastStrike = { x: w.strike.x, y: w.strike.y, frame: m.frame - (18 - w.flash) };
+  if (lastStrike && m.frame - lastStrike.frame < 150 && m.frame >= lastStrike.frame) {
+    // Marca quemada que dura unos segundos, con humito y chispas que se apagan.
+    const age = m.frame - lastStrike.frame;
+    const [sx, sy] = toScreen(cam, lastStrike.x, lastStrike.y, 0);
+    ctx.fillStyle = 'rgba(16,8,0,0.65)';
+    ctx.beginPath();
+    ctx.ellipse(Math.round(sx), Math.round(sy), 9, 3.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    for (let i = 0; i < 4; i++) {
+      const t = ((age + i * 9) % 36) / 36;
+      px(ctx, '#787878', sx - 4 + i * 3 + Math.sin(age / 6 + i) * 2, sy - 2 - t * 14, 2, 1);
+    }
+    if (age < 60 && (age >> 1) & 1) px(ctx, '#f8f800', sx + (h01(age) - 0.5) * 14, sy - h01(age, 3) * 3, 1, 1);
   }
   const tw = w.twister;
   if (tw) {
@@ -183,6 +199,7 @@ export function drawTwister(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
   }
 }
 
+let lastStrike: { x: number; y: number; frame: number } | null = null;
 let fog: HTMLCanvasElement | null = null;
 function fogCanvas(): HTMLCanvasElement {
   if (fog) return fog;
@@ -255,32 +272,95 @@ export function drawSkyWeather(ctx: CanvasRenderingContext2D, m: Match, cam: Cam
   }
 
   if (w.rain > 0) {
-    ctx.fillStyle = 'rgba(16,24,56,0.16)';
+    // Cielo cargado: más oscuro en la tormenta.
+    ctx.fillStyle = has('tormenta') ? 'rgba(8,10,40,0.32)' : 'rgba(16,24,56,0.24)';
     ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-    const slant = Math.max(-3, Math.min(3, wind * 150 - 1));
-    ctx.fillStyle = 'rgba(176,200,240,0.75)';
-    for (let i = 0; i < 80; i++) {
-      const x = mod(h01(i) * (VIEW_W + 40) + f * slant * 0.6 - cam.x, VIEW_W + 40) - 20;
-      const y = mod(h01(i, 1) * VIEW_H + f * 7, VIEW_H + 10) - 5;
-      ctx.fillRect(Math.round(x), Math.round(y), 1, 3);
-      ctx.fillRect(Math.round(x + slant * 0.5), Math.round(y + 3), 1, 2);
+    const slant = Math.max(-4, Math.min(4, wind * 200 - 1.2));
+    // Capa de atrás: gotas finitas y lentas.
+    ctx.fillStyle = 'rgba(150,176,224,0.55)';
+    for (let i = 0; i < 70; i++) {
+      const x = mod(h01(i, 4) * (VIEW_W + 40) + f * slant * 0.4 - cam.x * 0.6, VIEW_W + 40) - 20;
+      const y = mod(h01(i, 5) * VIEW_H + f * 5, VIEW_H + 8) - 4;
+      ctx.fillRect(Math.round(x), Math.round(y), 1, 2);
     }
-    // Salpicaduras en el piso.
-    for (let i = 0; i < 14; i++) {
-      const x = h01(i, f >> 2) * VIEW_W;
-      const y = 30 + h01(i + 50, f >> 2) * (VIEW_H - 30);
-      ctx.fillRect(Math.round(x - 1), Math.round(y), 1, 1);
-      ctx.fillRect(Math.round(x + 1), Math.round(y), 1, 1);
-      ctx.fillRect(Math.round(x), Math.round(y + 1), 1, 1);
+    // Capa de adelante: chorros largos y brillantes, inclinados por el viento.
+    for (let i = 0; i < 55; i++) {
+      const x = mod(h01(i) * (VIEW_W + 40) + f * slant - cam.x, VIEW_W + 40) - 20;
+      const y = mod(h01(i, 1) * VIEW_H + f * 9, VIEW_H + 16) - 8;
+      line(ctx, x, y, x + slant * 1.4, y + 7, i % 3 ? '#b8d0f8' : '#e8f0ff', 1);
+    }
+    // Salpicaduras: un puntito que se abre en anillo.
+    for (let i = 0; i < 26; i++) {
+      const cyc = 12;
+      const stage = (f + i * 5) % cyc;
+      const k = Math.floor((f + i * 5) / cyc);
+      const x = h01(i, k) * VIEW_W;
+      const y = 24 + h01(i + 50, k) * (VIEW_H - 24);
+      ctx.fillStyle = '#d0e4f8';
+      if (stage < 3) ctx.fillRect(Math.round(x), Math.round(y - 2 + stage), 1, 2);
+      else if (stage < 7) {
+        ctx.fillRect(Math.round(x - 2), Math.round(y), 1, 1);
+        ctx.fillRect(Math.round(x + 2), Math.round(y), 1, 1);
+        ctx.fillRect(Math.round(x - 1), Math.round(y - 1), 1, 1);
+        ctx.fillRect(Math.round(x + 1), Math.round(y - 1), 1, 1);
+      } else if (stage < 10) {
+        ctx.globalAlpha = 0.6;
+        ctx.fillRect(Math.round(x - 3), Math.round(y), 2, 1);
+        ctx.fillRect(Math.round(x + 2), Math.round(y), 2, 1);
+        ctx.globalAlpha = 1;
+      }
+    }
+    // Cortinas de agua: cada tanto una franja de lluvia más fuerte cruza la pantalla.
+    const sheet = mod(f * 1.6, VIEW_W * 3) - VIEW_W;
+    if (sheet > -60 && sheet < VIEW_W) {
+      ctx.fillStyle = 'rgba(200,220,255,0.10)';
+      ctx.beginPath();
+      ctx.moveTo(sheet, 0);
+      ctx.lineTo(sheet + 50, 0);
+      ctx.lineTo(sheet + 50 + slant * 25, VIEW_H);
+      ctx.lineTo(sheet + slant * 25, VIEW_H);
+      ctx.fill();
     }
   }
 
   if (has('hojas') || has('polvo') || has('viento') || has('remolino')) {
-    const dir = Math.abs(wind) < 0.002 ? 1 : Math.sign(wind);
+    const dir0 = Math.abs(wind) < 0.002 ? 1 : Math.sign(wind);
+    const str0 = Math.min(2.5, Math.abs(wind) / Math.max(0.001, st.wind));
+    // Corrientes de aire: rayas largas que cruzan la pantalla; con la ráfaga, muchas más y más rápidas.
+    const streaks = (w.gust > 0 ? 22 : 9) + Math.round(str0 * 4);
+    for (let i = 0; i < streaks; i++) {
+      const sp = (3 + h01(i, 11) * 3) * (0.6 + str0) * dir0;
+      const len = 10 + Math.floor(h01(i, 12) * 18);
+      const x = mod(h01(i, 13) * (VIEW_W + 80) + f * sp - cam.x * 0.8, VIEW_W + 80) - 40;
+      const y = mod(h01(i, 14) * VIEW_H + Math.sin(f / 20 + i) * 3, VIEW_H);
+      // Raya blanca con sombra abajo, para que se vea en pasto y en tierra clara.
+      ctx.globalAlpha = 0.45;
+      px(ctx, '#402810', x, y + 1, len, 1);
+      ctx.globalAlpha = w.gust > 0 ? 0.95 : 0.75;
+      px(ctx, '#ffffff', x, y, len, 1);
+      // En la ráfaga la punta se enrula, como un remolino de aire.
+      if (w.gust > 0 && i % 3 === 0) {
+        const ex = dir0 > 0 ? x + len : x;
+        px(ctx, '#ffffff', ex, y - 1, 1, 1);
+        px(ctx, '#ffffff', ex - dir0, y - 2, 1, 1);
+        px(ctx, '#ffffff', ex - dir0 * 2, y - 1, 1, 1);
+      }
+      ctx.globalAlpha = 1;
+    }
+    // Pasto cortado o tierra que vuela bajito, pegado al piso.
+    const grass = !DIRT.includes(st.terrain);
+    for (let i = 0; i < 14; i++) {
+      const sp = (1.5 + h01(i, 21) * 2) * (0.5 + str0) * dir0;
+      const x = mod(h01(i, 22) * (VIEW_W + 20) + f * sp - cam.x, VIEW_W + 20) - 10;
+      const y = 30 + mod(h01(i, 23) * (VIEW_H - 30) + Math.sin(f / 7 + i) * 4, VIEW_H - 30);
+      px(ctx, grass ? (i & 1 ? '#78c048' : '#a8d870') : '#e8c890', x, y, 2, 1);
+    }
+    const dir = dir0;
+
     const strength = Math.min(2.5, Math.abs(wind) / Math.max(0.001, st.wind));
     const gust = w.gust > 0;
     const leaves = has('hojas') || has('remolino');
-    const n = leaves ? 22 : has('polvo') ? 28 : 8;
+    const n = (leaves ? 44 : has('polvo') ? 40 : 0) + (gust && leaves ? 20 : 0);
     for (let i = 0; i < n; i++) {
       const speed = (0.5 + h01(i, 3) * 1.2) * (0.4 + strength) * dir;
       const x = mod(h01(i) * (VIEW_W + 40) + f * speed - cam.x * 0.7, VIEW_W + 40) - 20;
@@ -291,16 +371,12 @@ export function drawSkyWeather(ctx: CanvasRenderingContext2D, m: Match, cam: Cam
         px(ctx, '#f8ecd0', x, y, 2 + (i % 3), 1);
         px(ctx, '#f8ecd0', x + 1, y - 1, 1 + (i % 2), 1);
         ctx.globalAlpha = 1;
-      } else {
-        // Viento sin hojas: rayitas blancas de aire.
-        ctx.globalAlpha = 0.45;
-        px(ctx, '#f8f8f8', x, y, 6, 1);
-        ctx.globalAlpha = 1;
       }
     }
     // Ráfaga: hojas grandes pasan cerca de la cámara y tapan un poco la vista.
-    if (gust && leaves)
-      for (let i = 0; i < 4; i++) {
+    // Hojas grandes cerca de la cámara: siempre alguna, y muchas en la ráfaga.
+    if (leaves)
+      for (let i = 0; i < (gust ? 8 : 2); i++) {
         const x = mod(h01(i, 7) * VIEW_W + f * 4.5 * dir, VIEW_W + 60) - 30;
         const y = mod(h01(i, 8) * VIEW_H + Math.sin(f / 7 + i) * 12, VIEW_H);
         drawLeaf(ctx, x, y, i, ((f >> 2) + i) % 4, true);
@@ -312,21 +388,57 @@ export function drawSkyWeather(ctx: CanvasRenderingContext2D, m: Match, cam: Cam
     }
   }
 
-  // Rayo: zigzag desde arriba y fogonazo blanco.
+  // Relámpagos lejanos: en la tormenta el cielo se ilumina un instante cada tanto.
+  if (has('tormenta') && w.flash === 0 && h01(f >> 2, 77) < 0.012) {
+    ctx.fillStyle = 'rgba(220,224,255,0.18)';
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+  }
+  // Rayo: fogonazo, un instante oscuro, otro fogonazo; el rayo grueso con ramas baja hasta el piso.
   if (w.flash > 0 && w.strike) {
     const [tx, ty] = toScreen(cam, w.strike.x, w.strike.y, 0);
-    ctx.fillStyle = `rgba(255,255,255,${Math.min(1, w.flash / 16) * 0.55})`;
-    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
-    let x = tx + (h01(w.strike.x | 0) - 0.5) * 40;
-    let y = 0;
-    const segs = 8;
-    for (let s = 1; s <= segs; s++) {
-      const ny = (ty * s) / segs;
-      const nx = s === segs ? tx : tx + (h01(s, w.strike.y | 0) - 0.5) * 24 * (1 - s / segs) + (x - tx) * (1 - s / segs) * 0.3;
-      line(ctx, x, y, nx, ny, '#f8f8a0', 3);
-      line(ctx, x, y, nx, ny, '#ffffff', 1);
-      x = nx;
-      y = ny;
+    const k = 18 - w.flash; // cuadros desde que cayó
+    const bright = k < 3 ? 0.85 : k < 6 ? 0 : k < 9 ? 0.6 : (w.flash / 9) * 0.3;
+    if (k >= 3 && k < 6) {
+      ctx.fillStyle = 'rgba(0,0,20,0.45)';
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    } else {
+      ctx.fillStyle = `rgba(255,255,255,${bright})`;
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+    }
+    if (k < 12) {
+      const seed = (w.strike.x | 0) * 7 + (w.strike.y | 0);
+      const pts: [number, number][] = [[tx + (h01(seed) - 0.5) * 50, -4]];
+      const segs = 9;
+      for (let sg = 1; sg <= segs; sg++) {
+        const t = sg / segs;
+        const jit = (h01(sg, seed) - 0.5) * 22 * (1 - t);
+        pts.push([sg === segs ? tx : pts[0][0] + (tx - pts[0][0]) * t + jit, -4 + (ty + 4) * t]);
+      }
+      // Ramas que salen del rayo.
+      for (let b = 0; b < 3; b++) {
+        const from = pts[2 + b * 2];
+        let bx = from[0];
+        let by = from[1];
+        const dir = h01(b, seed + 3) < 0.5 ? -1 : 1;
+        for (let sg = 0; sg < 3; sg++) {
+          const nx = bx + dir * (4 + h01(sg, b + seed) * 6);
+          const ny = by + 6 + h01(b, sg + seed) * 6;
+          line(ctx, bx, by, nx, ny, '#c8d0ff', 1);
+          bx = nx;
+          by = ny;
+        }
+      }
+      for (let sg = 1; sg < pts.length; sg++) {
+        line(ctx, pts[sg - 1][0], pts[sg - 1][1], pts[sg][0], pts[sg][1], '#8088f8', 5);
+        line(ctx, pts[sg - 1][0], pts[sg - 1][1], pts[sg][0], pts[sg][1], '#f8f8a0', 3);
+        line(ctx, pts[sg - 1][0], pts[sg - 1][1], pts[sg][0], pts[sg][1], '#ffffff', 1);
+      }
+      // Estallido en el piso.
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        const r = 4 + k * 1.6;
+        px(ctx, i & 1 ? '#f8f800' : '#ffffff', tx + Math.cos(a) * r, ty + Math.sin(a) * r * 0.5, 2, 1);
+      }
     }
   }
 
@@ -359,6 +471,7 @@ export function trainT(frame: number): number {
 /** Cuánto tiembla la imagen por el clima (tren, gol en el Tablón). */
 export function weatherShake(m: Match): number {
   const st = STADIUMS[m.env.stadium] ?? STADIUMS.neutral;
+  if (m.env.weather.flash > 8) return m.frame & 1 ? 2 : -2; // trueno: tiembla todo
   if (!(st.weather as string[]).includes('tren')) return 0;
   const shaking = trainT(m.frame) >= 0 || (m.phase === 'goal' && m.phaseTimer < 50);
   return shaking ? (m.frame % 4 < 2 ? 1 : -1) : 0;
@@ -392,5 +505,28 @@ function line(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number,
     const x = x0 + ((x1 - x0) * i) / n;
     const y = y0 + ((y1 - y0) * i) / n;
     ctx.fillRect(Math.round(x - (w >> 1)), Math.round(y), w, 1);
+  }
+}
+
+/** Manga de viento arriba a la izquierda: hacia dónde sopla y qué tan fuerte. */
+export function drawWindSock(ctx: CanvasRenderingContext2D, m: Match): void {
+  const st = STADIUMS[m.env.stadium] ?? STADIUMS.neutral;
+  const has = (id: string) => (st.weather as string[]).includes(id);
+  if (!(has('viento') || has('hojas') || has('polvo') || has('remolino') || has('tormenta'))) return;
+  const wind = m.env.wind;
+  const k = Math.min(1, Math.abs(wind) / Math.max(0.004, st.wind * 1.6));
+  const dir = wind >= 0 ? 1 : -1;
+  const x0 = 10;
+  const y0 = 22;
+  px(ctx, '#000000', x0 - 1, y0 - 3, 2, 14);
+  px(ctx, '#c8c8c8', x0, y0 - 3, 1, 14);
+  // La manga se estira con el viento y flamea.
+  const len = 3 + Math.round(k * 11);
+  for (let i = 0; i < len; i++) {
+    const wave = Math.round(Math.sin(m.frame / 4 + i * 0.8) * (1 - k * 0.5));
+    const droop = Math.round((1 - k) * i * 0.5);
+    const c = Math.floor(i / 3) % 2 ? '#f8f8f8' : '#f83800';
+    px(ctx, '#000000', x0 + dir * (1 + i) - (dir < 0 ? 0 : 0), y0 - 2 + wave + droop, 1, 5);
+    px(ctx, c, x0 + dir * (1 + i), y0 - 1 + wave + droop, 1, 3);
   }
 }

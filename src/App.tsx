@@ -96,6 +96,8 @@ export function App() {
           continue;
         }
         if (m.phase === 'end' && DEMO && m.phaseTimer > 300) m = demoMatch();
+        // Solo en el modo demo: deja ver el partido desde la consola (para revisar efectos).
+        if (DEMO) (window as unknown as { __match?: Match }).__match = m;
         if (m.phase === 'end') {
           if (btn.a && !prevA && m.phaseTimer > 60) {
             menu = newMenu(); // volver a elegir

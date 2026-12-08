@@ -9,7 +9,7 @@ import { type Camera, SCREEN_H, VIEW_H, VIEW_W, scaleAt, toScreen } from './proj
 import { hasOwnPose, laminaCanvas, laminaFace, laminaFor, POSES_WITH_BALL } from './lamina';
 import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, HEAD_Y, head, playerSprite, poseFor, cryFor } from './sprites';
 import { PLAY_SPECIALS, STADIUMS, type Stadium } from '../engine/specials';
-import { ballSquashed, drawBallAura, drawBallFx, drawBallTrail, drawGroundWeather, drawSkyWeather, drawTwister, noteEvents, weatherShake } from './weather';
+import { ballSquashed, drawBallAura, drawBallFx, drawBallTrail, drawGroundWeather, drawSkyWeather, drawTwister, drawWindSock, noteEvents, weatherShake } from './weather';
 
 type Img = HTMLCanvasElement;
 
@@ -250,18 +250,20 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
           ctx.fillRect(cx + 1, cy + 1, 2, 2);
         }
         if (p.state === 'electro') {
-          // Electrocutado: se ve el "esqueleto" parpadeando y rayitos alrededor.
-          if ((m.frame >> 2) & 1) {
-            ctx.save();
-            ctx.globalCompositeOperation = 'lighter';
-            ctx.drawImage(img, Math.round(sx - img.width / 2), Math.round(top));
-            ctx.restore();
-          }
-          for (let k = 0; k < 4; k++) {
-            const a = ((m.frame >> 1) * 1.7 + k * 1.6) % (Math.PI * 2);
-            const r = img.width / 2 + 1;
-            ctx.fillStyle = k & 1 ? '#f8f800' : '#f8f8f8';
-            ctx.fillRect(Math.round(sx + Math.cos(a) * r), Math.round(top + img.height / 2 + Math.sin(a) * img.height * 0.4), 1, 3);
+          // Electrocutado, como en Goal 3: parpadea entre su dibujo y sus colores "rayos X"
+          // (lo oscuro se vuelve blanco y lo claro oscuro), tiembla y lo rodean rayitos.
+          const jit = (m.frame >> 1) & 1 ? 1 : -1;
+          if ((m.frame >> 2) % 2 === 0) ctx.drawImage(xray(img), Math.round(sx - img.width / 2 + jit), Math.round(top));
+          for (let k = 0; k < 5; k++) {
+            const a = ((m.frame >> 1) * 1.9 + k * 1.26) % (Math.PI * 2);
+            const r = img.width / 2 + 2;
+            const cx = sx + Math.cos(a) * r;
+            const cy = top + img.height / 2 + Math.sin(a) * img.height * 0.45;
+            ctx.fillStyle = k & 1 ? '#f8f800' : '#ffffff';
+            // Rayito en zigzag de tres tramos.
+            ctx.fillRect(Math.round(cx), Math.round(cy), 1, 2);
+            ctx.fillRect(Math.round(cx + 1), Math.round(cy + 2), 1, 2);
+            ctx.fillRect(Math.round(cx), Math.round(cy + 4), 1, 2);
           }
         }
         // Lágrimas por código solo mientras el llanto no esté dibujado (el dibujo trae las suyas).
@@ -327,6 +329,7 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
   for (const it of items) it.draw();
   drawBallFx(ctx, m, camI);
   drawSkyWeather(ctx, m, camI);
+  drawWindSock(ctx, m);
   ctx.restore();
 
   drawBanner(ctx, m);
@@ -392,6 +395,30 @@ function drawTears(ctx: CanvasRenderingContext2D, m: Match, p: Player, sx: numbe
     ctx.fillRect(Math.round(px + 2 + sp), Math.round(floor - sp), 1, 1);
     ctx.fillRect(Math.round(px - 1), Math.round(floor), 3, 1);
   }
+}
+
+const xrayCache = new WeakMap<Img, Img>();
+/** Versión "rayos X" de un dibujo: lo oscuro (contorno, pelo) blanco brillante, lo claro azul muy oscuro. */
+function xray(img: Img): Img {
+  let c = xrayCache.get(img);
+  if (c) return c;
+  c = document.createElement('canvas');
+  c.width = img.width;
+  c.height = img.height;
+  const g = c.getContext('2d')!;
+  g.drawImage(img, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height);
+  for (let i = 0; i < d.data.length; i += 4) {
+    if (!d.data[i + 3]) continue;
+    const l = 0.3 * d.data[i] + 0.59 * d.data[i + 1] + 0.11 * d.data[i + 2];
+    const [r, gg, b] = l < 70 ? [248, 248, 248] : l < 150 ? [248, 216, 0] : [16, 16, 64];
+    d.data[i] = r;
+    d.data[i + 1] = gg;
+    d.data[i + 2] = b;
+  }
+  g.putImageData(d, 0, 0);
+  xrayCache.set(img, c);
+  return c;
 }
 
 function drawHud(ctx: CanvasRenderingContext2D, m: Match): void {

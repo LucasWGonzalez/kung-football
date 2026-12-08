@@ -1,10 +1,21 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.9.8 (dos llantos animados)** · Actualizado: 8 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.9.9 (clima más fuerte y electrocutado tipo rayos X)** · Actualizado: 8 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.9.9
+
+- Lucas: lluvia, viento y rayos "medio flojos"; el trueno tiene que electrocutar a los jugadores, con la misma imagen para el rayo y la pelota electrificada.
+- **Rayo**: la sombra de la nube crece y parpadea, y al final saltan chispitas del piso; cae un rayo grueso con ramas, con fogonazo, un instante oscuro y otro fogonazo; la imagen tiembla; queda una marca quemada con humo unos segundos. En la tormenta el cielo está más oscuro y hay relámpagos lejanos.
+- **El rayo electrocuta de verdad**: apunta a un jugador cerca de la pelota (la sombra avisa ~1 s antes para escapar), radio más grande y rayos más seguidos. Medido: 10 rayos y 7 electrocutados en un partido IA contra IA en El Gigantito.
+- **Electrocutado como en Goal 3**: parpadea entre su dibujo y una versión "rayos X" (contorno blanco, cuerpo oscuro, detalles amarillos), tiembla y lo rodean rayitos en zigzag. Es el mismo para el rayo y para la pelota electrificada, que ahora también electrocuta al que le pega, no solo al que la agarra. Dura un poco más (1 s).
+- **Lluvia**: dos capas (gotas finitas atrás, chorros largos adelante, inclinados por el viento), salpicaduras que se abren en anillo, cortinas de agua que cruzan la pantalla y cielo más oscuro.
+- **Viento**: corrientes de aire (rayas blancas largas con sombra, que se enrulan en la ráfaga), pasto o tierra volando bajito, más hojas y hojas grandes cerca de la cámara. Manga de viento arriba a la izquierda que muestra hacia dónde sopla y qué tan fuerte.
+- En el modo demo el partido queda en `window.__match` para revisar efectos desde la consola.
+- Revisión: [clima-v2.png](clima-v2.png) y [electrocutado.gif](electrocutado.gif).
 
 ## Qué cambió en 0.9.8
 
