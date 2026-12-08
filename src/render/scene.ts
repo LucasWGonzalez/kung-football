@@ -7,7 +7,7 @@ import { boldWidth, drawBold, drawText, textWidth } from './font';
 import { HAIRS, HUD_BG, HUD_LINE, KITS, SKINS } from './palette';
 import { type Camera, SCREEN_H, VIEW_H, VIEW_W, scaleAt, toScreen } from './project';
 import { hasOwnPose, laminaCanvas, laminaFace, laminaFor, POSES_WITH_BALL } from './lamina';
-import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, HEAD_Y, head, playerSprite, poseFor } from './sprites';
+import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, HEAD_Y, head, playerSprite, poseFor, cryFor } from './sprites';
 import { PLAY_SPECIALS, STADIUMS, type Stadium } from '../engine/specials';
 import { ballSquashed, drawBallAura, drawBallFx, drawBallTrail, drawGroundWeather, drawSkyWeather, drawTwister, noteEvents, weatherShake } from './weather';
 
@@ -225,16 +225,14 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
     if (sx < -40 || sx > VIEW_W + 40 || sy < -10 || sy > VIEW_H + 50) continue;
     shadow(ctx, sx, sy, 12);
     const moving = Math.abs(p.vx) + Math.abs(p.vy) > 0.05;
-    // En el llanto, el tiempo cuenta desde el gol (cada uno se tira al piso en un momento distinto).
-    const t = p.state === 'sad' && m.phase === 'goal' ? m.phaseTimer - (p.id % 5) * 12 : m.frame + p.id * 3;
-    const pose = poseFor(p.state, moving, t, p.running, p.vz);
+    const pose = p.state === 'sad' ? cryFor(p.id, m.frame) : poseFor(p.state, moving, m.frame + p.id * 3, p.running, p.vz);
     const spin = p.state === 'dizzy' && Math.floor(m.frame / 6) % 2 === 1;
     const flip = spin ? p.fx > 0 : p.fx < 0;
     items.push({
       y: p.y,
       draw: () => {
         const img = spriteFor(m, p, pose, flip);
-        const sob = p.state === 'sad' && ((m.frame + p.id * 5) >> 3) % 3 === 0 ? 1 : 0; // sollozo
+        const sob = 0;
         const top = sy - p.z - img.height + sob;
         ctx.drawImage(img, Math.round(sx - img.width / 2), Math.round(top));
         if (p.captain && m.teams[p.team].human) drawText(ctx, '1', Math.round(sx - 2), Math.round(top + HEAD_Y - 9), '#f8f8f8', 1, '#000000');

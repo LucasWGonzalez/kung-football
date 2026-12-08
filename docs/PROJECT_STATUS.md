@@ -1,10 +1,18 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.9.7 (llanto dibujado por Lucas)** · Actualizado: 8 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.9.8 (dos llantos animados)** · Actualizado: 8 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.9.8
+
+- Lucas: "son dos distintos... en Goal 3 eran dos sprites distintos" y pidió un movimiento chico de píxeles, las lágrimas y el signo de admiración animados.
+- Ya no es una secuencia: son **dos llantos distintos**. Cada jugador hace uno (la mitad llora parado a los gritos, la otra mitad de rodillas golpeando el piso) y alterna dos cuadros cada 8 (unas 8 veces por segundo).
+- `tools/llanto_import.py` arma el segundo cuadro de cada dibujo moviendo píxeles: **parado**, la cabeza baja un píxel (sollozo) y las lágrimas que vuelan saltan hacia afuera y abajo; **de rodillas**, la cabeza y la espalda bajan un píxel (golpe), los signos de admiración suben uno y las lágrimas salpican. Las lágrimas pegadas a la cara se mueven con la cabeza.
+- Arreglado: a los arqueros les tomaba el naranja del buzo como color de piel.
+- Revisión: [llanto-dos-animaciones.png](llanto-dos-animaciones.png), [llanto-loop.gif](llanto-loop.gif) y [en el partido](llanto-animado.gif).
 
 ## Qué cambió en 0.9.7
 

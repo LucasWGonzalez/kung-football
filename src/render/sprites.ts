@@ -258,7 +258,7 @@ export const POSE_KEYS = [
   'throwin',
   'hold', 'throw', 'dive', 'gkjump', 'punch',
   'celebrate', 'celebrate2', 'sad',
-  'cryA', 'cryB', // llanto después del gol en contra (dos cuadros que se alternan)
+  'cryA', 'cryA2', 'cryB', 'cryB2', // llanto (Lucas): parado o de rodillas, dos cuadros cada uno
 ] as const;
 export type PoseKey = (typeof POSE_KEYS)[number];
 
@@ -278,9 +278,8 @@ export function poseFor(state: PState, moving: boolean, frame: number, running: 
     case 'dizzy':
       return 'dizzy'; // el render además lo hace girar
     case 'sad':
-      // Llanto (dibujo de Lucas): primero parado llorando a gritos, después de rodillas golpeando
-      // el piso. `frame` acá es el tiempo desde el gol (lo pasa el render).
-      return frame < 70 ? 'cryA' : 'cryB';
+      // Llanto (dibujo de Lucas). Cuál de los dos hace cada jugador lo elige el render (cryFor).
+      return alt(8) ? 'cryA' : 'cryA2';
     default:
       return (POSE_KEYS as readonly string[]).includes(state) ? (state as PoseKey) : 'stand';
   }
@@ -290,7 +289,7 @@ export function poseFor(state: PState, moving: boolean, frame: number, running: 
 const CODE_POSE: Partial<Record<PoseKey, string>> = {
   walkA: 'runA', walkB: 'runB', jumpUp: 'jump', volley: 'kick', header: 'jump', flip: 'jump', tornadoA: 'kick', tornadoB: 'kick',
   dribble: 'runA', dropkick: 'slide', diveHeader: 'dive', roll: 'down', crouch: 'stand', celebrate2: 'jump', gkjump: 'jump',
-  punch: 'hold', throw: 'kick', throwin: 'hold', cryA: 'sad', cryB: 'sad',
+  punch: 'hold', throw: 'kick', throwin: 'hold', cryA: 'sad', cryA2: 'sad', cryB: 'sad', cryB2: 'sad',
 };
 export const codePose = (k: PoseKey): string => CODE_POSE[k] ?? k;
 
@@ -380,4 +379,14 @@ export function formSprite(form: string, phase: number): Grid {
   }
   outline(g);
   return g;
+}
+
+/**
+ * Llanto después del gol en contra: como en Goal 3 son dos dibujos distintos. Algunos jugadores
+ * lloran parados a los gritos y otros de rodillas golpeando el piso; cada uno alterna sus dos cuadros.
+ */
+export function cryFor(playerId: number, frame: number): PoseKey {
+  const kneel = playerId % 2 === 1;
+  const second = Math.floor((frame + playerId * 3) / 8) % 2 === 1;
+  return kneel ? (second ? 'cryB2' : 'cryB') : second ? 'cryA2' : 'cryA';
 }

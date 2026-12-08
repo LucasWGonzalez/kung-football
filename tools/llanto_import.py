@@ -92,7 +92,7 @@ def player_colors(s):
         r, g_, b = (v / 255 for v in rgb(h))
         H, L, S = colorsys.rgb_to_hls(r, g_, b)
         y = k // w
-        if 0.02 < H < 0.12 and L > 0.5 and S > 0.35:
+        if 0.02 < H < 0.14 and L > 0.45 and S > 0.3 and g_ / max(r, 1e-6) > 0.55:  # piel, no el naranja del buzo
             skin[h] += 1
         elif y < 9 and 0.06 < L < 0.72 and not (S < 0.12 and L > 0.55):
             hair[h] += 1  # sin blancos ni grises claros (vinchas, camisetas)
@@ -152,8 +152,66 @@ def paint(g, frame, kit, skin, hair):
     return {'w': W, 'h': H, 'pal': pal, 'px': s}
 
 
+def animate(fr):
+    """Segundo cuadro de cada dibujo: un movimiento chico de píxeles, como en Goal 3.
+
+    Parado: la cabeza baja un píxel (sollozo) y las lágrimas que vuelan saltan hacia afuera y abajo.
+    De rodillas: la cabeza y la espalda bajan un píxel (golpe contra el piso), los signos de
+    admiración suben un píxel y las lágrimas que vuelan salpican hacia los costados.
+    Las lágrimas pegadas a la cara se mueven con la cabeza (si no, quedan agujeros).
+    """
+    L = NAMES.index('lagrima')
+    out = {}
+    for f, g in enumerate(fr):
+        P = 2
+        g = np.pad(g, P)
+        H, W = g.shape
+        solid = (g > 0) & (g != L)
+        flying = np.zeros_like(solid)
+        for y in range(H):
+            xs = np.nonzero(solid[y])[0]
+            for x in np.nonzero(g[y] == L)[0]:
+                if not len(xs) or x < xs.min() or x > xs.max():
+                    flying[y, x] = True
+        body = np.where(flying, 0, g)
+        cx = np.nonzero(solid)[1].mean()
+        b2 = body.copy()
+        if f == 0:
+            head = P + 12  # pelo, cara y boca del dibujo parado
+            b2[1:head + 1] = body[0:head]
+            b2[0] = 0
+            dx, dy = 1, 1
+        else:
+            rows_body = [y for y in range(H) if (body[y] == NAMES.index('camiseta')).any() or (body[y] == NAMES.index('pelo')).any()]
+            top = min(y for y in rows_body if y > P + 5)
+            floor = H - P - 3
+            # Los signos son lo que está arriba del cuerpo y a la izquierda de su último píxel blanco;
+            # lo demás de esas filas (puntas del pelo) baja con la cabeza.
+            wx = np.nonzero(body[:top] == NAMES.index('blanco'))[1].max() + 1  # solo los blancos de los signos
+            marks = np.zeros_like(body)
+            marks[:top, :wx + 1] = body[:top, :wx + 1]
+            rest = body.copy()
+            rest[:top, :wx + 1] = 0
+            b2 = np.zeros_like(body)
+            b2[:top - 1] = marks[1:top]  # signos un píxel más arriba
+            b2[1:floor + 1] = np.where(rest[0:floor] > 0, rest[0:floor], b2[1:floor + 1])  # cabeza y espalda bajan (golpe)
+            b2[floor + 1:] = body[floor + 1:]
+            dx, dy = 1, 0
+        t2 = np.zeros_like(g)
+        for y, x in zip(*np.nonzero(flying)):
+            nx = x + (dx if x > cx else -dx)
+            ny = min(H - 1, y + dy)
+            if 0 <= nx < W and b2[ny, nx] == 0:
+                t2[ny, nx] = L
+        base = 'cryA' if f == 0 else 'cryB'
+        out[base] = g
+        out[base + '2'] = np.where(t2 > 0, t2, b2)
+    return out
+
+
 v09 = json.load(open(V09))
 fr = frames()
+ANIM = animate(fr)
 out = {}
 for key, s in v09.items():
     team, pos = key.split(':')
@@ -161,7 +219,7 @@ for key, s in v09.items():
         continue
     skin, hair = player_colors(s)
     kit = GK if pos == 'ARQ' else KITS[team]
-    for f, name in ((0, 'cryA'), (1, 'cryB')):
-        out[f'{team}:{pos}:{name}'] = paint(fr[f], f, kit, skin, hair)
+    for name, g in ANIM.items():
+        out[f'{team}:{pos}:{name}'] = paint(g, 0 if name.startswith('cryA') else 1, kit, skin, hair)
 json.dump(out, open(OUT, 'w'))
 print('poses de llanto', len(out), 'tamaños', [g.shape for g in fr])

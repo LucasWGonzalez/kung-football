@@ -48,7 +48,7 @@ export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, team
   void gk;
   void teamId;
   // Llanto sin dibujar todavía: usa la pose de triste.
-  const own = key ? LAMINA_POSES[`${key}:${pose}`] ?? (pose === 'cryA' || pose === 'cryB' ? LAMINA_POSES[`${key}:sad`] : undefined) : undefined;
+  const own = key ? LAMINA_POSES[`${key}:${pose}`] ?? (pose.startsWith('cry') ? LAMINA_POSES[`${key}:sad`] : undefined) : undefined;
   const src = own ?? s;
   const fb = own ? {} : FALLBACK[pose] ?? {};
   const turn = ((fb.turn ?? 0) + spin) % 4;
