@@ -60,7 +60,15 @@ describe('rostros de los 90 futbolistas', () => {
     expect(FACE_PATCHES['central:DEF'].length).toBeGreaterThan(15);
     expect(faceSprite('central:DEF')?.px).not.toEqual(LAMINA['central:DEF'].px);
   });
-  it('mantiene señaladas como pendientes las 56 caras sin cotejo fotográfico', () => {
-    expect(faceInventory().photoChecked).toBe(34);
+  it('documenta los 14 nuevos cotejos históricos sin alterar cuerpos', () => {
+    const batch = ['ribera:DEF', 'ribera:VOL', 'velez:ARQ', 'velez:DEL', 'argentinos:DEL', 'ferro:ENG', 'central:VOL', 'estudiantes:VOL', 'gimnasia:ENG', 'talleres:VOL', 'lanus:VOL', 'lanus:ENG', 'lanus:DEL', 'sanlorenzo:VOL'];
+    for (const key of batch) {
+      expect(FACE_IDENTITIES[key].review).toBe('photo-checked');
+      expect(FACE_IDENTITIES[key].source).toBeTruthy();
+      expect(FACE_PATCHES[key]).toBeUndefined();
+    }
+  });
+  it('mantiene señaladas como pendientes las 42 caras sin cotejo fotográfico', () => {
+    expect(faceInventory().photoChecked).toBe(48);
   });
 });
