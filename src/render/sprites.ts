@@ -278,7 +278,9 @@ export function poseFor(state: PState, moving: boolean, frame: number, running: 
     case 'dizzy':
       return 'dizzy'; // el render además lo hace girar
     case 'sad':
-      return alt(10) ? 'cryA' : 'cryB'; // llanto: si no está dibujado, se ve la pose de triste
+      // Llanto (dibujo de Lucas): primero parado llorando a gritos, después de rodillas golpeando
+      // el piso. `frame` acá es el tiempo desde el gol (lo pasa el render).
+      return frame < 70 ? 'cryA' : 'cryB';
     default:
       return (POSE_KEYS as readonly string[]).includes(state) ? (state as PoseKey) : 'stand';
   }

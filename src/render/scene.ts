@@ -225,7 +225,9 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
     if (sx < -40 || sx > VIEW_W + 40 || sy < -10 || sy > VIEW_H + 50) continue;
     shadow(ctx, sx, sy, 12);
     const moving = Math.abs(p.vx) + Math.abs(p.vy) > 0.05;
-    const pose = poseFor(p.state, moving, m.frame + p.id * 3, p.running, p.vz);
+    // En el llanto, el tiempo cuenta desde el gol (cada uno se tira al piso en un momento distinto).
+    const t = p.state === 'sad' && m.phase === 'goal' ? m.phaseTimer - (p.id % 5) * 12 : m.frame + p.id * 3;
+    const pose = poseFor(p.state, moving, t, p.running, p.vz);
     const spin = p.state === 'dizzy' && Math.floor(m.frame / 6) % 2 === 1;
     const flip = spin ? p.fx > 0 : p.fx < 0;
     items.push({
