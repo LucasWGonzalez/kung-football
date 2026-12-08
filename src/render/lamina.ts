@@ -47,7 +47,8 @@ const FALLBACK: Partial<Record<PoseKey, { turn?: number; mirror?: boolean; bob?:
 export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, teamId = '', gk = false, key = '', spin = 0): Img {
   void gk;
   void teamId;
-  const own = key ? LAMINA_POSES[`${key}:${pose}`] : undefined;
+  // Llanto sin dibujar todavía: usa la pose de triste.
+  const own = key ? LAMINA_POSES[`${key}:${pose}`] ?? (pose === 'cryA' || pose === 'cryB' ? LAMINA_POSES[`${key}:sad`] : undefined) : undefined;
   const src = own ?? s;
   const fb = own ? {} : FALLBACK[pose] ?? {};
   const turn = ((fb.turn ?? 0) + spin) % 4;

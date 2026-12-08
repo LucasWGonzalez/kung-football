@@ -258,6 +258,7 @@ export const POSE_KEYS = [
   'throwin',
   'hold', 'throw', 'dive', 'gkjump', 'punch',
   'celebrate', 'celebrate2', 'sad',
+  'cryA', 'cryB', // llanto después del gol en contra (dos cuadros que se alternan)
 ] as const;
 export type PoseKey = (typeof POSE_KEYS)[number];
 
@@ -276,6 +277,8 @@ export function poseFor(state: PState, moving: boolean, frame: number, running: 
       return alt(4) ? 'tornadoA' : 'tornadoB';
     case 'dizzy':
       return 'dizzy'; // el render además lo hace girar
+    case 'sad':
+      return alt(10) ? 'cryA' : 'cryB'; // llanto: si no está dibujado, se ve la pose de triste
     default:
       return (POSE_KEYS as readonly string[]).includes(state) ? (state as PoseKey) : 'stand';
   }
@@ -285,7 +288,7 @@ export function poseFor(state: PState, moving: boolean, frame: number, running: 
 const CODE_POSE: Partial<Record<PoseKey, string>> = {
   walkA: 'runA', walkB: 'runB', jumpUp: 'jump', volley: 'kick', header: 'jump', flip: 'jump', tornadoA: 'kick', tornadoB: 'kick',
   dribble: 'runA', dropkick: 'slide', diveHeader: 'dive', roll: 'down', crouch: 'stand', celebrate2: 'jump', gkjump: 'jump',
-  punch: 'hold', throw: 'kick', throwin: 'hold',
+  punch: 'hold', throw: 'kick', throwin: 'hold', cryA: 'sad', cryB: 'sad',
 };
 export const codePose = (k: PoseKey): string => CODE_POSE[k] ?? k;
 

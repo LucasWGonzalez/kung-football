@@ -1,10 +1,16 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.9.5 (los que se comen el gol lloran)** · Actualizado: 8 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.9.6 (lugar para la animación de llanto)** · Actualizado: 8 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.9.6
+
+- Lucas: el llanto de la 0.9.5 "es muy malo, tiene que tener una animación particular". Las lágrimas por código sobre la pose de triste no alcanzan: hace falta una animación dibujada.
+- El juego ya está listo para recibirla: dos poses nuevas, **cryA** y **cryB** ("llorar 1" y "llorar 2"), que se alternan cada 10 cuadros mientras el rival festeja. Mientras no estén dibujadas se ve la pose de triste con las lágrimas por código; cuando estén, las lágrimas por código se apagan (el dibujo trae las suyas).
+- Plantilla para dibujarla: [plantilla-llanto.png](plantilla-llanto.png) (24×32 ampliado 8×, mirando a la derecha, con el volante de Boca de referencia). Se carga con `poses_import.py` y se pasa a los 18 equipos con `cuerpos_comunes.py`, como los demás movimientos.
 
 ## Qué cambió en 0.9.5
 

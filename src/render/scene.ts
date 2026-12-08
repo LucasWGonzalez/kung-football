@@ -264,7 +264,8 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
             ctx.fillRect(Math.round(sx + Math.cos(a) * r), Math.round(top + img.height / 2 + Math.sin(a) * img.height * 0.4), 1, 3);
           }
         }
-        if (p.state === 'sad') drawTears(ctx, m, p, sx, top, img.width, sy - p.z, flip);
+        // Lágrimas por código solo mientras el llanto no esté dibujado (el dibujo trae las suyas).
+        if (p.state === 'sad' && !hasOwnPose(m.teams[p.team].id, p.pos, 'cryA')) drawTears(ctx, m, p, sx, top, img.width, sy - p.z, flip);
         if (p.state === 'dizzy') {
           // Estrellitas de mareo.
           const a = (m.frame / 5) % (Math.PI * 2);
