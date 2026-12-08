@@ -5,6 +5,7 @@ import { FIELD } from '../engine/constants';
 import type { Stadium } from '../engine/specials';
 import { terrainAt, type TerrainId } from '../engine/terrain';
 import { puddleAt, type Weather } from '../engine/weather';
+import { TRIBUNA } from './tribuna-data';
 import { type Camera, VIEW_H, VIEW_W, scaleAt } from './project';
 
 type RGB = readonly [number, number, number];
@@ -137,54 +138,45 @@ function onLine(wx: number, wy: number, s: number): number {
 }
 
 /** Tribuna: hinchas de 4×6 en escalones, con los colores del local. */
-// Hincha de 8×10: 'o' contorno, 'h' pelo, 's' piel, 'e' ojo, 'c' camiseta, 'k' cuello/franja.
-const FAN_DOWN = ['  oooo  ', ' ohhhho ', 'ohhhhhho', 'ohsesseo', ' osssso ', ' oossoo ', 'occkkcco', 'occcccco', 'occcccco', 'oooooooo'];
-const FAN_UP = ['so oooo s', 'soohhhhos', 'cohhhhhoc', 'cohsesseoc', 'c osssso c', ' ooosoo ', 'occkkcco', 'occcccco', 'occcccco', 'oooooooo'];
-// Con los brazos arriba: las manos (s) y mangas (c) van por fuera de la cabeza.
-const FAN_UP8 = ['s oooo s', 'sohhhhos', 'chhhhhhc', 'chsesshc', 'cosssso c', ' oossoo ', 'occkkcco', 'occcccco', 'occcccco', 'oooooooo'].map((r) => r.slice(0, 8));
-void FAN_UP;
-const HAIR_COLS: RGB[] = [hex('#181818'), hex('#583010'), hex('#a86818'), hex('#f8d878'), hex('#404040')];
-const FAN_W = 8;
-const FAN_H = 10;
+// Tribuna dibujada por Lucas (tools/tribuna_import.py): se repite a lo ancho, espejada
+// cada vez para que no se note el corte, y la camiseta toma los colores del local.
+const TRIB_W = TRIBUNA.w;
+const TRIB_H = TRIBUNA.h;
+const FAN = 12; // ancho aproximado de un hincha: de a franjas de este ancho saltan
 
-/** Tribuna: filas escalonadas de hinchas con la camiseta del local; saltan y levantan los brazos. */
-function crowd(X: number, Y: number, st: Stadium, frame: number, excite: boolean): RGB {
-  const row = Math.floor((Y + 1024) / FAN_H);
-  const shift = (row & 1) * 4; // filas corridas, como una tribuna
-  const col = Math.floor((X + shift + 4096) / FAN_W);
-  const h = hash(col, row);
-  // Algunos saltan: sube todo el hincha un píxel (en el gol, todos y más seguido).
-  const beat = excite ? (frame >> 3) + (h & 3) : (frame >> 5) + (h & 15);
-  const up = excite ? (beat & 1) === 0 : beat % 16 === 0;
-  const jump = up ? 1 : 0;
-  const yy = Y + 1024 - row * FAN_H + jump;
-  const xx = X + shift + 4096 - col * FAN_W;
-  if (yy >= FAN_H) return DARK; // escalón
-  const grid = up ? FAN_UP8 : FAN_DOWN;
-  const ch = grid[yy]?.[xx] ?? ' ';
-  const [c1, c2] = st.crowd;
-  const shirt = h < 120 ? hex(c1) : h < 200 ? hex(c2) : h < 225 ? hex('#f8f8f8') : hex('#404058');
-  const trim = shirt === hex(c1) ? hex(c2) : hex(c1);
-  switch (ch) {
-    case 'o':
-      return DARK;
-    case 'h':
-      return HAIR_COLS[(h >> 2) % HAIR_COLS.length];
-    case 's':
-      return SKIN[h % 3];
-    case 'e':
-      return DARK;
-    case 'c':
-      return shirt;
-    case 'k':
-      return h % 3 === 0 ? trim : shirt;
-    default:
-      // Entre hinchas: el fondo oscuro de la tribuna con alguna bandera.
-      return (col + row * 3) % 23 === 0 ? (yy < 5 ? hex(c1) : hex(c2)) : BENCH;
-  }
+function shade(c: RGB, k: number): RGB {
+  return [Math.round(c[0] * k), Math.round(c[1] * k), Math.round(c[2] * k)];
 }
 
-const BENCH: RGB = hex('#282838');
+const crowdPal = new Map<string, RGB[]>();
+function crowdColors(st: Stadium): RGB[] {
+  const key = st.crowd.join();
+  let pal = crowdPal.get(key);
+  if (!pal) {
+    const c1 = hex(st.crowd[0]);
+    const c2 = hex(st.crowd[1]);
+    pal = [hex('#20203a'), hex('#100810'), hex('#4e2212'), hex('#f4a860'), hex('#c4703c'), c2, shade(c2, 0.72), c1, shade(c1, 0.55)];
+    crowdPal.set(key, pal);
+  }
+  return pal;
+}
+
+/** Píxel de la tribuna. Y es la fila del mundo; la última fila de gente queda pegada a los carteles. */
+function crowd(X: number, Y: number, st: Stadium, frame: number, excite: boolean, standEnd: number): RGB {
+  let r = Y - (standEnd - TRIB_H);
+  if (r < 0) return DARK;
+  const strip = Math.floor((X + 4096) / FAN);
+  const band = Math.floor(r / FAN);
+  const h = hash(strip, band);
+  // Algunos saltan (en el gol, todos y más seguido): esa franja se dibuja un píxel más arriba.
+  const beat = excite ? (frame >> 3) + (h & 3) : (frame >> 5) + (h & 15);
+  if (excite ? (beat & 1) === 0 : beat % 16 === 0) r = Math.min(TRIB_H - 1, r + 1);
+  let tx = (X + 4096 * TRIB_W) % (2 * TRIB_W);
+  if (tx >= TRIB_W) tx = 2 * TRIB_W - 1 - tx;
+  const role = TRIBUNA.px.charCodeAt(r * TRIB_W + tx) - 48;
+  return crowdColors(st)[role];
+}
+
 
 export const BOARD_W = 128; // ancho de cada cartel (en X de mundo)
 
@@ -224,7 +216,7 @@ export function drawField(buf: Uint8ClampedArray, cam: Camera, st: Stadium, w?: 
       const X = Math.floor(wx);
       let col: RGB;
       if (wy < standEnd) {
-        col = crowd(Math.floor(c + cam.x), Y, st, frame, excite);
+        col = crowd(Math.floor(c + cam.x), Y, st, frame, excite, standEnd);
       } else if (wy < boardEnd) {
         // Carteles de publicidad: uno con el color del local, otro blanco.
         const k = Math.floor((wx + 4096) / BOARD_W);

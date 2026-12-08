@@ -1,10 +1,17 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.9.1 (tribuna con hinchas y caras del panel enteras)** · Actualizado: 7 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.9.2 (tribuna dibujada por Lucas)** · Actualizado: 7 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.9.2
+
+- **La tribuna es la que dibujó Lucas** (`assets-src/tribuna-lucas.png`, hecha con otra IA). Vino como pixel art agrandado (~8,6×9,4 por píxel); `tools/tribuna_import.py` toma el centro de cada bloque y pasa cada píxel a su parte (contorno, pelo, piel, camiseta, sombras), así queda nítida a su tamaño real: 168×79, unos 7 filas de hinchas de 12×12. Se guarda en `src/render/tribuna-data.ts`.
+- En el juego se repite a lo ancho (espejada, para que no se note el corte) y la camiseta toma los colores del local: azul y oro en Boca, blanco y rojo en River, etc. Los hinchas saltan de a grupos y en el gol saltan todos.
+- La cámara sube un poco más arriba del lateral para que se vea más tribuna, como en Goal 3.
+- Reemplaza a los hinchas armados por código de la 0.9.1. Revisión: [tribuna-lucas-en-juego.png](tribuna-lucas-en-juego.png).
 
 ## Qué cambió en 0.9.1
 

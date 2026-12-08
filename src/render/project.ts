@@ -27,6 +27,8 @@ export interface Camera {
 export const CAM_MIN_X = Math.floor(projX(FIELD.goalL - 70, FIELD.bottom + 16));
 export const CAM_MAX_X = Math.ceil(projX(FIELD.goalR + 70, FIELD.bottom + 16)) - VIEW_W;
 export const CAM_MAX_Y = FIELD.bottom + 20 - VIEW_H;
+// La cámara sube por encima del lateral de arriba para mostrar más tribuna (como en Goal 3).
+export const CAM_MIN_Y = -30;
 
 /** La cámara sigue a la pelota en los dos ejes y nunca muestra la cancha completa. */
 export function follow(cam: Camera, b: Ball, snap = false): Camera {
@@ -37,7 +39,7 @@ export function follow(cam: Camera, b: Ball, snap = false): Camera {
   const y = cam.y + (ty - cam.y) * k;
   return {
     x: Math.max(CAM_MIN_X, Math.min(CAM_MAX_X, x)),
-    y: Math.max(0, Math.min(CAM_MAX_Y, y)),
+    y: Math.max(CAM_MIN_Y, Math.min(CAM_MAX_Y, y)),
   };
 }
 
