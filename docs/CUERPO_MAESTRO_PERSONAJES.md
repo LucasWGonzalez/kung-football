@@ -47,3 +47,12 @@ No se incluyen imágenes generadas por IA en este cambio: las láminas recientes
 - La verificación se limita a atributos visibles relevantes en una cabeza 24×32: pelo, entrada, longitud, barba; **no constituye validación fotográfica integral de ojos, nariz y rostro ni de todas las animaciones**.
 - Informe completo y fuentes: https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit
 - Pruebas locales y build pendientes; conexión GitHub no permite ejecutar comandos del repositorio en esta sesión.
+
+## Cuarta pasada histórica — 8 diciembre 2026
+
+- **34/90** fotografías de época cotejadas (13 nuevas respecto de la tercera pasada).
+- **8 cabezas retocadas** acumuladas: Bassedas, Bianchi, Spontón, Garrafa Sánchez, Erviti, Heinze, Calderón y **Edgardo Bauza**.
+- Bauza: se añadieron **22 píxeles de rulos** sobre el pelo, manteniendo mandíbula, boca y cuerpo maestro.
+- **56/90 pendientes** de cotejo individual. Fotos revisadas ≠ retratos aprobados: Pavoni y Carrascosa requieren revisar el bigote y otros rostros todavía pueden necesitar retoques de detalle.
+- Fuentes fotográficas y fichas en Google Drive: https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit
+- Antes de integrar, regenerar las poses `LAMINA_POSES` y ejecutar build/tests/QA visual.
