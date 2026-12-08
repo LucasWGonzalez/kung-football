@@ -74,7 +74,16 @@ describe('rostros de los 90 futbolistas', () => {
       expect(FACE_IDENTITIES[key].source).toBeTruthy();
     }
   });
-  it('mantiene señaladas como pendientes las 37 caras sin cotejo fotográfico', () => {
-    expect(faceInventory().photoChecked).toBe(53);
+  it('preserva la geometría y el cuerpo al dibujar la vincha de Sessa', () => {
+    expect(FACE_IDENTITIES['gimnasia:ARQ'].review).toBe('photo-checked');
+    expect(FACE_PATCHES['gimnasia:ARQ'].length).toBe(11);
+    expect(faceSprite('gimnasia:ARQ')?.px).not.toBe(LAMINA['gimnasia:ARQ'].px);
+  });
+  it('mantiene los cinco casos sin documentación visual adecuada pendientes', () => {
+    for (const key of ['gimnasia:VOL', 'newells:ARQ', 'ferro:ARQ', 'ferro:DEL', 'platense:ENG'])
+      expect(FACE_IDENTITIES[key].review).toBe('reference-pending');
+  });
+  it('mantiene señaladas como pendientes las 5 caras sin cotejo fotográfico', () => {
+    expect(faceInventory().photoChecked).toBe(85);
   });
 });
