@@ -277,6 +277,10 @@ export function poseFor(state: PState, moving: boolean, frame: number, running: 
       return alt(4) ? 'tornadoA' : 'tornadoB';
     case 'dizzy':
       return 'dizzy'; // el render además lo hace girar
+    case 'electro':
+      // Como en Goal 3, el electrocutado usa el mismo dibujo que el golpeado; el render
+      // lo hace parpadear con su versión "rayos X" (o con el cuadro 'hitX' cuando esté dibujado).
+      return 'fall';
     case 'sad':
       // Llanto (dibujo de Lucas). Cuál de los dos hace cada jugador lo elige el render (cryFor).
       return alt(8) ? 'cryA' : 'cryA2';

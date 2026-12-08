@@ -1,10 +1,15 @@
 # Kung Football 8 bits — Estado del proyecto
 
-Rama: `feat/8bit-v1` · Versión: **0.9.9 (clima más fuerte y electrocutado tipo rayos X)** · Actualizado: 8 de diciembre de 2026
+Rama: `feat/8bit-v1` · Versión: **0.9.10 (electrocutado con el dibujo de golpeado)** · Actualizado: 8 de diciembre de 2026
 
 "Verificado" significa que hay una prueba automática o una revisión en navegador que lo respalda.
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
+
+## Qué cambió en 0.9.10
+
+- Lucas: el electrocutado "tiene que ser el mismo que cuando se golpean". Ahora el electrocutado usa el dibujo de golpeado (`fall`) con el parpadeo de rayos X encima, como en Goal 3.
+- Plantilla para pedir el dibujo nuevo a la otra IA: [plantilla-golpe-electro.png](plantilla-golpe-electro.png), con las bases de hoy (parado, golpeado y en el piso de Boca) y dos cuadros para dibujar: **golpeado** (colores normales) y el **mismo golpeado en rayos X** (esqueleto). Un solo dibujo sirve para los golpes y para el rayo; cuando llegue se pasa a los 90 jugadores.
 
 ## Qué cambió en 0.9.9
 
