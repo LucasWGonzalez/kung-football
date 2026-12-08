@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LAMINA } from '../../src/render/lamina-data';
-import { faceInventory, faceSprite, FACE_IDENTITIES, FACE_PATCHES } from '../../src/render/rostros';
+import { faceInventory, faceSprite, FACE_IDENTITIES, FACE_PATCHES, historicalAppearance } from '../../src/render/rostros';
 
 describe('rostros de los 90 futbolistas', () => {
   it('registra exactamente cinco personajes por cada uno de los 18 clubes', () => {
@@ -27,6 +27,14 @@ describe('rostros de los 90 futbolistas', () => {
     expect(FACE_IDENTITIES['velez:VOL'].review).toBe('photo-checked');
     expect(FACE_PATCHES['velez:VOL'].length).toBeGreaterThan(20);
     expect(faceSprite('velez:VOL')?.px).not.toBe(LAMINA['velez:VOL'].px);
+  });
+  it('cubre los 90 rostros con una orientación histórica de época', () => {
+    for (const key of Object.keys(FACE_IDENTITIES)) {
+      const description = historicalAppearance(key);
+      expect(description, `Sin ficha de apariencia: ${key}`).toBeTruthy();
+      expect(description!.length).toBeGreaterThan(24);
+    }
+    expect(historicalAppearance('velez:VOL')).toContain('NO calvo');
   });
   it('no presenta como corroboradas las otras caras sin fuente fotográfica', () => {
     expect(faceInventory().photoChecked).toBe(1);
