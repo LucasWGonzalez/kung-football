@@ -30,3 +30,11 @@ Referencia aprobada: lámina de Lucas v0.9 y sus sprites de movimiento inspirado
 5. Ejecutar `npm test`, `npm run build` y una prueba visual en navegador/celular antes de integrar cambios en la rama jugable.
 
 No se incluyen imágenes generadas por IA en este cambio: las láminas recientes son **referencias visuales**, no atlas de píxeles comprobados o segmentados para el motor.
+
+## Auditoría histórica (8 diciembre 2026)
+
+- 90 fichas de dirección artística histórica en `src/render/perfiles-historicos.ts`, una por jugador; **no todas son observaciones fotográficas**, distinguir `historical-proposal` de `photo-compared`.
+- 90 identidades conservadas en `src/render/rostros.ts`; la corrección de Bassedas permanece como parche solo de cabeza.
+- Archivo de auditoría visual: `docs/rostros90-auditoria.svg`.
+- Informe y enlaces a las fuentes guardados en el Drive del proyecto: https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit
+- Próximo objetivo: fotos individuales identificadas y fechadas de los 89 pendientes, aprobación artística, regeneración de `LAMINA_POSES`, pruebas unitarias y visuales.
