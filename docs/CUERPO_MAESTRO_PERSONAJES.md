@@ -56,3 +56,9 @@ No se incluyen imágenes generadas por IA en este cambio: las láminas recientes
 - **56/90 pendientes** de cotejo individual. Fotos revisadas ≠ retratos aprobados: Pavoni y Carrascosa requieren revisar el bigote y otros rostros todavía pueden necesitar retoques de detalle.
 - Fuentes fotográficas y fichas en Google Drive: https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit
 - Antes de integrar, regenerar las poses `LAMINA_POSES` y ejecutar build/tests/QA visual.
+
+## Quinta pasada histórica — 8 diciembre 2026
+- **53/90** identidades cotejadas a nivel de peinado y silueta mediante fuentes visuales de etapa como futbolista (19 nuevas respecto de la cuarta tanda).
+- Se mantienen **8** cabezas editadas por parches de píxeles, **45** rostros cotejados sin retoque y **37** todavía sin contraste individual. Esto no constituye aprobación integral de la semejanza ni de las animaciones.
+- Fuentes y observaciones de 19 casos nuevos, más inventario de los 37 pendientes, en Google Drive: https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit
+- La galería `docs/rostros90-auditoria.svg` y las pruebas de estado fueron actualizadas. Faltan QA de ojos, nariz, cejas y barba, atlas animado, build y tests ejecutados.
