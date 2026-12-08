@@ -62,3 +62,11 @@ No se incluyen imágenes generadas por IA en este cambio: las láminas recientes
 - Se mantienen **8** cabezas editadas por parches de píxeles, **45** rostros cotejados sin retoque y **37** todavía sin contraste individual. Esto no constituye aprobación integral de la semejanza ni de las animaciones.
 - Fuentes y observaciones de 19 casos nuevos, más inventario de los 37 pendientes, en Google Drive: https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit
 - La galería `docs/rostros90-auditoria.svg` y las pruebas de estado fueron actualizadas. Faltan QA de ojos, nariz, cejas y barba, atlas animado, build y tests ejecutados.
+
+## Sexta pasada de auditoría histórica — 8 diciembre 2026
+- De los 56 que estaban pendientes, se añadieron **51 cotejos de rasgos dominantes** con referencias visuales de la época de jugador.
+- Estado acumulado: **85/90** fichas con referencia fotográfica, **9** cabezas retocadas píxel a píxel, **5** sin contraste individual suficiente. La única cabeza retocada en la sexta tanda es **Sessa**, con vincha incorporada.
+- Los 5 pendientes: Pedro Troglio, Norberto Scoponi, Carlos Barisio, Miguel Ángel Juárez y Nicolás Mainero. No declararlos verificados hasta poder identificar fotografías adecuadas.
+- El registro fotográfico no garantiza semejanza total: aún faltan cotejos finos de barba, ojos, nariz y expresiones, y propagación a `LAMINA_POSES`.
+- Informe y todas las fuentes: https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit
+- Rama de revisión, sin merge ni pruebas de build/juego ejecutadas.
