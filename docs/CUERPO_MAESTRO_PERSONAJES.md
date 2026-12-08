@@ -38,3 +38,12 @@ No se incluyen imágenes generadas por IA en este cambio: las láminas recientes
 - Archivo de auditoría visual: `docs/rostros90-auditoria.svg`.
 - Informe y enlaces a las fuentes guardados en el Drive del proyecto: https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit
 - Próximo objetivo: fotos individuales identificadas y fechadas de los 89 pendientes, aprobación artística, regeneración de `LAMINA_POSES`, pruebas unitarias y visuales.
+
+## Tercera pasada de fotos y comparación individual (8 diciembre 2026)
+- Inventario: **90/90** jugadores asociados a sus sprites y fichas históricas.
+- **21/90** cabezas cotejadas contra fotografías identificadas: **7 retocadas** exclusivamente en la cabeza y **14 conformes** sin modificar sus píxeles. **69/90** sin prueba fotográfica individual suficiente.
+- Casos corregidos: Bassedas, Spontón, Garrafa Sánchez, Bianchi, Erviti, Heinze y Calderón.
+- La hoja `docs/rostros90-auditoria.svg` distingue en amarillo (foto + cambio), verde (foto + conforme) y celeste (sin cotejo).
+- La verificación se limita a atributos visibles relevantes en una cabeza 24×32: pelo, entrada, longitud, barba; **no constituye validación fotográfica integral de ojos, nariz y rostro ni de todas las animaciones**.
+- Informe completo y fuentes: https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit
+- Pruebas locales y build pendientes; conexión GitHub no permite ejecutar comandos del repositorio en esta sesión.
