@@ -1,0 +1,32 @@
+# Kung Football — personaje maestro y consistencia visual
+
+Estado: implementación incremental en la rama `feat/personajes-cuerpo-maestro-v1`.
+Referencia aprobada: lámina de Lucas v0.9 y sus sprites de movimiento inspirados en Goal 3. Mantener gráficos originales de Kung Football, no copiar la ROM.
+
+## Regla visual
+
+- **Un esqueleto corporal por pose**, compartido por los 90 futbolistas. No cambiar torso, brazos, piernas, pies o punto de apoyo para distinguir jugadores.
+- **Identidad por cabeza**, conservando la mandíbula y la boca base: peinado, color de pelo, cejas, ojos, vello facial y tono de piel son parámetros del futbolista.
+- **Ropa por club**: camiseta, franja/banda/rayas, pantalón, medias y guantes/buzo de arquero; no reinterpretar el cuerpo.
+- **24 × 32 px parado** en la lámina v0.9; las poses horizontales requieren espacio suficiente y NO deben estirarse para encajar a la fuerza.
+- Golpeado y electrocutado usan la **misma silueta de impacto**: electrocutado agrega rayos X/parpadeo, no un rostro alternativo; mareado sí tiene una reacción diferente.
+- La comedia está en la secuencia: carreras exageradas, cabezazos, caídas, vueltas, llanto y festejos diferentes, no en reutilizar el sprite parado.
+
+## Estado del código
+
+- `src/render/lamina-data.ts`: 90 personajes de la lámina v0.9 (fuente existente).
+- `src/render/lamina-poses-data.ts`: biblioteca de poses importadas; prioritaria al dibujar.
+- `tools/cuerpos_comunes.py`: genera movimientos compartiendo el cuerpo de Boca, cambia cabeza y colores para los 17 equipos restantes.
+- `src/render/poses.ts`: biblioteca corporal común dibujada por código y reutilizada como respaldo.
+- `src/render/lamina.ts`: a falta de una pose importada, usa `buildPose` para las acciones mapeadas en `MASTER_BODY_FALLBACK`; evita girar o desplazar simplemente al personaje parado cuando hay un cuerpo válido. Las poses de la lámina siguen teniendo prioridad.
+- `tests/render/master-body.test.ts`: comprueba que las equivalencias apunten a cuerpos disponibles y que el golpe/electro sean el mismo cuerpo.
+
+## Aún pendiente (no confundir con implementado)
+
+1. Crear sprites maestros definitivos revisados píxel por píxel para todas las poses del catálogo, especialmente las que hoy usan respaldo.
+2. Verificar uno por uno los **90 rostros** contra fotos de los futbolistas reales. **Christian Bassedas tiene pelo**, no corresponde representarlo calvo. No alterar sus rasgos por suposiciones.
+3. Inspeccionar las 90 combinaciones en una vista comparativa a escala nativa, con QA de mandíbula, cuello, colores y alineación de pies.
+4. Validar las animaciones de golpe, mareado, electrocutado, llanto y festejos a velocidad real en el juego.
+5. Ejecutar `npm test`, `npm run build` y una prueba visual en navegador/celular antes de integrar cambios en la rama jugable.
+
+No se incluyen imágenes generadas por IA en este cambio: las láminas recientes son **referencias visuales**, no atlas de píxeles comprobados o segmentados para el motor.
