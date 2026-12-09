@@ -6,6 +6,16 @@ Rama: `feat/8bit-v1` · Versión: **0.9.10 (electrocutado con el dibujo de golpe
 
 Referencias: [análisis de la ROM](ANALISIS_ROM.md) · [diseño](superpowers/specs/2026-11-30-kung-football-8bit-design.md)
 
+## Trabajo experimental pendiente de integración — rostros 90/90 (8 diciembre, noche)
+
+- **Rama de trabajo separada**: `feat/personajes-cuerpo-maestro-v1`, PR #1 en borrador; no modificar aún la versión estable 0.9.10 de `feat/8bit-v1`.
+- 90/90 futbolistas tienen ahora identidad y referencia fotográfica o histórica de época en `src/render/rostros.ts` y `src/render/perfiles-historicos.ts`. Nombre corregido: Guido Mainero de Platense (no Nicolás).
+- 9 personajes tienen parches de cabeza en píxeles; el cuerpo maestro y las poses originales se preservan.
+- Integración de cabeza corregida en animaciones por detección de traslación/giro/espejado: `src/render/pose-head.ts` + `src/render/lamina.ts`. Si la coincidencia es insuficiente se usa el cuadro anterior sin tocarlo.
+- Comprobación exploratoria sobre 27 cuadros de caminar/correr/patear: **26 reconocidos**, 1 no reconocido (Bianchi pateando). No se verificaron todavía los demás centenares de cuadros ni el resultado visual en juego.
+- Se agregaron tests y GitHub Actions para `npm test` y `npm run build`, pero no hay resultado de ejecución verificable: **no marcar build, tests ni integración como aprobados**.
+- Referencias y bitácora: [Auditoría histórica en Drive](https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit).
+
 ## Qué cambió en 0.9.10
 
 - Lucas: el electrocutado "tiene que ser el mismo que cuando se golpean". Ahora el electrocutado usa el dibujo de golpeado (`fall`) con el parpadeo de rayos X encima, como en Goal 3.
