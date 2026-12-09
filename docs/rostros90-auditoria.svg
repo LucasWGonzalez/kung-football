@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1200" viewBox="0 0 1620 1200">
 <rect width="1620" height="1200" fill="#10192b"/>
-<text x="23" y="43" font-size="29" font-family="sans-serif" font-weight="bold" fill="white">KUNG FOOTBALL · AUDITORÍA DE LOS 90 ROSTROS</text>
-<text x="23" y="67" font-size="16" font-family="sans-serif" fill="#c1d6e2">85 comparados con referencias de jugador · 9 cabezas con retoques de píxeles · 5 pendientes de cotejo específico</text>
+<text x="23" y="43" font-size="29" font-family="sans-serif" font-weight="bold" fill="#fff">KUNG FOOTBALL · 90 ROSTROS · AUDITORÍA DE ÉPOCA</text>
+<text x="23" y="67" font-size="16" font-family="sans-serif" fill="#c1d6e2">90 identidades con fuentes históricas · 9 cabezas retocadas · PENDIENTE: aprobación fina y QA animado</text>
 <rect x="12" y="82" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="23" y="108" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">BOCA</text>
 <rect x="19" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -19,7 +19,7 @@
 <path fill="#f87502" d="M13 13h1v1h-1z"/>
 </g>
 <text x="68" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Gatti</text>
-<text x="68" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="68" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="122" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(122 126) scale(4)">
 <path fill="#000202" d="M13 2h6v1h-6zM11 3h3v1h-3zM18 3h3v1h-3zM10 4h1v1h-1zM21 4h1v1h-1zM9 5h1v1h-1zM22 5h1v1h-1zM8 6h1v1h-1zM23 6h1v1h-1zM8 7h2v1h-2zM23 7h1v1h-1zM8 8h1v1h-1zM23 8h1v1h-1zM8 9h1v1h-1zM16 9h2v1h-2zM23 9h1v1h-1zM8 10h2v1h-2zM11 10h3v1h-3zM17 10h3v1h-3zM21 10h2v1h-2zM8 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM18 11h2v1h-2zM21 11h2v1h-2zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM5 13h6v1h-6zM22 13h1v1h-1zM4 14h2v1h-2zM10 14h1v1h-1zM22 14h1v1h-1z"/>
@@ -35,7 +35,7 @@
 <path fill="#021b43" d="M9 14h1v1h-1z"/>
 </g>
 <text x="171" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bermúdez</text>
-<text x="171" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="171" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="225" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(225 126) scale(4)">
 <path fill="#0b0e0e" d="M14 2h2v1h-2zM20 2h2v1h-2zM11 3h4v1h-4zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM9 4h1v1h-1zM11 4h3v1h-3zM19 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM8 5h4v1h-4zM15 5h3v1h-3zM21 5h3v1h-3zM7 6h2v1h-2zM10 6h4v1h-4zM15 6h1v1h-1zM17 6h4v1h-4zM7 7h1v1h-1zM9 7h6v1h-6zM18 7h1v1h-1zM21 7h2v1h-2zM6 8h1v1h-1zM8 8h7v1h-7zM22 8h1v1h-1zM6 9h8v1h-8zM15 9h2v1h-2zM22 9h1v1h-1zM7 10h7v1h-7zM15 10h3v1h-3zM22 10h1v1h-1zM7 11h3v1h-3zM12 11h1v1h-1zM17 11h2v1h-2zM21 11h1v1h-1zM7 12h3v1h-3zM13 12h1v1h-1zM18 12h1v1h-1zM5 13h5v1h-5zM22 13h1v1h-1zM3 14h2v1h-2z"/>
@@ -58,7 +58,7 @@
 <path fill="#b28c5d" d="M10 14h1v1h-1z"/>
 </g>
 <text x="274" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Battaglia</text>
-<text x="274" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="274" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="328" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(328 126) scale(4)">
 <path fill="#050505" d="M10 2h11v1h-11zM9 3h13v1h-13zM8 4h14v1h-14zM8 5h6v1h-6zM18 5h5v1h-5zM7 6h7v1h-7zM22 6h1v1h-1zM8 7h7v1h-7zM23 7h1v1h-1zM7 8h7v1h-7zM16 8h2v1h-2zM23 8h1v1h-1zM7 9h3v1h-3zM12 9h2v1h-2zM16 9h8v1h-8zM7 10h3v1h-3zM12 10h2v1h-2zM18 10h2v1h-2zM21 10h2v1h-2zM7 11h3v1h-3zM12 11h2v1h-2zM18 11h2v1h-2zM22 11h1v1h-1zM4 12h6v1h-6zM22 12h1v1h-1zM3 13h2v1h-2zM9 13h3v1h-3zM22 13h1v1h-1zM2 14h1v1h-1zM11 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1z"/>
@@ -79,7 +79,7 @@
 <path fill="#c5a368" d="M20 14h1v1h-1z"/>
 </g>
 <text x="377" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Riquelme</text>
-<text x="377" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="377" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="431" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(431 126) scale(4)">
 <path fill="#030505" d="M11 2h7v1h-7zM9 3h3v1h-3zM14 3h1v1h-1zM17 3h5v1h-5zM8 4h1v1h-1zM19 4h1v1h-1zM21 4h2v1h-2zM8 5h1v1h-1zM22 5h1v1h-1zM5 6h2v1h-2zM8 6h1v1h-1zM16 6h1v1h-1zM23 6h1v1h-1zM5 7h1v1h-1zM23 7h1v1h-1zM5 8h2v1h-2zM13 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM6 9h1v1h-1zM22 9h2v1h-2zM4 10h2v1h-2zM12 10h1v1h-1zM15 10h2v1h-2zM22 10h1v1h-1zM4 11h2v1h-2zM9 11h2v1h-2zM16 11h7v1h-7zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM5 13h2v1h-2zM8 13h1v1h-1zM12 13h1v1h-1zM17 13h2v1h-2zM21 13h2v1h-2zM3 14h4v1h-4zM8 14h1v1h-1zM22 14h1v1h-1z"/>
@@ -99,7 +99,7 @@
 <path fill="#f9b46a" d="M10 14h2v1h-2z"/>
 </g>
 <text x="480" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Palermo</text>
-<text x="480" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="480" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="546" y="82" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="557" y="108" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">RIVER</text>
 <rect x="553" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -120,7 +120,7 @@
 <path fill="#efeded" d="M16 12h1v1h-1z"/>
 </g>
 <text x="602" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Carrizo</text>
-<text x="602" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="602" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="656" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(656 126) scale(4)">
 <path fill="#030505" d="M13 2h5v1h-5zM12 3h1v1h-1zM17 3h3v1h-3zM9 4h3v1h-3zM20 4h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM23 5h1v1h-1zM7 6h2v1h-2zM12 6h1v1h-1zM15 6h2v1h-2zM19 6h2v1h-2zM23 6h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM15 7h5v1h-5zM22 7h2v1h-2zM6 8h2v1h-2zM10 8h14v1h-14zM5 9h2v1h-2zM13 9h2v1h-2zM19 9h5v1h-5zM4 10h2v1h-2zM8 10h2v1h-2zM12 10h5v1h-5zM22 10h1v1h-1zM4 11h1v1h-1zM7 11h7v1h-7zM15 11h4v1h-4zM20 11h3v1h-3zM5 12h1v1h-1zM7 12h1v1h-1zM9 12h5v1h-5zM17 12h2v1h-2zM20 12h2v1h-2zM5 13h6v1h-6zM17 13h2v1h-2zM21 13h2v1h-2zM3 14h8v1h-8zM22 14h1v1h-1z"/>
@@ -134,7 +134,7 @@
 <path fill="#f4bc6c" d="M11 13h1v1h-1z"/>
 </g>
 <text x="705" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Passarella</text>
-<text x="705" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="705" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="759" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(759 126) scale(4)">
 <path fill="#749499" d="M12 2h1v1h-1zM19 3h2v1h-2z"/>
@@ -155,7 +155,7 @@
 <path fill="#ffe59c" d="M12 13h1v1h-1z"/>
 </g>
 <text x="808" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Alonso</text>
-<text x="808" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="808" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="862" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(862 126) scale(4)">
 <path fill="#050505" d="M12 2h7v1h-7zM10 3h2v1h-2zM17 3h4v1h-4zM8 4h4v1h-4zM13 4h2v1h-2zM16 4h2v1h-2zM20 4h3v1h-3zM7 5h10v1h-10zM18 5h3v1h-3zM22 5h1v1h-1zM7 6h1v1h-1zM10 6h14v1h-14zM6 7h1v1h-1zM8 7h5v1h-5zM14 7h2v1h-2zM17 7h3v1h-3zM21 7h3v1h-3zM6 8h7v1h-7zM17 8h2v1h-2zM21 8h3v1h-3zM6 9h6v1h-6zM14 9h2v1h-2zM22 9h1v1h-1zM6 10h6v1h-6zM14 10h4v1h-4zM21 10h2v1h-2zM7 11h2v1h-2zM11 11h1v1h-1zM16 11h3v1h-3zM20 11h2v1h-2zM7 12h2v1h-2zM11 12h1v1h-1zM16 12h2v1h-2zM20 12h2v1h-2zM4 13h5v1h-5zM16 13h2v1h-2zM21 13h1v1h-1zM3 14h2v1h-2zM8 14h1v1h-1z"/>
@@ -169,7 +169,7 @@
 <path fill="#503e29" d="M21 14h1v1h-1z"/>
 </g>
 <text x="911" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Ortega</text>
-<text x="911" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="911" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="965" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(965 126) scale(4)">
 <path fill="#040606" d="M11 2h6v1h-6zM9 3h3v1h-3zM16 3h3v1h-3zM8 4h2v1h-2zM12 4h4v1h-4zM18 4h3v1h-3zM7 5h2v1h-2zM11 5h3v1h-3zM16 5h6v1h-6zM6 6h2v1h-2zM10 6h2v1h-2zM14 6h2v1h-2zM19 6h4v1h-4zM6 7h2v1h-2zM10 7h2v1h-2zM13 7h2v1h-2zM21 7h2v1h-2zM5 8h1v1h-1zM8 8h6v1h-6zM22 8h1v1h-1zM5 9h9v1h-9zM15 9h3v1h-3zM22 9h1v1h-1zM5 10h8v1h-8zM16 10h7v1h-7zM6 11h4v1h-4zM12 11h1v1h-1zM17 11h2v1h-2zM20 11h2v1h-2zM6 12h4v1h-4zM12 12h1v1h-1zM17 12h2v1h-2zM21 12h1v1h-1zM7 13h3v1h-3zM21 13h1v1h-1zM4 14h6v1h-6zM21 14h1v1h-1z"/>
@@ -182,7 +182,7 @@
 <path fill="#eeecec" d="M16 11h1v1h-1zM16 12h1v1h-1z"/>
 </g>
 <text x="1014" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Labruna</text>
-<text x="1014" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1014" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1080" y="82" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="1091" y="108" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">INDEPENDIENTE</text>
 <rect x="1087" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -202,7 +202,7 @@
 <path fill="#fd7c06" d="M6 14h3v1h-3z"/>
 </g>
 <text x="1136" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Santoro</text>
-<text x="1136" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1136" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1190" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1190 126) scale(4)">
 <path fill="#111a1b" d="M12 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM17 3h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM17 10h1v1h-1zM16 11h1v1h-1z"/>
@@ -218,7 +218,7 @@
 <path fill="#fde090" d="M10 14h1v1h-1z"/>
 </g>
 <text x="1239" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Pavoni</text>
-<text x="1239" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1239" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1293" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1293 126) scale(4)">
 <path fill="#020303" d="M13 2h3v1h-3zM9 3h4v1h-4zM16 3h2v1h-2zM19 3h1v1h-1zM8 4h2v1h-2zM14 4h1v1h-1zM17 4h3v1h-3zM5 5h2v1h-2zM8 5h2v1h-2zM14 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM5 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM13 6h4v1h-4zM21 6h1v1h-1zM4 7h2v1h-2zM10 7h10v1h-10zM22 7h2v1h-2zM3 8h3v1h-3zM7 8h1v1h-1zM10 8h4v1h-4zM15 8h1v1h-1zM17 8h5v1h-5zM23 8h1v1h-1zM2 9h2v1h-2zM6 9h3v1h-3zM11 9h2v1h-2zM18 9h6v1h-6zM3 10h1v1h-1zM6 10h6v1h-6zM14 10h3v1h-3zM21 10h2v1h-2zM3 11h3v1h-3zM7 11h5v1h-5zM15 11h3v1h-3zM21 11h2v1h-2zM2 12h1v1h-1zM5 12h4v1h-4zM11 12h1v1h-1zM17 12h1v1h-1zM19 12h3v1h-3zM2 13h7v1h-7zM11 13h1v1h-1zM17 13h1v1h-1zM20 13h2v1h-2zM3 14h6v1h-6zM21 14h1v1h-1z"/>
@@ -236,7 +236,7 @@
 <path fill="#f3d387" d="M9 13h1v1h-1z"/>
 </g>
 <text x="1342" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bertoni</text>
-<text x="1342" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1342" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1396" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1396 126) scale(4)">
 <path fill="#050504" d="M10 2h6v1h-6zM8 3h2v1h-2zM16 3h2v1h-2zM7 4h2v1h-2zM18 4h1v1h-1zM7 5h1v1h-1zM19 5h2v1h-2zM4 6h2v1h-2zM7 6h1v1h-1zM20 6h1v1h-1zM4 7h1v1h-1zM20 7h2v1h-2zM4 8h1v1h-1zM9 8h1v1h-1zM21 8h1v1h-1zM3 9h1v1h-1zM5 9h2v1h-2zM8 9h3v1h-3zM21 9h1v1h-1zM2 10h8v1h-8zM14 10h1v1h-1zM21 10h1v1h-1zM3 11h8v1h-8zM16 11h2v1h-2zM19 11h2v1h-2zM4 12h3v1h-3zM10 12h2v1h-2zM16 12h1v1h-1zM19 12h1v1h-1zM4 13h3v1h-3zM10 13h2v1h-2zM16 13h1v1h-1zM20 13h1v1h-1zM4 14h3v1h-3zM21 14h1v1h-1z"/>
@@ -251,7 +251,7 @@
 <path fill="#dcc7b9" d="M18 12h1v1h-1z"/>
 </g>
 <text x="1445" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bochini</text>
-<text x="1445" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1445" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1499" y="118" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1499 126) scale(4)">
 <path fill="#030202" d="M10 2h7v1h-7zM8 3h2v1h-2zM16 3h2v1h-2zM7 4h2v1h-2zM12 4h4v1h-4zM17 4h2v1h-2zM5 5h2v1h-2zM11 5h5v1h-5zM17 5h3v1h-3zM4 6h2v1h-2zM9 6h3v1h-3zM16 6h5v1h-5zM4 7h1v1h-1zM7 7h3v1h-3zM11 7h1v1h-1zM16 7h3v1h-3zM20 7h2v1h-2zM4 8h1v1h-1zM6 8h2v1h-2zM10 8h3v1h-3zM21 8h1v1h-1zM4 9h9v1h-9zM22 9h1v1h-1zM5 10h7v1h-7zM14 10h3v1h-3zM22 10h1v1h-1zM5 11h4v1h-4zM11 11h1v1h-1zM14 11h4v1h-4zM19 11h3v1h-3zM6 12h2v1h-2zM11 12h1v1h-1zM17 12h1v1h-1zM20 12h2v1h-2zM6 13h2v1h-2zM17 13h1v1h-1zM21 13h1v1h-1zM2 14h3v1h-3zM7 14h2v1h-2z"/>
@@ -271,7 +271,7 @@
 <path fill="#59472c" d="M21 14h1v1h-1z"/>
 </g>
 <text x="1548" y="230" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Erico</text>
-<text x="1548" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1548" y="247" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="12" y="263" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="23" y="289" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">RACING</text>
 <rect x="19" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -292,7 +292,7 @@
 <path fill="#fc7e01" d="M6 14h3v1h-3z"/>
 </g>
 <text x="68" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Cejas</text>
-<text x="68" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="68" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="122" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(122 307) scale(4)">
 <path fill="#070606" d="M11 2h7v1h-7zM10 3h2v1h-2zM16 3h3v1h-3zM9 4h7v1h-7zM18 4h4v1h-4zM8 5h1v1h-1zM14 5h4v1h-4zM20 5h3v1h-3zM6 6h3v1h-3zM11 6h2v1h-2zM17 6h4v1h-4zM22 6h2v1h-2zM6 7h3v1h-3zM11 7h3v1h-3zM19 7h5v1h-5zM6 8h1v1h-1zM10 8h4v1h-4zM21 8h2v1h-2zM8 9h6v1h-6zM22 9h1v1h-1zM5 10h1v1h-1zM7 10h7v1h-7zM15 10h3v1h-3zM22 10h1v1h-1zM5 11h1v1h-1zM7 11h7v1h-7zM17 11h3v1h-3zM21 11h1v1h-1zM5 12h5v1h-5zM12 12h2v1h-2zM17 12h2v1h-2zM21 12h1v1h-1zM6 13h4v1h-4zM13 13h1v1h-1zM17 13h2v1h-2zM5 14h5v1h-5zM22 14h1v1h-1z"/>
@@ -315,7 +315,7 @@
 <path fill="#eea658" d="M14 14h1v1h-1z"/>
 </g>
 <text x="171" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Perfumo</text>
-<text x="171" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="171" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="225" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(225 307) scale(4)">
 <path fill="#030404" d="M13 2h4v1h-4zM11 3h3v1h-3zM16 3h1v1h-1zM19 3h1v1h-1zM9 4h2v1h-2zM12 4h1v1h-1zM17 4h2v1h-2zM20 4h1v1h-1zM7 5h2v1h-2zM11 5h2v1h-2zM18 5h4v1h-4zM6 6h1v1h-1zM11 6h2v1h-2zM16 6h1v1h-1zM5 7h1v1h-1zM9 7h2v1h-2zM14 7h4v1h-4zM21 7h1v1h-1zM23 7h1v1h-1zM5 8h2v1h-2zM11 8h5v1h-5zM17 8h3v1h-3zM21 8h3v1h-3zM6 9h4v1h-4zM11 9h3v1h-3zM16 9h2v1h-2zM19 9h4v1h-4zM4 10h4v1h-4zM10 10h5v1h-5zM21 10h3v1h-3zM4 11h1v1h-1zM9 11h7v1h-7zM21 11h3v1h-3zM4 12h10v1h-10zM16 12h3v1h-3zM20 12h3v1h-3zM5 13h1v1h-1zM7 13h3v1h-3zM13 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM6 14h4v1h-4zM13 14h1v1h-1zM17 14h1v1h-1zM20 14h2v1h-2z"/>
@@ -335,7 +335,7 @@
 <path fill="#df954f" d="M11 14h1v1h-1z"/>
 </g>
 <text x="274" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Paz</text>
-<text x="274" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="274" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="328" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(328 307) scale(4)">
 <path fill="#000000" d="M11 2h6v1h-6zM9 3h3v1h-3zM16 3h4v1h-4zM8 4h3v1h-3zM19 4h2v1h-2zM7 5h2v1h-2zM13 5h4v1h-4zM19 5h1v1h-1zM21 5h2v1h-2zM6 6h1v1h-1zM13 6h6v1h-6zM20 6h1v1h-1zM22 6h1v1h-1zM6 7h1v1h-1zM10 7h3v1h-3zM21 7h2v1h-2zM6 8h3v1h-3zM11 8h4v1h-4zM21 8h2v1h-2zM4 9h1v1h-1zM10 9h3v1h-3zM21 9h1v1h-1zM4 10h3v1h-3zM8 10h5v1h-5zM15 10h4v1h-4zM21 10h1v1h-1zM5 11h8v1h-8zM17 11h2v1h-2zM20 11h2v1h-2zM4 12h1v1h-1zM6 12h4v1h-4zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h1v1h-1zM5 13h4v1h-4zM21 13h1v1h-1zM5 14h4v1h-4zM21 14h1v1h-1z"/>
@@ -359,7 +359,7 @@
 <path fill="#fcc77b" d="M12 14h1v1h-1z"/>
 </g>
 <text x="377" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Milito</text>
-<text x="377" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="377" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="431" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(431 307) scale(4)">
 <path fill="#050706" d="M12 2h6v1h-6zM10 3h2v1h-2zM17 3h3v1h-3zM9 4h2v1h-2zM19 4h1v1h-1zM21 5h1v1h-1zM7 6h2v1h-2zM21 6h1v1h-1zM7 7h1v1h-1zM21 7h1v1h-1zM7 8h1v1h-1zM22 8h1v1h-1zM7 9h1v1h-1zM15 9h3v1h-3zM22 9h1v1h-1zM7 10h1v1h-1zM15 10h8v1h-8zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM17 11h2v1h-2zM20 11h3v1h-3zM7 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM17 12h2v1h-2zM21 12h1v1h-1zM5 13h5v1h-5zM12 13h1v1h-1zM21 13h2v1h-2zM3 14h2v1h-2zM9 14h1v1h-1zM12 14h2v1h-2zM22 14h1v1h-1z"/>
@@ -381,7 +381,7 @@
 <path fill="#47a8e0" d="M5 14h1v1h-1zM8 14h1v1h-1z"/>
 </g>
 <text x="480" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">López</text>
-<text x="480" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="480" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="546" y="263" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="557" y="289" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">SAN LORENZO</text>
 <rect x="553" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -403,7 +403,7 @@
 <path fill="#f87a02" d="M6 14h3v1h-3z"/>
 </g>
 <text x="602" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Torrico</text>
-<text x="602" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="602" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="656" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(656 307) scale(4)">
 <path fill="#060605" d="M11 2h2v1h-2zM16 2h2v1h-2zM10 3h2v1h-2zM13 3h3v1h-3zM8 4h2v1h-2zM14 4h2v1h-2zM18 4h2v1h-2zM12 5h1v1h-1zM19 5h2v1h-2zM11 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM21 6h1v1h-1zM5 7h1v1h-1zM9 7h2v1h-2zM13 7h1v1h-1zM18 7h1v1h-1zM21 7h3v1h-3zM5 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM23 8h1v1h-1zM5 9h2v1h-2zM14 9h2v1h-2zM19 9h2v1h-2zM23 9h1v1h-1zM4 10h1v1h-1zM9 10h2v1h-2zM12 10h1v1h-1zM14 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM4 11h1v1h-1zM12 11h2v1h-2zM15 11h2v1h-2zM20 11h1v1h-1zM22 11h1v1h-1zM10 12h3v1h-3zM15 12h3v1h-3zM19 12h2v1h-2zM23 12h1v1h-1zM3 13h2v1h-2zM7 13h1v1h-1zM9 13h4v1h-4zM16 13h2v1h-2zM19 13h1v1h-1zM23 13h1v1h-1zM3 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM16 14h2v1h-2zM20 14h1v1h-1zM22 14h1v1h-1z"/>
@@ -425,7 +425,7 @@
 <path fill="#fabf6f" d="M11 14h1v1h-1z"/>
 </g>
 <text x="705" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Coloccini</text>
-<text x="705" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="705" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="759" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(759 307) scale(4)">
 <path fill="#060707" d="M13 2h6v1h-6zM11 3h2v1h-2zM18 3h3v1h-3zM9 4h2v1h-2zM15 4h2v1h-2zM20 4h2v1h-2zM8 5h1v1h-1zM13 5h5v1h-5zM19 5h1v1h-1zM21 5h2v1h-2zM7 6h2v1h-2zM10 6h11v1h-11zM22 6h1v1h-1zM7 7h1v1h-1zM10 7h3v1h-3zM18 7h5v1h-5zM6 8h2v1h-2zM9 8h5v1h-5zM22 8h1v1h-1zM6 9h1v1h-1zM8 9h5v1h-5zM22 9h1v1h-1zM6 10h1v1h-1zM8 10h5v1h-5zM16 10h4v1h-4zM22 10h1v1h-1zM6 11h3v1h-3zM12 11h1v1h-1zM18 11h2v1h-2zM21 11h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM7 13h2v1h-2zM22 13h1v1h-1zM7 14h2v1h-2zM22 14h1v1h-1z"/>
@@ -443,7 +443,7 @@
 <path fill="#fabe72" d="M12 13h1v1h-1zM12 14h1v1h-1z"/>
 </g>
 <text x="808" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Ortigoza</text>
-<text x="808" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="808" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="862" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(862 307) scale(4)">
 <path fill="#090a0b" d="M12 2h7v1h-7zM10 3h3v1h-3zM17 3h4v1h-4zM9 4h1v1h-1zM20 4h2v1h-2zM8 5h1v1h-1zM13 5h1v1h-1zM22 5h1v1h-1zM7 6h1v1h-1zM22 6h1v1h-1zM7 7h1v1h-1zM22 7h1v1h-1zM7 8h1v1h-1zM22 8h1v1h-1zM6 9h1v1h-1zM12 9h1v1h-1zM15 9h3v1h-3zM22 9h1v1h-1zM6 10h1v1h-1zM8 10h5v1h-5zM17 10h3v1h-3zM21 10h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM17 11h2v1h-2zM21 11h1v1h-1zM7 12h2v1h-2zM22 12h1v1h-1zM7 13h2v1h-2zM22 13h1v1h-1zM4 14h5v1h-5zM22 14h1v1h-1z"/>
@@ -463,7 +463,7 @@
 <path fill="#fbbc70" d="M12 14h1v1h-1z"/>
 </g>
 <text x="911" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Romagnoli</text>
-<text x="911" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="911" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="965" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(965 307) scale(4)">
 <path fill="#030404" d="M13 2h4v1h-4zM18 2h3v1h-3zM10 3h3v1h-3zM16 3h2v1h-2zM20 3h1v1h-1zM8 4h3v1h-3zM14 4h1v1h-1zM20 4h2v1h-2zM7 5h2v1h-2zM12 5h4v1h-4zM18 5h2v1h-2zM21 5h1v1h-1zM6 6h2v1h-2zM10 6h12v1h-12zM6 7h1v1h-1zM8 7h14v1h-14zM6 8h1v1h-1zM9 8h3v1h-3zM17 8h5v1h-5zM5 9h1v1h-1zM8 9h5v1h-5zM20 9h1v1h-1zM5 10h7v1h-7zM20 10h1v1h-1zM5 11h7v1h-7zM14 11h4v1h-4zM20 11h1v1h-1zM6 12h2v1h-2zM10 12h2v1h-2zM16 12h2v1h-2zM19 12h2v1h-2zM6 13h2v1h-2zM11 13h1v1h-1zM16 13h2v1h-2zM19 13h1v1h-1zM7 14h1v1h-1zM20 14h1v1h-1z"/>
@@ -481,7 +481,7 @@
 <path fill="#dd8740" d="M9 13h1v1h-1z"/>
 </g>
 <text x="1014" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sanfilippo</text>
-<text x="1014" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1014" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1080" y="263" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="1091" y="289" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">HURACÁN</text>
 <rect x="1087" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -507,7 +507,7 @@
 <path fill="#f57a05" d="M5 14h5v1h-5z"/>
 </g>
 <text x="1136" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Díaz</text>
-<text x="1136" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1136" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1190" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1190 307) scale(4)">
 <path fill="#070807" d="M12 2h6v1h-6zM10 3h3v1h-3zM17 3h3v1h-3zM9 4h2v1h-2zM14 4h3v1h-3zM19 4h2v1h-2zM8 5h2v1h-2zM12 5h2v1h-2zM15 5h3v1h-3zM21 5h2v1h-2zM7 6h1v1h-1zM13 6h7v1h-7zM21 6h2v1h-2zM6 7h2v1h-2zM9 7h1v1h-1zM11 7h2v1h-2zM14 7h6v1h-6zM21 7h2v1h-2zM6 8h1v1h-1zM8 8h1v1h-1zM11 8h7v1h-7zM21 8h1v1h-1zM5 9h1v1h-1zM7 9h2v1h-2zM10 9h4v1h-4zM21 9h1v1h-1zM5 10h8v1h-8zM21 10h1v1h-1zM6 11h7v1h-7zM15 11h4v1h-4zM20 11h2v1h-2zM6 12h4v1h-4zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h1v1h-1zM7 13h3v1h-3zM17 13h2v1h-2zM21 13h1v1h-1zM7 14h3v1h-3zM21 14h1v1h-1z"/>
@@ -529,7 +529,7 @@
 <path fill="#f1bf83" d="M17 14h1v1h-1z"/>
 </g>
 <text x="1239" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Carrascosa</text>
-<text x="1239" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1239" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1293" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1293 307) scale(4)">
 <path fill="#0a0909" d="M13 2h5v1h-5zM11 3h2v1h-2zM16 3h2v1h-2zM9 4h2v1h-2zM13 4h2v1h-2zM18 4h2v1h-2zM9 5h1v1h-1zM12 5h2v1h-2zM16 5h2v1h-2zM21 5h2v1h-2zM7 6h2v1h-2zM15 6h2v1h-2zM20 6h1v1h-1zM22 6h1v1h-1zM6 7h1v1h-1zM10 7h1v1h-1zM13 7h3v1h-3zM17 7h6v1h-6zM4 8h3v1h-3zM9 8h5v1h-5zM16 8h3v1h-3zM20 8h3v1h-3zM4 9h1v1h-1zM9 9h1v1h-1zM12 9h5v1h-5zM21 9h2v1h-2zM5 10h9v1h-9zM21 10h1v1h-1zM6 11h7v1h-7zM15 11h4v1h-4zM20 11h2v1h-2zM7 12h6v1h-6zM17 12h1v1h-1zM20 12h1v1h-1zM7 13h3v1h-3zM12 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM7 14h3v1h-3zM21 14h1v1h-1z"/>
@@ -545,7 +545,7 @@
 <path fill="#e8954a" d="M11 14h1v1h-1z"/>
 </g>
 <text x="1342" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Ardiles</text>
-<text x="1342" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1342" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1396" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1396 307) scale(4)">
 <path fill="#080808" d="M11 2h6v1h-6zM9 3h4v1h-4zM16 3h4v1h-4zM7 4h2v1h-2zM18 4h3v1h-3zM6 5h2v1h-2zM11 5h1v1h-1zM13 5h3v1h-3zM19 5h3v1h-3zM4 6h2v1h-2zM10 6h2v1h-2zM13 6h5v1h-5zM22 6h1v1h-1zM4 7h3v1h-3zM8 7h3v1h-3zM13 7h11v1h-11zM3 8h2v1h-2zM8 8h3v1h-3zM12 8h2v1h-2zM16 8h8v1h-8zM3 9h1v1h-1zM7 9h3v1h-3zM12 9h2v1h-2zM19 9h5v1h-5zM2 10h1v1h-1zM5 10h4v1h-4zM11 10h3v1h-3zM21 10h2v1h-2zM2 11h6v1h-6zM10 11h3v1h-3zM15 11h4v1h-4zM20 11h3v1h-3zM3 12h9v1h-9zM17 12h2v1h-2zM20 12h2v1h-2zM3 13h6v1h-6zM17 13h1v1h-1zM20 13h1v1h-1zM5 14h4v1h-4zM21 14h1v1h-1z"/>
@@ -567,7 +567,7 @@
 <path fill="#fbc77a" d="M16 14h2v1h-2z"/>
 </g>
 <text x="1445" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Brindisi</text>
-<text x="1445" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1445" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1499" y="299" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1499 307) scale(4)">
 <path fill="#030404" d="M13 2h3v1h-3zM7 3h7v1h-7zM7 4h1v1h-1zM11 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM6 5h1v1h-1zM14 5h1v1h-1zM19 5h2v1h-2zM5 6h1v1h-1zM16 6h1v1h-1zM22 6h1v1h-1zM5 7h2v1h-2zM9 7h4v1h-4zM14 7h3v1h-3zM19 7h1v1h-1zM22 7h1v1h-1zM2 8h3v1h-3zM8 8h5v1h-5zM14 8h2v1h-2zM17 8h1v1h-1zM20 8h1v1h-1zM8 9h8v1h-8zM17 9h5v1h-5zM23 9h1v1h-1zM3 10h2v1h-2zM6 10h4v1h-4zM11 10h3v1h-3zM20 10h4v1h-4zM2 11h1v1h-1zM5 11h3v1h-3zM11 11h6v1h-6zM20 11h4v1h-4zM5 12h2v1h-2zM9 12h4v1h-4zM16 12h2v1h-2zM20 12h4v1h-4zM8 13h5v1h-5zM17 13h1v1h-1zM20 13h4v1h-4zM2 14h2v1h-2zM6 14h3v1h-3zM11 14h2v1h-2zM21 14h1v1h-1z"/>
@@ -590,7 +590,7 @@
 <path fill="#c5b9a7" d="M16 14h1v1h-1z"/>
 </g>
 <text x="1548" y="411" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Houseman</text>
-<text x="1548" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1548" y="428" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="12" y="444" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="23" y="470" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">ESTUDIANTES</text>
 <rect x="19" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -609,7 +609,7 @@
 <path fill="#fe7402" d="M6 14h3v1h-3z"/>
 </g>
 <text x="68" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Andújar</text>
-<text x="68" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="68" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="122" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(122 488) scale(4)">
 <path fill="#060707" d="M12 2h6v1h-6zM11 3h2v1h-2zM18 3h2v1h-2zM9 4h3v1h-3zM19 4h3v1h-3zM8 5h1v1h-1zM16 5h1v1h-1zM21 5h2v1h-2zM7 6h2v1h-2zM15 6h2v1h-2zM20 6h1v1h-1zM22 6h2v1h-2zM7 7h1v1h-1zM14 7h1v1h-1zM17 7h2v1h-2zM20 7h2v1h-2zM23 7h1v1h-1zM5 8h3v1h-3zM16 8h2v1h-2zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM5 9h1v1h-1zM13 9h2v1h-2zM18 9h1v1h-1zM22 9h2v1h-2zM5 10h2v1h-2zM8 10h1v1h-1zM10 10h4v1h-4zM16 10h3v1h-3zM22 10h1v1h-1zM6 11h1v1h-1zM8 11h6v1h-6zM17 11h3v1h-3zM21 11h2v1h-2zM5 12h1v1h-1zM9 12h2v1h-2zM12 12h2v1h-2zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h5v1h-5zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h6v1h-6zM12 14h1v1h-1zM22 14h1v1h-1z"/>
@@ -627,7 +627,7 @@
 <path fill="#f1a859" d="M20 12h1v1h-1zM11 13h1v1h-1z"/>
 </g>
 <text x="171" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Aguirre Suárez</text>
-<text x="171" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="171" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="225" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(225 488) scale(4)">
 <path fill="#030404" d="M11 2h8v1h-8zM9 3h3v1h-3zM18 3h2v1h-2zM8 4h2v1h-2zM20 4h1v1h-1zM7 5h1v1h-1zM16 5h2v1h-2zM22 5h1v1h-1zM6 6h1v1h-1zM14 6h1v1h-1zM19 6h3v1h-3zM23 6h1v1h-1zM6 7h1v1h-1zM11 7h2v1h-2zM17 7h7v1h-7zM5 8h2v1h-2zM15 8h5v1h-5zM22 8h2v1h-2zM5 9h1v1h-1zM12 9h7v1h-7zM22 9h1v1h-1zM5 10h1v1h-1zM9 10h9v1h-9zM22 10h1v1h-1zM5 11h2v1h-2zM8 11h6v1h-6zM18 11h2v1h-2zM21 11h2v1h-2zM6 12h1v1h-1zM8 12h2v1h-2zM12 12h2v1h-2zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h5v1h-5zM12 13h2v1h-2zM18 13h1v1h-1zM21 13h1v1h-1zM3 14h7v1h-7zM21 14h2v1h-2z"/>
@@ -648,7 +648,7 @@
 <path fill="#f8fafe" d="M19 13h1v1h-1z"/>
 </g>
 <text x="274" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Juan Ramón Verón</text>
-<text x="274" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="274" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="328" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(328 488) scale(4)">
 <path fill="#000000" d="M12 2h5v1h-5zM10 3h2v1h-2zM17 3h2v1h-2zM9 4h1v1h-1zM19 4h1v1h-1zM8 5h1v1h-1zM21 6h1v1h-1zM22 8h1v1h-1zM6 9h1v1h-1zM16 9h1v1h-1zM22 9h1v1h-1zM6 10h1v1h-1zM16 10h4v1h-4zM21 10h2v1h-2zM18 11h1v1h-1zM21 11h2v1h-2zM7 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h3v1h-3zM18 13h1v1h-1zM21 13h1v1h-1zM3 14h2v1h-2zM22 14h1v1h-1z"/>
@@ -676,7 +676,7 @@
 <path fill="#6e0204" d="M7 14h1v1h-1z"/>
 </g>
 <text x="377" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Juan Sebastián Verón</text>
-<text x="377" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="377" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="431" y="480" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
 <g transform="translate(431 488) scale(4)">
 <path fill="#030303" d="M10 2h6v1h-6zM8 3h3v1h-3zM16 3h2v1h-2zM7 4h1v1h-1zM9 4h3v1h-3zM16 4h3v1h-3zM6 5h1v1h-1zM9 5h2v1h-2zM17 5h2v1h-2zM5 6h2v1h-2zM8 6h2v1h-2zM19 6h1v1h-1zM5 7h1v1h-1zM7 7h3v1h-3zM19 7h2v1h-2zM4 8h1v1h-1zM7 8h4v1h-4zM20 8h1v1h-1zM4 9h8v1h-8zM20 9h1v1h-1zM4 10h8v1h-8zM14 10h2v1h-2zM20 10h1v1h-1zM4 11h8v1h-8zM14 11h4v1h-4zM19 11h2v1h-2zM5 12h3v1h-3zM10 12h2v1h-2zM16 12h1v1h-1zM19 12h1v1h-1zM5 13h3v1h-3zM16 13h1v1h-1zM19 13h1v1h-1zM4 14h4v1h-4zM20 14h1v1h-1z"/>
@@ -695,7 +695,7 @@
 <path fill="#9f8056" d="M19 14h1v1h-1z"/>
 </g>
 <text x="480" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Calderón</text>
-<text x="480" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">RETOCADO</text>
+<text x="480" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a87900">CARA RETOCADA</text>
 <rect x="546" y="444" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="557" y="470" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">GIMNASIA</text>
 <rect x="553" y="480" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
@@ -722,7 +722,7 @@
 <path fill="#fc7a05" d="M6 14h4v1h-4z"/>
 </g>
 <text x="602" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sessa</text>
-<text x="602" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">RETOCADO</text>
+<text x="602" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a87900">CARA RETOCADA</text>
 <rect x="656" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(656 488) scale(4)">
 <path fill="#060807" d="M12 2h8v1h-8zM11 3h2v1h-2zM20 3h1v1h-1zM9 4h2v1h-2zM13 4h3v1h-3zM21 4h1v1h-1zM8 5h2v1h-2zM14 5h3v1h-3zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM8 6h1v1h-1zM11 6h2v1h-2zM14 6h8v1h-8zM23 6h1v1h-1zM10 7h5v1h-5zM18 7h6v1h-6zM7 8h1v1h-1zM9 8h6v1h-6zM19 8h1v1h-1zM22 8h2v1h-2zM6 9h1v1h-1zM9 9h6v1h-6zM16 9h1v1h-1zM22 9h1v1h-1zM6 10h8v1h-8zM16 10h2v1h-2zM22 10h1v1h-1zM7 11h4v1h-4zM12 11h2v1h-2zM18 11h5v1h-5zM7 12h3v1h-3zM13 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM7 13h3v1h-3zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h6v1h-6zM22 14h1v1h-1z"/>
@@ -739,8 +739,8 @@
 <path fill="#b8b6b6" d="M17 12h1v1h-1zM17 13h1v1h-1z"/>
 </g>
 <text x="705" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">San Esteban</text>
-<text x="705" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
-<rect x="759" y="480" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<text x="705" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
+<rect x="759" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(759 488) scale(4)">
 <path fill="#08090a" d="M13 2h4v1h-4zM12 3h2v1h-2zM16 3h1v1h-1zM19 3h2v1h-2zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h2v1h-2zM20 4h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM6 7h2v1h-2zM16 7h3v1h-3zM20 7h1v1h-1zM22 7h1v1h-1zM6 8h1v1h-1zM11 8h2v1h-2zM14 8h8v1h-8zM23 8h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h5v1h-5zM17 9h5v1h-5zM23 9h1v1h-1zM5 10h2v1h-2zM8 10h1v1h-1zM10 10h5v1h-5zM18 10h1v1h-1zM21 10h3v1h-3zM6 11h1v1h-1zM10 11h5v1h-5zM16 11h1v1h-1zM21 11h2v1h-2zM5 12h2v1h-2zM8 12h6v1h-6zM17 12h2v1h-2zM20 12h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM8 13h3v1h-3zM12 13h2v1h-2zM17 13h2v1h-2zM20 13h1v1h-1zM3 14h1v1h-1zM8 14h3v1h-3zM12 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1z"/>
 <path fill="#374647" d="M10 3h1v1h-1zM14 3h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM8 5h3v1h-3zM13 5h1v1h-1zM17 5h1v1h-1zM10 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM9 7h3v1h-3zM13 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM9 8h2v1h-2zM7 9h1v1h-1zM7 10h1v1h-1zM8 11h1v1h-1zM7 12h1v1h-1zM6 13h1v1h-1zM5 14h2v1h-2z"/>
@@ -755,7 +755,7 @@
 <path fill="#f8f7f6" d="M18 14h1v1h-1z"/>
 </g>
 <text x="808" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Troglio</text>
-<text x="808" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">PENDIENTE</text>
+<text x="808" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="862" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(862 488) scale(4)">
 <path fill="#040605" d="M13 2h1v1h-1zM16 2h2v1h-2zM10 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h2v1h-2zM17 4h2v1h-2zM20 4h2v1h-2zM8 5h2v1h-2zM12 5h1v1h-1zM17 5h1v1h-1zM20 5h2v1h-2zM7 6h1v1h-1zM18 6h1v1h-1zM22 6h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM15 7h6v1h-6zM22 7h2v1h-2zM6 8h1v1h-1zM8 8h9v1h-9zM18 8h4v1h-4zM23 8h1v1h-1zM5 9h1v1h-1zM7 9h7v1h-7zM18 9h1v1h-1zM21 9h3v1h-3zM5 10h1v1h-1zM7 10h5v1h-5zM13 10h1v1h-1zM21 10h2v1h-2zM5 11h8v1h-8zM15 11h3v1h-3zM20 11h3v1h-3zM5 12h8v1h-8zM17 12h2v1h-2zM20 12h2v1h-2zM6 13h3v1h-3zM12 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM7 14h2v1h-2zM17 14h1v1h-1zM20 14h1v1h-1z"/>
@@ -778,7 +778,7 @@
 <path fill="#99bec2" d="M21 14h1v1h-1z"/>
 </g>
 <text x="911" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Guillermo B. Schelotto</text>
-<text x="911" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="911" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="965" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(965 488) scale(4)">
 <path fill="#020202" d="M11 2h7v1h-7zM9 3h3v1h-3zM19 3h1v1h-1zM8 4h2v1h-2zM12 4h3v1h-3zM20 4h1v1h-1zM11 5h5v1h-5zM21 5h1v1h-1zM7 6h1v1h-1zM9 6h12v1h-12zM22 6h1v1h-1zM6 7h2v1h-2zM9 7h4v1h-4zM16 7h7v1h-7zM6 8h1v1h-1zM8 8h6v1h-6zM18 8h5v1h-5zM6 9h8v1h-8zM22 9h2v1h-2zM6 10h7v1h-7zM22 10h2v1h-2zM6 11h7v1h-7zM16 11h7v1h-7zM7 12h2v1h-2zM12 12h1v1h-1zM17 12h1v1h-1zM20 12h2v1h-2zM7 13h2v1h-2zM12 13h1v1h-1zM17 13h1v1h-1zM21 13h1v1h-1zM4 14h5v1h-5zM21 14h2v1h-2z"/>
@@ -798,7 +798,7 @@
 <path fill="#503f2e" d="M20 14h1v1h-1z"/>
 </g>
 <text x="1014" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sosa</text>
-<text x="1014" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1014" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1080" y="444" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="1091" y="470" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">VÉLEZ</text>
 <rect x="1087" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -815,7 +815,7 @@
 <path fill="#fb7806" d="M6 14h3v1h-3z"/>
 </g>
 <text x="1136" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Chilavert</text>
-<text x="1136" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1136" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1190" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1190 488) scale(4)">
 <path fill="#030304" d="M13 2h6v1h-6zM12 3h1v1h-1zM17 3h4v1h-4zM9 4h4v1h-4zM18 4h1v1h-1zM21 4h1v1h-1zM8 5h1v1h-1zM14 5h3v1h-3zM19 5h1v1h-1zM22 5h1v1h-1zM7 6h1v1h-1zM15 6h3v1h-3zM19 6h2v1h-2zM22 6h1v1h-1zM6 7h3v1h-3zM13 7h3v1h-3zM17 7h6v1h-6zM5 8h3v1h-3zM10 8h4v1h-4zM18 8h2v1h-2zM21 8h2v1h-2zM5 9h1v1h-1zM10 9h4v1h-4zM4 10h1v1h-1zM6 10h9v1h-9zM16 10h1v1h-1zM5 11h2v1h-2zM8 11h6v1h-6zM16 11h4v1h-4zM21 11h1v1h-1zM3 12h1v1h-1zM8 12h3v1h-3zM13 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM4 13h7v1h-7zM13 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h6v1h-6zM22 14h1v1h-1z"/>
@@ -831,7 +831,7 @@
 <path fill="#b26f40" d="M12 13h1v1h-1z"/>
 </g>
 <text x="1239" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Trotta</text>
-<text x="1239" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1239" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1293" y="480" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
 <g transform="translate(1293 488) scale(4)">
 <path fill="#709da1" d="M10 2h1v1h-1z"/>
@@ -853,7 +853,7 @@
 <path fill="#533e27" d="M9 14h1v1h-1z"/>
 </g>
 <text x="1342" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bassedas</text>
-<text x="1342" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">RETOCADO</text>
+<text x="1342" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a87900">CARA RETOCADA</text>
 <rect x="1396" y="480" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
 <g transform="translate(1396 488) scale(4)">
 <path fill="#020203" d="M10 2h6v1h-6zM9 3h1v1h-1zM15 3h3v1h-3zM8 4h1v1h-1zM17 4h2v1h-2zM7 5h1v1h-1zM18 5h2v1h-2zM5 6h3v1h-3zM19 6h1v1h-1zM4 7h1v1h-1zM19 7h2v1h-2zM10 8h1v1h-1zM20 8h1v1h-1zM3 9h1v1h-1zM14 9h2v1h-2zM20 9h1v1h-1zM8 10h1v1h-1zM16 10h2v1h-2zM19 10h2v1h-2zM0 11h3v1h-3zM7 11h2v1h-2zM16 11h1v1h-1zM19 11h1v1h-1zM0 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM16 12h1v1h-1zM20 12h2v1h-2zM0 13h1v1h-1zM7 13h1v1h-1zM21 13h2v1h-2zM1 14h1v1h-1zM7 14h1v1h-1zM22 14h1v1h-1z"/>
@@ -876,7 +876,7 @@
 <path fill="#2a2721" d="M4 14h1v1h-1z"/>
 </g>
 <text x="1445" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bianchi</text>
-<text x="1445" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">RETOCADO</text>
+<text x="1445" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a87900">CARA RETOCADA</text>
 <rect x="1499" y="480" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1499 488) scale(4)">
 <path fill="#0c0e0d" d="M13 2h3v1h-3zM10 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM9 4h2v1h-2zM12 4h2v1h-2zM16 4h1v1h-1zM18 4h1v1h-1zM5 5h2v1h-2zM8 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM4 6h2v1h-2zM13 6h2v1h-2zM19 6h1v1h-1zM4 7h1v1h-1zM8 7h2v1h-2zM13 7h6v1h-6zM21 7h1v1h-1zM3 8h1v1h-1zM8 8h2v1h-2zM11 8h3v1h-3zM15 8h5v1h-5zM22 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM9 9h5v1h-5zM16 9h6v1h-6zM3 10h9v1h-9zM17 10h2v1h-2zM20 10h1v1h-1zM22 10h1v1h-1zM1 11h2v1h-2zM5 11h7v1h-7zM14 11h2v1h-2zM20 11h2v1h-2zM3 12h8v1h-8zM17 12h1v1h-1zM19 12h1v1h-1zM2 13h6v1h-6zM10 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM3 14h5v1h-5zM16 14h1v1h-1zM20 14h1v1h-1z"/>
@@ -896,10 +896,10 @@
 <path fill="#f6f4f1" d="M18 12h1v1h-1zM14 13h2v1h-2zM17 13h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1z"/>
 </g>
 <text x="1548" y="592" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Asad</text>
-<text x="1548" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1548" y="609" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="12" y="625" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="23" y="651" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">NEWELL'S</text>
-<rect x="19" y="661" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<rect x="19" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(19 669) scale(4)">
 <path fill="#0d0e0e" d="M13 2h1v1h-1zM16 2h1v1h-1zM11 3h2v1h-2zM16 3h2v1h-2zM18 4h2v1h-2zM8 5h2v1h-2zM19 5h1v1h-1zM21 5h1v1h-1zM6 6h3v1h-3zM13 6h2v1h-2zM22 6h1v1h-1zM7 7h1v1h-1zM10 7h3v1h-3zM15 7h2v1h-2zM18 7h1v1h-1zM22 7h1v1h-1zM5 8h1v1h-1zM9 8h1v1h-1zM14 8h1v1h-1zM18 8h2v1h-2zM21 8h2v1h-2zM4 9h1v1h-1zM8 9h2v1h-2zM13 9h3v1h-3zM22 9h1v1h-1zM4 10h1v1h-1zM12 10h3v1h-3zM16 10h2v1h-2zM21 10h1v1h-1zM4 11h2v1h-2zM7 11h2v1h-2zM11 11h2v1h-2zM16 11h3v1h-3zM21 11h1v1h-1zM5 12h2v1h-2zM9 12h5v1h-5zM17 12h2v1h-2zM20 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM17 13h2v1h-2zM21 13h1v1h-1zM5 14h5v1h-5z"/>
 <path fill="#030101" d="M14 2h2v1h-2zM10 4h1v1h-1zM20 5h1v1h-1zM16 6h1v1h-1zM5 7h2v1h-2zM17 7h1v1h-1zM19 7h1v1h-1zM15 8h1v1h-1zM21 9h1v1h-1zM13 11h1v1h-1zM21 12h1v1h-1zM7 13h2v1h-2zM12 13h2v1h-2zM22 14h1v1h-1z"/>
@@ -918,7 +918,7 @@
 <path fill="#e9a35a" d="M11 14h1v1h-1z"/>
 </g>
 <text x="68" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Scoponi</text>
-<text x="68" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">PENDIENTE</text>
+<text x="68" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="122" y="661" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
 <g transform="translate(122 669) scale(4)">
 <path fill="#040504" d="M11 2h5v1h-5zM8 3h4v1h-4zM15 3h2v1h-2zM18 3h1v1h-1zM8 4h1v1h-1zM17 4h2v1h-2zM6 5h1v1h-1zM8 5h1v1h-1zM5 6h2v1h-2zM18 6h1v1h-1zM11 7h2v1h-2zM15 7h1v1h-1zM21 7h1v1h-1zM5 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM4 9h1v1h-1zM19 9h1v1h-1zM21 9h2v1h-2zM4 10h1v1h-1zM7 10h1v1h-1zM11 10h2v1h-2zM21 10h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM15 11h2v1h-2zM21 11h1v1h-1zM4 12h1v1h-1zM7 12h3v1h-3zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM4 13h1v1h-1zM8 13h1v1h-1zM11 13h2v1h-2zM17 13h1v1h-1zM20 13h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1z"/>
@@ -942,7 +942,7 @@
 <path fill="#fcd297" d="M19 14h1v1h-1z"/>
 </g>
 <text x="171" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Heinze</text>
-<text x="171" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">RETOCADO</text>
+<text x="171" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a87900">CARA RETOCADA</text>
 <rect x="225" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(225 669) scale(4)">
 <path fill="#506c6f" d="M14 2h1v1h-1zM13 3h1v1h-1z"/>
@@ -962,7 +962,7 @@
 <path fill="#e6a65b" d="M11 14h1v1h-1z"/>
 </g>
 <text x="274" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Martino</text>
-<text x="274" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="274" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="328" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(328 669) scale(4)">
 <path fill="#040404" d="M11 2h6v1h-6zM9 3h3v1h-3zM17 3h2v1h-2zM8 4h2v1h-2zM8 5h1v1h-1zM20 5h1v1h-1zM8 6h1v1h-1zM13 6h3v1h-3zM21 6h2v1h-2zM12 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM7 8h1v1h-1zM11 8h2v1h-2zM21 8h2v1h-2zM7 9h2v1h-2zM12 9h1v1h-1zM22 9h1v1h-1zM7 10h1v1h-1zM12 10h2v1h-2zM16 10h1v1h-1zM22 10h1v1h-1zM7 11h6v1h-6zM16 11h2v1h-2zM22 11h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM17 12h3v1h-3zM21 12h2v1h-2zM7 13h2v1h-2zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM7 14h2v1h-2zM18 14h1v1h-1zM21 14h1v1h-1z"/>
@@ -983,7 +983,7 @@
 <path fill="#e6a55e" d="M10 14h1v1h-1z"/>
 </g>
 <text x="377" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Maxi Rodríguez</text>
-<text x="377" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="377" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="431" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(431 669) scale(4)">
 <path fill="#020303" d="M12 2h4v1h-4zM10 3h2v1h-2zM16 3h4v1h-4zM7 4h3v1h-3zM13 4h2v1h-2zM19 4h2v1h-2zM6 5h2v1h-2zM10 5h2v1h-2zM13 5h3v1h-3zM21 5h2v1h-2zM6 6h1v1h-1zM10 6h4v1h-4zM16 6h3v1h-3zM22 6h1v1h-1zM5 7h2v1h-2zM9 7h5v1h-5zM18 7h5v1h-5zM5 8h1v1h-1zM7 8h4v1h-4zM13 8h1v1h-1zM22 8h1v1h-1zM5 9h4v1h-4zM12 9h2v1h-2zM17 9h1v1h-1zM22 9h1v1h-1zM5 10h8v1h-8zM16 10h2v1h-2zM22 10h1v1h-1zM6 11h6v1h-6zM17 11h3v1h-3zM21 11h2v1h-2zM6 12h3v1h-3zM11 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM7 13h2v1h-2zM11 13h1v1h-1zM18 13h1v1h-1zM21 13h2v1h-2zM4 14h5v1h-5zM22 14h1v1h-1z"/>
@@ -1000,7 +1000,7 @@
 <path fill="#e6e5e0" d="M17 13h1v1h-1z"/>
 </g>
 <text x="480" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Scocco</text>
-<text x="480" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="480" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="546" y="625" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="557" y="651" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">ROSARIO CENTRAL</text>
 <rect x="553" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -1025,7 +1025,7 @@
 <path fill="#fc8209" d="M6 14h2v1h-2z"/>
 </g>
 <text x="602" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Broun</text>
-<text x="602" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="602" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="656" y="661" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
 <g transform="translate(656 669) scale(4)">
 <path fill="#1a1919" d="M10 1h3v1h-3zM14 1h1v1h-1zM16 1h1v1h-1zM8 2h2v1h-2zM17 2h2v1h-2zM7 3h2v1h-2zM19 3h1v1h-1zM6 4h2v1h-2zM19 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM20 5h1v1h-1zM5 6h2v1h-2zM5 7h2v1h-2zM7 8h1v1h-1zM16 10h1v1h-1z"/>
@@ -1041,7 +1041,7 @@
 <path fill="#95c0c4" d="M3 14h1v1h-1z"/>
 </g>
 <text x="705" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bauza</text>
-<text x="705" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">RETOCADO</text>
+<text x="705" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a87900">CARA RETOCADA</text>
 <rect x="759" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(759 669) scale(4)">
 <path fill="#060808" d="M13 2h4v1h-4zM10 3h4v1h-4zM16 3h2v1h-2zM9 4h2v1h-2zM18 4h4v1h-4zM8 5h1v1h-1zM22 5h1v1h-1zM10 6h2v1h-2zM14 6h4v1h-4zM19 6h2v1h-2zM22 6h1v1h-1zM6 7h1v1h-1zM13 7h3v1h-3zM18 7h3v1h-3zM22 7h2v1h-2zM6 8h1v1h-1zM8 8h2v1h-2zM12 8h2v1h-2zM16 8h5v1h-5zM22 8h2v1h-2zM5 9h1v1h-1zM7 9h2v1h-2zM10 9h4v1h-4zM18 9h2v1h-2zM21 9h3v1h-3zM4 10h1v1h-1zM7 10h1v1h-1zM10 10h4v1h-4zM15 10h2v1h-2zM21 10h3v1h-3zM4 11h1v1h-1zM10 11h3v1h-3zM15 11h3v1h-3zM21 11h1v1h-1zM5 12h1v1h-1zM7 12h6v1h-6zM17 12h2v1h-2zM20 12h2v1h-2zM5 13h5v1h-5zM12 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM5 14h5v1h-5zM20 14h2v1h-2z"/>
@@ -1063,7 +1063,7 @@
 <path fill="#e7a35b" d="M11 14h1v1h-1z"/>
 </g>
 <text x="808" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Palma</text>
-<text x="808" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="808" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="862" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(862 669) scale(4)">
 <path fill="#030202" d="M10 2h3v1h-3zM14 2h4v1h-4zM7 3h3v1h-3zM13 3h1v1h-1zM17 3h1v1h-1zM6 4h2v1h-2zM12 4h2v1h-2zM19 4h2v1h-2zM5 5h4v1h-4zM15 5h1v1h-1zM18 5h3v1h-3zM5 6h3v1h-3zM11 6h2v1h-2zM16 6h1v1h-1zM10 7h4v1h-4zM16 7h1v1h-1zM19 7h1v1h-1zM21 7h2v1h-2zM4 8h1v1h-1zM8 8h2v1h-2zM12 8h8v1h-8zM21 8h2v1h-2zM4 9h3v1h-3zM8 9h2v1h-2zM11 9h5v1h-5zM17 9h4v1h-4zM23 9h1v1h-1zM3 10h6v1h-6zM11 10h3v1h-3zM18 10h6v1h-6zM9 11h5v1h-5zM15 11h4v1h-4zM21 11h2v1h-2zM3 12h1v1h-1zM7 12h6v1h-6zM17 12h2v1h-2zM20 12h3v1h-3zM3 13h3v1h-3zM7 13h6v1h-6zM17 13h1v1h-1zM20 13h4v1h-4zM2 14h1v1h-1zM7 14h3v1h-3zM11 14h2v1h-2zM17 14h1v1h-1zM20 14h4v1h-4z"/>
@@ -1081,7 +1081,7 @@
 <path fill="#f9e1bb" d="M19 13h1v1h-1zM18 14h1v1h-1z"/>
 </g>
 <text x="911" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Kempes</text>
-<text x="911" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="911" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="965" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(965 669) scale(4)">
 <path fill="#060708" d="M12 2h5v1h-5zM9 3h3v1h-3zM16 3h3v1h-3zM8 4h1v1h-1zM19 4h1v1h-1zM7 5h1v1h-1zM19 5h2v1h-2zM6 6h1v1h-1zM20 6h1v1h-1zM6 7h1v1h-1zM21 7h1v1h-1zM21 8h1v1h-1zM6 9h1v1h-1zM21 9h1v1h-1zM6 10h1v1h-1zM8 10h4v1h-4zM16 10h2v1h-2zM21 10h1v1h-1zM6 11h1v1h-1zM8 11h4v1h-4zM17 11h2v1h-2zM20 11h2v1h-2zM6 12h3v1h-3zM11 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM17 13h1v1h-1zM20 13h2v1h-2zM4 14h4v1h-4zM21 14h1v1h-1z"/>
@@ -1099,7 +1099,7 @@
 <path fill="#f5d9b9" d="M18 12h1v1h-1z"/>
 </g>
 <text x="1014" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Ruben</text>
-<text x="1014" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1014" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1080" y="625" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="1091" y="651" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">ARGENTINOS</text>
 <rect x="1087" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -1121,7 +1121,7 @@
 <path fill="#9c844d" d="M14 14h1v1h-1z"/>
 </g>
 <text x="1136" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Vidallé</text>
-<text x="1136" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1136" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1190" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1190 669) scale(4)">
 <path fill="#060607" d="M15 2h4v1h-4zM11 3h4v1h-4zM17 3h1v1h-1zM19 3h2v1h-2zM8 4h4v1h-4zM17 4h1v1h-1zM20 4h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM21 5h1v1h-1zM7 6h1v1h-1zM13 6h3v1h-3zM18 6h3v1h-3zM22 6h1v1h-1zM7 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM6 8h1v1h-1zM9 8h3v1h-3zM13 8h2v1h-2zM21 8h1v1h-1zM23 8h1v1h-1zM5 9h2v1h-2zM11 9h3v1h-3zM22 9h2v1h-2zM4 10h2v1h-2zM7 10h6v1h-6zM16 10h3v1h-3zM22 10h1v1h-1zM4 11h2v1h-2zM7 11h6v1h-6zM18 11h2v1h-2zM21 11h2v1h-2zM3 12h1v1h-1zM8 12h5v1h-5zM18 12h1v1h-1zM21 12h1v1h-1zM3 13h1v1h-1zM7 13h2v1h-2zM11 13h2v1h-2zM18 13h1v1h-1zM21 13h2v1h-2zM4 14h5v1h-5zM22 14h1v1h-1z"/>
@@ -1141,7 +1141,7 @@
 <path fill="#f2b068" d="M10 14h1v1h-1z"/>
 </g>
 <text x="1239" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sorín</text>
-<text x="1239" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1239" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1293" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1293 669) scale(4)">
 <path fill="#000000" d="M12 2h5v1h-5zM11 3h2v1h-2zM17 3h2v1h-2zM8 4h3v1h-3zM19 4h2v1h-2zM8 5h1v1h-1zM14 5h2v1h-2zM20 5h2v1h-2zM6 6h2v1h-2zM12 6h8v1h-8zM21 6h2v1h-2zM6 7h2v1h-2zM10 7h4v1h-4zM18 7h6v1h-6zM6 8h1v1h-1zM9 8h4v1h-4zM21 8h3v1h-3zM4 9h2v1h-2zM8 9h5v1h-5zM22 9h2v1h-2zM3 10h1v1h-1zM7 10h2v1h-2zM16 10h3v1h-3zM22 10h1v1h-1zM3 11h1v1h-1zM7 11h6v1h-6zM17 11h3v1h-3zM21 11h2v1h-2zM3 12h2v1h-2zM6 12h4v1h-4zM12 12h1v1h-1zM18 12h2v1h-2zM21 12h2v1h-2zM4 13h6v1h-6zM12 13h1v1h-1zM18 13h2v1h-2zM21 13h1v1h-1zM4 14h6v1h-6zM13 14h1v1h-1zM22 14h1v1h-1z"/>
@@ -1160,7 +1160,7 @@
 <path fill="#ffe49a" d="M12 14h1v1h-1z"/>
 </g>
 <text x="1342" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Batista</text>
-<text x="1342" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1342" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1396" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1396 669) scale(4)">
 <path fill="#010101" d="M10 2h4v1h-4zM16 2h3v1h-3zM9 3h3v1h-3zM13 3h3v1h-3zM18 3h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM15 4h1v1h-1zM19 4h2v1h-2zM5 5h4v1h-4zM12 5h1v1h-1zM15 5h2v1h-2zM19 5h3v1h-3zM11 6h3v1h-3zM16 6h2v1h-2zM22 6h2v1h-2zM5 7h1v1h-1zM7 7h11v1h-11zM23 7h1v1h-1zM4 8h1v1h-1zM7 8h14v1h-14zM23 8h1v1h-1zM3 9h3v1h-3zM8 9h2v1h-2zM12 9h2v1h-2zM15 9h2v1h-2zM18 9h1v1h-1zM20 9h4v1h-4zM2 10h2v1h-2zM6 10h3v1h-3zM10 10h3v1h-3zM14 10h3v1h-3zM21 10h2v1h-2zM2 11h2v1h-2zM7 11h5v1h-5zM15 11h3v1h-3zM21 11h2v1h-2zM2 12h3v1h-3zM7 12h5v1h-5zM16 12h2v1h-2zM20 12h4v1h-4zM4 13h5v1h-5zM11 13h1v1h-1zM17 13h1v1h-1zM20 13h3v1h-3zM2 14h7v1h-7z"/>
@@ -1183,7 +1183,7 @@
 <path fill="#f2b16b" d="M10 14h1v1h-1z"/>
 </g>
 <text x="1445" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Maradona</text>
-<text x="1445" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1445" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1499" y="661" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1499 669) scale(4)">
 <path fill="#060606" d="M11 2h3v1h-3zM8 3h3v1h-3zM13 3h6v1h-6zM6 4h2v1h-2zM10 4h2v1h-2zM16 4h1v1h-1zM18 4h3v1h-3zM6 5h1v1h-1zM14 5h2v1h-2zM20 5h2v1h-2zM5 6h2v1h-2zM12 6h5v1h-5zM21 6h1v1h-1zM4 7h5v1h-5zM10 7h8v1h-8zM19 7h1v1h-1zM22 7h1v1h-1zM7 8h13v1h-13zM22 8h1v1h-1zM3 9h1v1h-1zM7 9h2v1h-2zM11 9h2v1h-2zM17 9h6v1h-6zM4 10h2v1h-2zM11 10h2v1h-2zM14 10h2v1h-2zM20 10h2v1h-2zM3 11h1v1h-1zM9 11h3v1h-3zM14 11h4v1h-4zM19 11h3v1h-3zM3 12h1v1h-1zM6 12h6v1h-6zM16 12h2v1h-2zM19 12h2v1h-2zM3 13h5v1h-5zM10 13h2v1h-2zM16 13h2v1h-2zM19 13h2v1h-2zM4 14h4v1h-4zM16 14h2v1h-2zM20 14h2v1h-2z"/>
@@ -1201,7 +1201,7 @@
 <path fill="#f8ead7" d="M15 14h1v1h-1z"/>
 </g>
 <text x="1548" y="773" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Borghi</text>
-<text x="1548" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1548" y="790" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="12" y="806" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="23" y="832" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">TALLERES</text>
 <rect x="19" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -1221,7 +1221,7 @@
 <path fill="#f9dcb4" d="M19 13h1v1h-1zM19 14h1v1h-1z"/>
 </g>
 <text x="68" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Herrera</text>
-<text x="68" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="68" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="122" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(122 850) scale(4)">
 <path fill="#030303" d="M12 2h6v1h-6zM10 3h3v1h-3zM18 3h2v1h-2zM9 4h6v1h-6zM19 4h2v1h-2zM8 5h3v1h-3zM13 5h4v1h-4zM20 5h2v1h-2zM7 6h3v1h-3zM11 6h1v1h-1zM14 6h1v1h-1zM16 6h4v1h-4zM21 6h2v1h-2zM6 7h3v1h-3zM10 7h3v1h-3zM19 7h2v1h-2zM22 7h1v1h-1zM6 8h7v1h-7zM22 8h1v1h-1zM6 9h7v1h-7zM15 9h2v1h-2zM22 9h1v1h-1zM6 10h7v1h-7zM15 10h3v1h-3zM22 10h1v1h-1zM6 11h4v1h-4zM12 11h1v1h-1zM18 11h2v1h-2zM21 11h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h2v1h-2zM5 14h4v1h-4zM22 14h1v1h-1z"/>
@@ -1244,7 +1244,7 @@
 <path fill="#fbfbfa" d="M17 12h1v1h-1zM17 13h1v1h-1z"/>
 </g>
 <text x="171" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Gandolfi</text>
-<text x="171" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="171" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="225" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(225 850) scale(4)">
 <path fill="#020202" d="M14 2h4v1h-4zM11 3h3v1h-3zM17 3h2v1h-2zM9 4h3v1h-3zM19 4h2v1h-2zM12 5h2v1h-2zM20 5h1v1h-1zM7 6h2v1h-2zM12 6h1v1h-1zM16 6h3v1h-3zM21 6h1v1h-1zM6 7h1v1h-1zM10 7h2v1h-2zM15 7h1v1h-1zM18 7h5v1h-5zM5 8h1v1h-1zM9 8h1v1h-1zM14 8h4v1h-4zM20 8h4v1h-4zM5 9h2v1h-2zM10 9h5v1h-5zM21 9h3v1h-3zM5 10h3v1h-3zM13 10h2v1h-2zM21 10h2v1h-2zM5 11h1v1h-1zM7 11h2v1h-2zM12 11h2v1h-2zM15 11h2v1h-2zM21 11h2v1h-2zM4 12h1v1h-1zM10 12h3v1h-3zM16 12h3v1h-3zM20 12h3v1h-3zM5 13h1v1h-1zM9 13h4v1h-4zM18 13h1v1h-1zM20 13h1v1h-1zM5 14h6v1h-6zM12 14h1v1h-1zM18 14h1v1h-1z"/>
@@ -1261,7 +1261,7 @@
 <path fill="#616261" d="M17 13h1v1h-1zM17 14h1v1h-1z"/>
 </g>
 <text x="274" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Valencia</text>
-<text x="274" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="274" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="328" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(328 850) scale(4)">
 <path fill="#000000" d="M11 2h7v1h-7zM9 3h3v1h-3zM18 3h2v1h-2zM8 4h2v1h-2zM19 4h1v1h-1zM7 5h2v1h-2zM13 5h5v1h-5zM20 5h2v1h-2zM6 6h1v1h-1zM18 6h5v1h-5zM5 7h2v1h-2zM21 7h2v1h-2zM5 8h8v1h-8zM21 8h2v1h-2zM5 9h1v1h-1zM10 9h3v1h-3zM21 9h1v1h-1zM5 10h2v1h-2zM9 10h4v1h-4zM16 10h1v1h-1zM21 10h1v1h-1zM6 11h7v1h-7zM16 11h2v1h-2zM21 11h1v1h-1zM6 12h4v1h-4zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM6 13h3v1h-3zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM6 14h3v1h-3zM18 14h1v1h-1zM20 14h2v1h-2z"/>
@@ -1283,7 +1283,7 @@
 <path fill="#e9e8ea" d="M16 13h1v1h-1z"/>
 </g>
 <text x="377" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Willington</text>
-<text x="377" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="377" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="431" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(431 850) scale(4)">
 <path fill="#4b6463" d="M11 2h1v1h-1zM3 10h1v1h-1zM3 11h1v1h-1z"/>
@@ -1304,7 +1304,7 @@
 <path fill="#322b20" d="M17 14h1v1h-1z"/>
 </g>
 <text x="480" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Bravo</text>
-<text x="480" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="480" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="546" y="806" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="557" y="832" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">BELGRANO</text>
 <rect x="553" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -1323,7 +1323,7 @@
 <path fill="#f47a03" d="M6 14h3v1h-3z"/>
 </g>
 <text x="602" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Olave</text>
-<text x="602" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="602" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="656" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(656 850) scale(4)">
 <path fill="#040202" d="M11 2h6v1h-6zM9 3h3v1h-3zM17 3h2v1h-2zM8 4h2v1h-2zM18 4h2v1h-2zM8 5h1v1h-1zM12 5h3v1h-3zM20 5h2v1h-2zM7 6h1v1h-1zM10 6h8v1h-8zM21 6h1v1h-1zM6 7h2v1h-2zM10 7h4v1h-4zM15 7h6v1h-6zM22 7h1v1h-1zM6 8h2v1h-2zM9 8h5v1h-5zM19 8h4v1h-4zM6 9h5v1h-5zM21 9h2v1h-2zM6 10h6v1h-6zM15 10h2v1h-2zM21 10h1v1h-1zM7 11h5v1h-5zM15 11h4v1h-4zM21 11h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM17 12h5v1h-5zM8 13h1v1h-1zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM5 14h4v1h-4zM17 14h2v1h-2zM20 14h2v1h-2z"/>
@@ -1338,7 +1338,7 @@
 <path fill="#95b9b8" d="M4 14h1v1h-1z"/>
 </g>
 <text x="705" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Aveldaño</text>
-<text x="705" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="705" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="759" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(759 850) scale(4)">
 <path fill="#060708" d="M12 2h7v1h-7zM10 3h3v1h-3zM18 3h2v1h-2zM9 4h2v1h-2zM20 4h2v1h-2zM21 5h1v1h-1zM8 6h1v1h-1zM14 6h2v1h-2zM21 6h2v1h-2zM8 7h1v1h-1zM13 7h1v1h-1zM16 7h2v1h-2zM22 7h1v1h-1zM7 8h1v1h-1zM13 8h1v1h-1zM18 8h5v1h-5zM7 9h1v1h-1zM13 9h1v1h-1zM21 9h1v1h-1zM7 10h1v1h-1zM12 10h2v1h-2zM21 10h1v1h-1zM7 11h1v1h-1zM10 11h3v1h-3zM15 11h3v1h-3zM21 11h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM7 13h1v1h-1zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM8 14h1v1h-1zM17 14h2v1h-2zM20 14h2v1h-2z"/>
@@ -1356,7 +1356,7 @@
 <path fill="#142324" d="M7 14h1v1h-1z"/>
 </g>
 <text x="808" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Farré</text>
-<text x="808" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="808" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="862" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(862 850) scale(4)">
 <path fill="#030404" d="M12 2h4v1h-4zM9 3h4v1h-4zM15 3h3v1h-3zM9 4h2v1h-2zM18 4h1v1h-1zM7 5h5v1h-5zM14 5h2v1h-2zM19 5h3v1h-3zM6 6h3v1h-3zM12 6h6v1h-6zM19 6h4v1h-4zM6 7h2v1h-2zM10 7h5v1h-5zM16 7h2v1h-2zM20 7h3v1h-3zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h6v1h-6zM16 8h5v1h-5zM22 8h1v1h-1zM4 9h2v1h-2zM9 9h4v1h-4zM15 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM4 10h6v1h-6zM12 10h1v1h-1zM21 10h3v1h-3zM4 11h2v1h-2zM7 11h6v1h-6zM15 11h3v1h-3zM21 11h2v1h-2zM4 12h9v1h-9zM17 12h2v1h-2zM20 12h3v1h-3zM6 13h3v1h-3zM11 13h2v1h-2zM17 13h1v1h-1zM20 13h2v1h-2zM6 14h3v1h-3zM17 14h1v1h-1zM20 14h2v1h-2z"/>
@@ -1374,7 +1374,7 @@
 <path fill="#3a555c" d="M4 14h1v1h-1z"/>
 </g>
 <text x="911" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Artime</text>
-<text x="911" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="911" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="965" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(965 850) scale(4)">
 <path fill="#080909" d="M9 2h2v1h-2zM12 2h2v1h-2zM17 2h1v1h-1zM6 3h2v1h-2zM9 3h2v1h-2zM13 3h3v1h-3zM17 3h1v1h-1zM20 3h1v1h-1zM6 4h6v1h-6zM13 4h5v1h-5zM19 4h2v1h-2zM22 4h1v1h-1zM6 5h8v1h-8zM15 5h8v1h-8zM4 6h2v1h-2zM8 6h1v1h-1zM10 6h4v1h-4zM16 6h5v1h-5zM22 6h1v1h-1zM4 7h3v1h-3zM9 7h13v1h-13zM5 8h7v1h-7zM16 8h6v1h-6zM5 9h7v1h-7zM21 9h1v1h-1zM5 10h8v1h-8zM14 10h2v1h-2zM21 10h1v1h-1zM5 11h7v1h-7zM14 11h3v1h-3zM21 11h1v1h-1zM5 12h7v1h-7zM14 12h4v1h-4zM20 12h2v1h-2zM6 13h2v1h-2zM11 13h1v1h-1zM16 13h2v1h-2zM19 13h2v1h-2zM7 14h1v1h-1zM11 14h1v1h-1zM16 14h2v1h-2zM20 14h1v1h-1z"/>
@@ -1391,7 +1391,7 @@
 <path fill="#f9b058" d="M9 14h1v1h-1z"/>
 </g>
 <text x="1014" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Suárez</text>
-<text x="1014" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1014" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1080" y="806" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="1091" y="832" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">LANÚS</text>
 <rect x="1087" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -1412,7 +1412,7 @@
 <path fill="#e3b872" d="M21 14h1v1h-1z"/>
 </g>
 <text x="1136" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Marchesín</text>
-<text x="1136" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1136" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1190" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1190 850) scale(4)">
 <path fill="#050606" d="M11 2h8v1h-8zM10 3h2v1h-2zM18 3h2v1h-2zM8 4h3v1h-3zM16 4h1v1h-1zM20 4h2v1h-2zM8 5h1v1h-1zM12 5h6v1h-6zM20 5h2v1h-2zM6 6h2v1h-2zM11 6h10v1h-10zM22 6h2v1h-2zM6 7h2v1h-2zM9 7h5v1h-5zM20 7h4v1h-4zM7 8h7v1h-7zM22 8h2v1h-2zM7 9h6v1h-6zM22 9h2v1h-2zM7 10h6v1h-6zM15 10h2v1h-2zM22 10h1v1h-1zM7 11h3v1h-3zM12 11h1v1h-1zM15 11h4v1h-4zM22 11h1v1h-1zM7 12h2v1h-2zM12 12h1v1h-1zM17 12h3v1h-3zM21 12h2v1h-2zM7 13h2v1h-2zM12 13h1v1h-1zM17 13h2v1h-2zM21 13h1v1h-1zM4 14h5v1h-5zM18 14h1v1h-1zM21 14h2v1h-2z"/>
@@ -1431,7 +1431,7 @@
 <path fill="#f4ddbf" d="M19 13h1v1h-1zM16 14h1v1h-1z"/>
 </g>
 <text x="1239" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Goltz</text>
-<text x="1239" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1239" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1293" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1293 850) scale(4)">
 <path fill="#000000" d="M11 2h7v1h-7zM8 3h4v1h-4zM18 3h2v1h-2zM7 4h2v1h-2zM19 4h2v1h-2zM7 5h1v1h-1zM6 6h1v1h-1zM18 6h2v1h-2zM16 7h2v1h-2zM20 7h1v1h-1zM14 8h2v1h-2zM21 8h1v1h-1zM14 9h2v1h-2zM21 9h1v1h-1zM3 10h1v1h-1zM13 10h1v1h-1zM21 10h1v1h-1zM3 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM21 11h1v1h-1zM3 12h1v1h-1zM8 12h4v1h-4zM16 12h2v1h-2zM21 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM11 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1z"/>
@@ -1458,7 +1458,7 @@
 <path fill="#f5e5ce" d="M18 14h1v1h-1z"/>
 </g>
 <text x="1342" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Valeri</text>
-<text x="1342" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1342" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1396" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1396 850) scale(4)">
 <path fill="#030202" d="M11 2h7v1h-7zM9 3h3v1h-3zM16 3h3v1h-3zM8 4h2v1h-2zM19 4h2v1h-2zM7 5h2v1h-2zM14 5h4v1h-4zM20 5h2v1h-2zM7 6h1v1h-1zM10 6h8v1h-8zM21 6h1v1h-1zM7 7h1v1h-1zM13 7h1v1h-1zM17 7h4v1h-4zM22 7h1v1h-1zM6 8h1v1h-1zM13 8h1v1h-1zM19 8h4v1h-4zM6 9h4v1h-4zM11 9h2v1h-2zM22 9h1v1h-1zM6 10h7v1h-7zM15 10h2v1h-2zM22 10h1v1h-1zM6 11h3v1h-3zM11 11h2v1h-2zM15 11h3v1h-3zM22 11h1v1h-1zM7 12h2v1h-2zM11 12h2v1h-2zM18 12h4v1h-4zM7 13h2v1h-2zM11 13h2v1h-2zM18 13h1v1h-1zM20 13h2v1h-2zM4 14h5v1h-5zM20 14h2v1h-2z"/>
@@ -1479,7 +1479,7 @@
 <path fill="#12100a" d="M18 14h1v1h-1z"/>
 </g>
 <text x="1445" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Acosta</text>
-<text x="1445" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1445" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1499" y="842" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1499 850) scale(4)">
 <path fill="#050404" d="M11 2h6v1h-6zM9 3h3v1h-3zM17 3h3v1h-3zM8 4h2v1h-2zM19 4h1v1h-1zM7 5h2v1h-2zM20 5h2v1h-2zM7 6h1v1h-1zM21 6h2v1h-2zM5 7h1v1h-1zM22 7h1v1h-1zM5 8h1v1h-1zM22 8h1v1h-1zM5 9h1v1h-1zM22 9h1v1h-1zM5 10h1v1h-1zM8 10h4v1h-4zM15 10h2v1h-2zM22 10h1v1h-1zM5 11h2v1h-2zM8 11h4v1h-4zM15 11h4v1h-4zM20 11h3v1h-3zM5 12h4v1h-4zM11 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM6 13h2v1h-2zM11 13h1v1h-1zM17 13h2v1h-2zM20 13h2v1h-2zM6 14h2v1h-2zM18 14h1v1h-1zM21 14h1v1h-1z"/>
@@ -1496,7 +1496,7 @@
 <path fill="#506c70" d="M22 14h1v1h-1z"/>
 </g>
 <text x="1548" y="954" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sand</text>
-<text x="1548" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1548" y="971" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="12" y="987" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="23" y="1013" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">BANFIELD</text>
 <rect x="19" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -1515,7 +1515,7 @@
 <path fill="#8e723d" d="M10 13h1v1h-1zM10 14h1v1h-1z"/>
 </g>
 <text x="68" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Lucchetti</text>
-<text x="68" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="68" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="122" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(122 1031) scale(4)">
 <path fill="#020202" d="M11 2h8v1h-8zM10 3h2v1h-2zM15 3h1v1h-1zM18 3h3v1h-3zM8 4h2v1h-2zM21 4h2v1h-2zM8 5h2v1h-2zM13 5h5v1h-5zM22 5h2v1h-2zM7 6h2v1h-2zM11 6h13v1h-13zM7 7h2v1h-2zM12 7h1v1h-1zM18 7h6v1h-6zM7 8h1v1h-1zM10 8h3v1h-3zM19 8h1v1h-1zM21 8h2v1h-2zM7 9h1v1h-1zM9 9h2v1h-2zM12 9h1v1h-1zM15 9h2v1h-2zM22 9h1v1h-1zM7 10h5v1h-5zM15 10h3v1h-3zM22 10h1v1h-1zM7 11h2v1h-2zM11 11h1v1h-1zM17 11h2v1h-2zM20 11h3v1h-3zM7 12h2v1h-2zM17 12h2v1h-2zM20 12h2v1h-2zM7 13h2v1h-2zM17 13h2v1h-2zM21 13h1v1h-1zM4 14h5v1h-5zM21 14h1v1h-1z"/>
@@ -1532,7 +1532,7 @@
 <path fill="#c7965a" d="M11 12h1v1h-1z"/>
 </g>
 <text x="171" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Sanguinetti</text>
-<text x="171" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="171" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="225" y="1023" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
 <g transform="translate(225 1031) scale(4)">
 <path fill="#0d0605" d="M11 2h7v1h-7zM10 3h3v1h-3zM17 3h3v1h-3zM10 4h1v1h-1zM19 4h1v1h-1zM8 5h2v1h-2zM15 5h2v1h-2zM20 5h2v1h-2zM7 6h3v1h-3zM12 6h3v1h-3zM18 6h2v1h-2zM23 6h1v1h-1zM6 7h2v1h-2zM18 7h2v1h-2zM23 7h1v1h-1zM7 8h1v1h-1zM10 8h3v1h-3zM16 8h2v1h-2zM21 8h1v1h-1zM23 8h1v1h-1zM5 9h6v1h-6zM14 9h4v1h-4zM21 9h1v1h-1zM23 9h1v1h-1zM6 10h4v1h-4zM12 10h3v1h-3zM22 10h1v1h-1zM6 11h1v1h-1zM11 11h4v1h-4zM16 11h3v1h-3zM22 11h1v1h-1zM5 12h9v1h-9zM17 12h2v1h-2zM20 12h3v1h-3zM6 13h4v1h-4zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h2v1h-2zM4 14h2v1h-2zM7 14h3v1h-3zM21 14h1v1h-1z"/>
@@ -1550,7 +1550,7 @@
 <path fill="#846d45" d="M18 14h1v1h-1z"/>
 </g>
 <text x="274" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Erviti</text>
-<text x="274" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">RETOCADO</text>
+<text x="274" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a87900">CARA RETOCADA</text>
 <rect x="328" y="1023" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
 <g transform="translate(328 1031) scale(4)">
 <path fill="#020303" d="M12 2h4v1h-4zM10 3h9v1h-9zM8 4h2v1h-2zM11 4h3v1h-3zM16 4h1v1h-1zM18 4h2v1h-2zM7 5h2v1h-2zM13 5h1v1h-1zM15 5h1v1h-1zM20 5h2v1h-2zM6 6h2v1h-2zM10 6h1v1h-1zM14 6h4v1h-4zM20 6h3v1h-3zM6 7h7v1h-7zM15 7h4v1h-4zM21 7h1v1h-1zM6 8h2v1h-2zM9 8h5v1h-5zM15 8h7v1h-7zM4 9h3v1h-3zM11 9h6v1h-6zM18 9h6v1h-6zM4 10h2v1h-2zM8 10h6v1h-6zM19 10h1v1h-1zM21 10h3v1h-3zM4 11h3v1h-3zM8 11h6v1h-6zM16 11h3v1h-3zM21 11h2v1h-2zM5 12h8v1h-8zM16 12h1v1h-1zM18 12h1v1h-1zM20 12h3v1h-3zM5 13h4v1h-4zM11 13h2v1h-2zM18 13h1v1h-1zM20 13h1v1h-1zM5 14h4v1h-4zM11 14h2v1h-2zM18 14h1v1h-1zM21 14h1v1h-1z"/>
@@ -1567,7 +1567,7 @@
 <path fill="#6e888c" d="M21 13h1v1h-1z"/>
 </g>
 <text x="377" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Garrafa Sánchez</text>
-<text x="377" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">RETOCADO</text>
+<text x="377" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a87900">CARA RETOCADA</text>
 <rect x="431" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(431 1031) scale(4)">
 <path fill="#050606" d="M13 2h1v1h-1zM15 2h3v1h-3zM9 3h11v1h-11zM9 4h1v1h-1zM19 4h2v1h-2zM8 5h1v1h-1zM12 5h2v1h-2zM17 5h1v1h-1zM21 5h2v1h-2zM7 6h2v1h-2zM11 6h4v1h-4zM16 6h1v1h-1zM21 6h2v1h-2zM7 7h1v1h-1zM13 7h5v1h-5zM19 7h4v1h-4zM6 8h2v1h-2zM9 8h2v1h-2zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h4v1h-4zM6 9h1v1h-1zM8 9h5v1h-5zM21 9h2v1h-2zM6 10h1v1h-1zM8 10h6v1h-6zM15 10h3v1h-3zM21 10h1v1h-1zM7 11h6v1h-6zM15 11h4v1h-4zM21 11h1v1h-1zM7 12h3v1h-3zM12 12h1v1h-1zM17 12h2v1h-2zM20 12h2v1h-2zM7 13h3v1h-3zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM5 14h1v1h-1zM8 14h2v1h-2z"/>
@@ -1587,10 +1587,10 @@
 <path fill="#382a19" d="M21 14h1v1h-1z"/>
 </g>
 <text x="480" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Cvitanich</text>
-<text x="480" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="480" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="546" y="987" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="557" y="1013" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">FERRO</text>
-<rect x="553" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<rect x="553" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(553 1031) scale(4)">
 <path fill="#040506" d="M13 2h7v1h-7zM11 3h2v1h-2zM19 3h3v1h-3zM10 4h2v1h-2zM17 4h2v1h-2zM21 4h2v1h-2zM9 5h2v1h-2zM15 5h2v1h-2zM21 5h3v1h-3zM9 6h2v1h-2zM13 6h3v1h-3zM20 6h4v1h-4zM12 7h4v1h-4zM20 7h4v1h-4zM7 8h7v1h-7zM17 8h2v1h-2zM22 8h1v1h-1zM7 9h1v1h-1zM10 9h7v1h-7zM22 9h1v1h-1zM7 10h2v1h-2zM10 10h4v1h-4zM16 10h3v1h-3zM22 10h1v1h-1zM8 11h6v1h-6zM18 11h2v1h-2zM21 11h1v1h-1zM8 12h3v1h-3zM13 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h6v1h-6zM13 13h1v1h-1zM18 13h1v1h-1zM21 13h2v1h-2zM4 14h2v1h-2zM10 14h1v1h-1zM22 14h1v1h-1z"/>
 <path fill="#3e372e" d="M13 3h6v1h-6zM12 4h3v1h-3zM16 4h1v1h-1zM19 4h1v1h-1zM11 5h4v1h-4zM18 5h3v1h-3zM11 6h2v1h-2zM16 6h4v1h-4zM9 7h2v1h-2zM16 7h3v1h-3zM15 8h2v1h-2zM9 9h1v1h-1zM19 13h1v1h-1z"/>
@@ -1609,7 +1609,7 @@
 <path fill="#fc8408" d="M6 14h4v1h-4z"/>
 </g>
 <text x="602" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Barisio</text>
-<text x="602" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">PENDIENTE</text>
+<text x="602" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="656" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(656 1031) scale(4)">
 <path fill="#080506" d="M11 2h8v1h-8zM10 3h2v1h-2zM18 3h3v1h-3zM8 4h2v1h-2zM21 4h2v1h-2zM8 5h2v1h-2zM13 5h7v1h-7zM22 5h2v1h-2zM7 6h3v1h-3zM13 6h8v1h-8zM22 6h2v1h-2zM7 7h1v1h-1zM18 7h3v1h-3zM22 7h2v1h-2zM7 8h1v1h-1zM10 8h4v1h-4zM22 8h1v1h-1zM7 9h5v1h-5zM13 9h1v1h-1zM22 9h1v1h-1zM7 10h6v1h-6zM16 10h2v1h-2zM22 10h1v1h-1zM7 11h3v1h-3zM12 11h1v1h-1zM17 11h3v1h-3zM21 11h2v1h-2zM7 12h3v1h-3zM12 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM5 13h5v1h-5zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h5v1h-5zM22 14h1v1h-1z"/>
@@ -1630,7 +1630,7 @@
 <path fill="#e9ae62" d="M11 14h1v1h-1z"/>
 </g>
 <text x="705" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Cúper</text>
-<text x="705" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="705" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="759" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(759 1031) scale(4)">
 <path fill="#000000" d="M10 2h7v1h-7zM9 3h3v1h-3zM16 3h2v1h-2zM19 3h2v1h-2zM8 4h2v1h-2zM17 4h3v1h-3zM21 4h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM21 5h2v1h-2zM6 6h2v1h-2zM11 6h2v1h-2zM17 6h1v1h-1zM22 6h2v1h-2zM6 7h1v1h-1zM11 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM23 7h1v1h-1zM6 8h1v1h-1zM15 8h3v1h-3zM19 8h3v1h-3zM23 8h1v1h-1zM4 9h2v1h-2zM8 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM18 9h4v1h-4zM4 10h1v1h-1zM7 10h2v1h-2zM12 10h2v1h-2zM20 10h2v1h-2zM3 11h4v1h-4zM11 11h3v1h-3zM15 11h3v1h-3zM21 11h2v1h-2zM3 12h3v1h-3zM9 12h4v1h-4zM17 12h2v1h-2zM20 12h2v1h-2zM4 13h6v1h-6zM12 13h1v1h-1zM17 13h2v1h-2zM20 13h1v1h-1zM6 14h4v1h-4zM12 14h1v1h-1zM17 14h2v1h-2zM20 14h2v1h-2z"/>
@@ -1649,7 +1649,7 @@
 <path fill="#f5f2f0" d="M16 14h1v1h-1z"/>
 </g>
 <text x="808" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Saccardi</text>
-<text x="808" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="808" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="862" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(862 1031) scale(4)">
 <path fill="#293d3f" d="M13 2h1v1h-1z"/>
@@ -1667,8 +1667,8 @@
 <path fill="#edecec" d="M16 13h1v1h-1zM16 14h1v1h-1z"/>
 </g>
 <text x="911" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Márcico</text>
-<text x="911" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
-<rect x="965" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<text x="911" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
+<rect x="965" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(965 1031) scale(4)">
 <path fill="#050505" d="M11 2h8v1h-8zM9 3h2v1h-2zM14 3h6v1h-6zM8 4h1v1h-1zM10 4h1v1h-1zM19 4h2v1h-2zM7 5h2v1h-2zM16 5h1v1h-1zM20 5h1v1h-1zM6 6h2v1h-2zM11 6h2v1h-2zM15 6h1v1h-1zM19 6h4v1h-4zM6 7h1v1h-1zM13 7h4v1h-4zM18 7h5v1h-5zM5 8h3v1h-3zM10 8h1v1h-1zM13 8h3v1h-3zM17 8h7v1h-7zM5 9h6v1h-6zM12 9h3v1h-3zM16 9h2v1h-2zM20 9h4v1h-4zM5 10h5v1h-5zM12 10h2v1h-2zM22 10h2v1h-2zM4 11h4v1h-4zM11 11h3v1h-3zM16 11h3v1h-3zM22 11h2v1h-2zM4 12h3v1h-3zM10 12h3v1h-3zM16 12h4v1h-4zM21 12h2v1h-2zM4 13h10v1h-10zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h5v1h-5zM12 14h2v1h-2zM18 14h1v1h-1zM21 14h2v1h-2z"/>
 <path fill="#52483c" d="M11 3h2v1h-2zM9 4h1v1h-1zM11 4h6v1h-6zM18 4h1v1h-1zM9 5h3v1h-3zM14 5h2v1h-2zM18 5h1v1h-1zM9 6h2v1h-2zM18 6h1v1h-1zM7 7h6v1h-6zM8 8h2v1h-2zM11 8h1v1h-1zM11 9h1v1h-1zM10 10h2v1h-2zM10 11h1v1h-1zM8 12h1v1h-1z"/>
@@ -1684,7 +1684,7 @@
 <path fill="#35464b" d="M22 13h1v1h-1z"/>
 </g>
 <text x="1014" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Juárez</text>
-<text x="1014" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">PENDIENTE</text>
+<text x="1014" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1080" y="987" width="523" height="173" fill="#1d395a" rx="6" stroke="#517791"/>
 <text x="1091" y="1013" font-size="19" fill="white" font-weight="bold" font-family="sans-serif">PLATENSE</text>
 <rect x="1087" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
@@ -1708,7 +1708,7 @@
 <path fill="#fa8109" d="M6 14h4v1h-4z"/>
 </g>
 <text x="1136" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Cozzi</text>
-<text x="1136" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1136" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1190" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1190 1031) scale(4)">
 <path fill="#080808" d="M12 2h7v1h-7zM10 3h2v1h-2zM18 3h3v1h-3zM9 4h2v1h-2zM14 4h4v1h-4zM20 4h2v1h-2zM9 5h1v1h-1zM12 5h2v1h-2zM17 5h3v1h-3zM21 5h2v1h-2zM8 6h1v1h-1zM13 6h4v1h-4zM18 6h5v1h-5zM8 7h1v1h-1zM11 7h3v1h-3zM18 7h6v1h-6zM7 8h1v1h-1zM12 8h2v1h-2zM21 8h3v1h-3zM7 9h1v1h-1zM9 9h3v1h-3zM13 9h1v1h-1zM22 9h1v1h-1zM7 10h6v1h-6zM16 10h2v1h-2zM22 10h1v1h-1zM7 11h3v1h-3zM12 11h1v1h-1zM16 11h4v1h-4zM21 11h2v1h-2zM7 12h3v1h-3zM12 12h1v1h-1zM18 12h2v1h-2zM21 12h1v1h-1zM7 13h3v1h-3zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h6v1h-6zM22 14h1v1h-1z"/>
@@ -1724,7 +1724,7 @@
 <path fill="#fdffff" d="M19 13h1v1h-1z"/>
 </g>
 <text x="1239" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Wergifker</text>
-<text x="1239" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
+<text x="1239" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1293" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1293 1031) scale(4)">
 <path fill="#070706" d="M13 2h6v1h-6zM12 3h1v1h-1zM18 3h2v1h-2zM9 4h1v1h-1zM11 4h1v1h-1zM15 4h2v1h-2zM19 4h3v1h-3zM8 5h4v1h-4zM14 5h2v1h-2zM21 5h2v1h-2zM7 6h2v1h-2zM14 6h2v1h-2zM17 6h2v1h-2zM7 7h2v1h-2zM17 7h4v1h-4zM22 7h2v1h-2zM6 8h1v1h-1zM9 8h3v1h-3zM16 8h1v1h-1zM20 8h4v1h-4zM6 9h1v1h-1zM9 9h3v1h-3zM13 9h3v1h-3zM21 9h2v1h-2zM6 10h1v1h-1zM12 10h4v1h-4zM21 10h2v1h-2zM5 11h3v1h-3zM10 11h4v1h-4zM16 11h3v1h-3zM22 11h1v1h-1zM5 12h9v1h-9zM18 12h2v1h-2zM21 12h2v1h-2zM6 13h4v1h-4zM12 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM5 14h5v1h-5zM12 14h1v1h-1zM18 14h1v1h-1zM21 14h2v1h-2z"/>
@@ -1744,8 +1744,8 @@
 <path fill="#ebeaeb" d="M19 13h1v1h-1zM16 14h1v1h-1z"/>
 </g>
 <text x="1342" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Espina</text>
-<text x="1342" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a7f5b8">REFERENCIA</text>
-<rect x="1396" y="1023" width="98" height="91" fill="#c8e4ed" stroke="#8c9ca7" stroke-width="1"/>
+<text x="1342" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
+<rect x="1396" y="1023" width="98" height="91" fill="#d9f4dc" stroke="#77c69a" stroke-width="1"/>
 <g transform="translate(1396 1031) scale(4)">
 <path fill="#0f0d0c" d="M11 2h7v1h-7zM10 3h2v1h-2zM17 3h4v1h-4zM9 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM20 4h2v1h-2zM12 5h6v1h-6zM21 5h2v1h-2zM18 6h4v1h-4zM7 7h1v1h-1zM20 7h3v1h-3zM7 8h1v1h-1zM22 8h1v1h-1zM7 9h1v1h-1zM22 9h1v1h-1zM7 10h1v1h-1zM16 10h3v1h-3zM22 10h1v1h-1zM7 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM7 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM4 14h2v1h-2zM7 14h2v1h-2zM22 14h1v1h-1z"/>
 <path fill="#3d372e" d="M12 3h1v1h-1zM15 3h2v1h-2zM12 4h1v1h-1zM18 4h1v1h-1zM10 5h1v1h-1zM19 5h1v1h-1zM9 6h2v1h-2zM12 6h2v1h-2zM8 7h5v1h-5zM8 8h2v1h-2zM11 8h2v1h-2zM8 9h1v1h-1zM12 11h1v1h-1zM12 12h1v1h-1zM12 13h1v1h-1z"/>
@@ -1765,8 +1765,8 @@
 <path fill="#4e6f71" d="M5 13h2v1h-2z"/>
 <path fill="#253d3d" d="M7 13h1v1h-1z"/>
 </g>
-<text x="1445" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Mainero</text>
-<text x="1445" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#b5c6d0">PENDIENTE</text>
+<text x="1445" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Guido Mainero</text>
+<text x="1445" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#90d3a0">FOTO REVISADA</text>
 <rect x="1499" y="1023" width="98" height="91" fill="#fff0b6" stroke="#f6c936" stroke-width="3"/>
 <g transform="translate(1499 1031) scale(4)">
 <path fill="#030304" d="M11 2h5v1h-5zM10 3h1v1h-1zM15 3h4v1h-4zM8 4h2v1h-2zM18 4h2v1h-2zM7 5h2v1h-2zM12 5h3v1h-3zM19 5h2v1h-2zM6 6h2v1h-2zM11 6h2v1h-2zM15 6h3v1h-3zM20 6h3v1h-3zM6 7h7v1h-7zM16 7h3v1h-3zM21 7h2v1h-2zM5 8h2v1h-2zM8 8h3v1h-3zM14 8h5v1h-5zM22 8h1v1h-1zM4 9h1v1h-1zM10 9h2v1h-2zM14 9h3v1h-3zM19 9h2v1h-2zM22 9h1v1h-1zM4 10h1v1h-1zM7 10h3v1h-3zM11 10h4v1h-4zM21 10h2v1h-2zM4 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM13 11h1v1h-1zM16 11h2v1h-2zM21 11h2v1h-2zM5 12h1v1h-1zM9 12h5v1h-5zM16 12h3v1h-3zM21 12h1v1h-1zM5 13h2v1h-2zM8 13h5v1h-5zM18 13h1v1h-1zM20 13h2v1h-2zM3 14h7v1h-7zM12 14h2v1h-2zM18 14h1v1h-1zM20 14h2v1h-2z"/>
@@ -1786,5 +1786,5 @@
 <path fill="#edd4b4" d="M19 13h1v1h-1z"/>
 </g>
 <text x="1548" y="1135" text-anchor="middle" font-size="11.5" font-family="sans-serif" fill="white">Spontón</text>
-<text x="1548" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#ffe27c">RETOCADO</text>
-<text x="20" y="1190" fill="#cad9e3" font-family="sans-serif" font-size="13">Referencia = rasgos predominantes de fotos; no certifica parecido integral ni poses animadas.</text></svg>
+<text x="1548" y="1152" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#a87900">CARA RETOCADA</text>
+<text x="20" y="1190" fill="#cad9e3" font-family="sans-serif" font-size="13">Todas las referencias de época están registradas; los movimientos son evaluados separadamente y NO están aún aprobados en juego.</text></svg>
