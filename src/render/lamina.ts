@@ -4,6 +4,7 @@ import type { PoseKey } from './sprites';
 import { buildPose, KITS_V09 } from './poses';
 import { type LaminaSprite } from './lamina-data';
 import { faceSprite } from './rostros';
+import { reviewedAnimatedPose } from './pose-head';
 import { POSES_DATA } from './lamina-poses-data';
 
 export type Img = HTMLCanvasElement;
@@ -65,7 +66,7 @@ export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, team
   // Llanto sin dibujar todavía: usa la pose de triste.
   const own = key ? LAMINA_POSES[`${key}:${pose}`] ?? (pose.startsWith('cry') ? LAMINA_POSES[`${key}:sad`] : undefined) : undefined;
   // No usar el personaje parado, girado, si existe una pose corporal común auténtica.
-  // La composición se hace con la cabeza original de la lámina v0.9.
+  // La composición se hace con la cabeza revisada de cada jugador.
   const masterPose = !own ? MASTER_BODY_FALLBACK[pose] : undefined;
   if (masterPose) {
     const kit = KITS_V09[teamId] ?? KITS_V09.ribera;
@@ -93,7 +94,9 @@ export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, team
       }
     return c;
   }
-  const src = own ?? s;
+  // Los cuadros ya dibujados mantienen su humor y postura originales; solo
+  // sus píxeles de cabello/cara revisados se trasladan a la cabeza detectada.
+  const src = own && key ? reviewedAnimatedPose(key, own) : own ?? s;
   const fb = own ? {} : FALLBACK[pose] ?? {};
   const turn = ((fb.turn ?? 0) + spin) % 4;
   const mir = flip !== !!fb.mirror;
