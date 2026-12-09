@@ -13,7 +13,7 @@ import path from 'node:path';
 const output = path.resolve('artifacts/sprite-lab');
 await mkdir(output, { recursive: true });
 let server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
-  stdio: 'pipe', env: process.env
+  stdio: 'pipe', env: process.env, detached: true
 });
 let logs = '';
 server.stdout.on('data', b => logs += b.toString());
@@ -75,5 +75,8 @@ try {
   console.log(`OK: ${records.length} combinaciones Vélez, dos capturas cada una, sin errores JS. Resultados: ${output}`);
 } finally {
   if (browser) await browser.close();
-  server.kill('SIGTERM');
+  // npm crea un proceso hijo para Vite. Matar solo npm deja vivo el servidor
+  // y puede mantener las tuberías abiertas, bloqueando GitHub Actions.
+  try { if (server.pid) process.kill(-server.pid, 'SIGTERM'); } catch { /* ya terminó */ }
+  server.stdout.destroy(); server.stderr.destroy();
 }
