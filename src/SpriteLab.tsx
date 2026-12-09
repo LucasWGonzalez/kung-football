@@ -60,6 +60,14 @@ function rawCanvas(sprite: LaminaSprite): HTMLCanvasElement {
   return c;
 }
 
+/** La escena del juego dibuja el atlas tres píxeles abajo: igualar los dos paneles. */
+function gamePadding(sprite: HTMLCanvasElement): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  c.width = sprite.width; c.height = sprite.height + 3;
+  c.getContext('2d')!.drawImage(sprite, 0, 3);
+  return c;
+}
+
 function showSprite(target: HTMLCanvasElement, source: HTMLCanvasElement, grid: boolean, flip: boolean): void {
   const ctx = target.getContext('2d')!;
   ctx.imageSmoothingEnabled = false;
@@ -126,8 +134,8 @@ export function SpriteLab() {
   useEffect(() => {
     if (!before || !corrected || !oldRef.current || !newRef.current) return;
     // Anterior: sprite importado real; actual: ruta exacta de render del partido.
-    const original = pose === 'stand' ? rawCanvas(before) : rawCanvas(POSES_DATA[`${key}:${pose}`] ?? before);
-    const updated = pose === 'stand' ? rawCanvas(corrected) : laminaCanvas(corrected, pose, false, team, pos === 'ARQ', key);
+    const original = gamePadding(pose === 'stand' ? rawCanvas(before) : rawCanvas(POSES_DATA[`${key}:${pose}`] ?? before));
+    const updated = pose === 'stand' ? gamePadding(rawCanvas(corrected)) : laminaCanvas(corrected, pose, false, team, pos === 'ARQ', key);
     showSprite(oldRef.current, original, grid, mirror);
     showSprite(newRef.current, updated, grid, mirror);
     setChangeCount(imageDifference(original, updated));
