@@ -1,13 +1,16 @@
 // Jugadores dibujados por Lucas en su lámina, llevados a las poses del juego.
 // Parado es su dibujo tal cual; las demás poses (render/poses.ts) usan su cabeza con cuerpos en su estilo.
 import type { PoseKey } from './sprites';
-import { LAMINA, type LaminaSprite } from './lamina-data';
+import { buildPose, KITS_V09 } from './poses';
+import { type LaminaSprite } from './lamina-data';
+import { faceSprite } from './rostros';
+import { reviewedAnimatedPose } from './pose-head';
 import { POSES_DATA } from './lamina-poses-data';
 
 export type Img = HTMLCanvasElement;
 
 export function laminaFor(teamId: string | undefined, pos: string): LaminaSprite | null {
-  return (teamId && LAMINA[`${teamId}:${pos}`]) || null;
+  return teamId ? faceSprite(`${teamId}:${pos}`) : null;
 }
 
 /** Píxel (índice de paleta) del dibujo de la lámina, 0 = transparente. */
@@ -43,13 +46,57 @@ const FALLBACK: Partial<Record<PoseKey, { turn?: number; mirror?: boolean; bob?:
   electro: { bob: 1 },
 };
 
+/**
+ * Fallback corporal compartido para las poses que todavía no tienen una lámina dibujada.
+ * Conserva la cabeza de cada futbolista y utiliza exactamente el mismo esqueleto
+ * corporal para los 90 jugadores; únicamente cambian rostro, piel y uniforme.
+ * Las poses definitivas de LAMINA_POSES siempre tienen prioridad.
+ */
+export const MASTER_BODY_FALLBACK: Partial<Record<PoseKey, string>> = {
+  walkA: 'runA', walkB: 'runB', runA: 'runA', runB: 'runB',
+  jumpUp: 'jump', jump: 'jump', kick: 'kick', volley: 'kick', header: 'header',
+  slide: 'slide', tackle: 'tackle', fall: 'fall', down: 'down', dive: 'dive',
+  celebrate: 'celebrate', celebrate2: 'celebrate', hold: 'hold',
+  throw: 'hold', throwin: 'hold', gkjump: 'jump', punch: 'hold',
+  electro: 'fall', // mismo cuerpo golpeado; efecto de rayos X lo aplica la escena
+};
+
 /** Dibuja el jugador en una pose, mirando a la derecha (o espejado). `spin` agrega cuartos de vuelta (rodar). */
 export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, teamId = '', gk = false, key = '', spin = 0): Img {
-  void gk;
-  void teamId;
   // Llanto sin dibujar todavía: usa la pose de triste.
   const own = key ? LAMINA_POSES[`${key}:${pose}`] ?? (pose.startsWith('cry') ? LAMINA_POSES[`${key}:sad`] : undefined) : undefined;
-  const src = own ?? s;
+  // No usar el personaje parado, girado, si existe una pose corporal común auténtica.
+  // La composición se hace con la cabeza revisada de cada jugador.
+  const masterPose = !own ? MASTER_BODY_FALLBACK[pose] : undefined;
+  if (masterPose) {
+    const kit = KITS_V09[teamId] ?? KITS_V09.ribera;
+    const common = buildPose(s, masterPose, kit, gk);
+    const turn = ((spin % 4) + 4) % 4;
+    const mir = flip;
+    const side = turn % 2 === 1;
+    const W = side ? common.h : common.w;
+    const H = (side ? common.w : common.h) + 3;
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    const ctx = c.getContext('2d')!;
+    for (let y = 0; y < common.h; y++)
+      for (let x = 0; x < common.w; x++) {
+        const col = common.px[y * common.w + x];
+        if (!col) continue;
+        let X = x, Y = y;
+        if (turn === 1) [X, Y] = [common.h - 1 - y, x];
+        else if (turn === 2) [X, Y] = [common.w - 1 - x, common.h - 1 - y];
+        else if (turn === 3) [X, Y] = [y, common.w - 1 - x];
+        if (mir) X = W - 1 - X;
+        ctx.fillStyle = col;
+        ctx.fillRect(X, Y + 3, 1, 1);
+      }
+    return c;
+  }
+  // Los cuadros ya dibujados mantienen su humor y postura originales; solo
+  // sus píxeles de cabello/cara revisados se trasladan a la cabeza detectada.
+  const src = own && key ? reviewedAnimatedPose(key, own) : own ?? s;
   const fb = own ? {} : FALLBACK[pose] ?? {};
   const turn = ((fb.turn ?? 0) + spin) % 4;
   const mir = flip !== !!fb.mirror;
