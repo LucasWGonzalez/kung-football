@@ -46,13 +46,13 @@ try {
     ['Pase y tiro', 'kick'], ['Golpeado', 'fall'], ['Electrocutado', 'electro'],
     ['Llanto parado', 'cryA'], ['Llanto arrodillado', 'cryB']
   ];
-  const players = ['Chilavert','Trotta','Bassedas','Bianchi','Asad'];
+  const players = [['Chilavert', 'ARQ'],['Trotta', 'DEF'],['Bassedas', 'VOL'],['Bianchi', 'ENG'],['Asad', 'DEL']];
   const records = [];
-  for (const player of players) {
-    await page.getByTestId('player').selectOption({ label: new RegExp(player) });
+  for (const [player, position] of players) {
+    await page.getByTestId('player').selectOption({ label: `${position} — ${player}` });
     for (const [action, pose] of moves) {
       await page.getByTestId('movement').selectOption({ label: action });
-      await page.getByTestId('frame').selectOption({ label: new RegExp(pose) });
+      await page.getByTestId('frame').selectOption({ label: `1: ${pose}` });
       const diagnostics = await page.getByTestId('diagnostics').innerText();
       if (!diagnostics.includes(player) || !diagnostics.includes('Pose ' + pose))
         throw new Error('Incorrect sprite selection: ' + player + ' / ' + pose + ': ' + diagnostics);
