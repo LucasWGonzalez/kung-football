@@ -79,11 +79,14 @@ describe('rostros de los 90 futbolistas', () => {
     expect(FACE_PATCHES['gimnasia:ARQ'].length).toBe(11);
     expect(faceSprite('gimnasia:ARQ')?.px).not.toBe(LAMINA['gimnasia:ARQ'].px);
   });
-  it('mantiene los cinco casos sin documentación visual adecuada pendientes', () => {
-    for (const key of ['gimnasia:VOL', 'newells:ARQ', 'ferro:ARQ', 'ferro:DEL', 'platense:ENG'])
-      expect(FACE_IDENTITIES[key].review).toBe('reference-pending');
+  it('documenta las cinco referencias históricas finales y corrige la identidad Mainero', () => {
+    for (const key of ['gimnasia:VOL', 'newells:ARQ', 'ferro:ARQ', 'ferro:DEL', 'platense:ENG']) {
+      expect(FACE_IDENTITIES[key].review).toBe('photo-checked');
+      expect(FACE_IDENTITIES[key].source).toBeTruthy();
+    }
+    expect(FACE_IDENTITIES['platense:ENG'].reference).toBe('Guido Mainero');
   });
-  it('mantiene señaladas como pendientes las 5 caras sin cotejo fotográfico', () => {
-    expect(faceInventory().photoChecked).toBe(85);
+  it('registra 90 referencias históricas, diferenciadas de la aprobación gráfica', () => {
+    expect(faceInventory().photoChecked).toBe(90);
   });
 });
