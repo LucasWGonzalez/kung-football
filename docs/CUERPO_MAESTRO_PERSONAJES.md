@@ -83,3 +83,10 @@ Esta sección actualiza el recuento anterior de 85/90.
 - Nuevos tests: `tests/render/pose-head.test.ts` y `tests/render/pose-head-real.test.ts`. Workflow de GitHub Actions: `.github/workflows/sprites-qa.yml` para `npm ci`, `npm test` y `npm run build`.
 - **No hay ejecución de GitHub Actions confirmada**: las consultas a GitHub muestran 0 runs. Requiere habilitar/ejecutar CI en el repositorio y revisar las poses dudosas con una lámina visual en el juego antes del merge.
 - El juego estable en `feat/8bit-v1` sigue sin modificarse. PR #1 en borrador.
+
+## Validación CI confirmada — 8 de diciembre de 2026, cierre
+
+- GitHub Actions completó con éxito el workflow Sprite QA: **14 archivos de tests aprobados, 87 pruebas aprobadas**; `npm run build` (TypeScript `tsc -b` y Vite) terminó correctamente.
+- Ejecución verificable: https://github.com/LucasWGonzalez/kung-football/actions/runs/48208955924 · commit `e3e7a053f98ed40fed65e60c851067db262aa957`.
+- Las fallas previas fueron solucionadas: cadenas con apóstrofes en notas históricas y expectativa equivocada sobre detección de cabeza de Bianchi. La detección real en la patada supera 0,94 de confianza.
+- **No confundir CI aprobado con validación visual de todos los movimientos en una partida real**. El PR continúa en borrador hasta revisar la estética y el humor de las poses importadas.
