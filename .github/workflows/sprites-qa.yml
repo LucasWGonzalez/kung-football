@@ -3,10 +3,10 @@ on:
   push:
     branches:
       - feat/personajes-cuerpo-maestro-v1
-  pull_request:
-    branches:
-      - feat/8bit-v1
   workflow_dispatch:
+concurrency:
+  group: kung-football-sprite-qa-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
