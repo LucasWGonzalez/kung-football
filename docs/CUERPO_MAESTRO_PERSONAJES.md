@@ -70,3 +70,16 @@ No se incluyen imágenes generadas por IA en este cambio: las láminas recientes
 - El registro fotográfico no garantiza semejanza total: aún faltan cotejos finos de barba, ojos, nariz y expresiones, y propagación a `LAMINA_POSES`.
 - Informe y todas las fuentes: https://docs.google.com/document/d/1rV9KiiMLB6zeoBwAzSc2AoO2Orvk8DgG7p_9JAR6rsc/edit
 - Rama de revisión, sin merge ni pruebas de build/juego ejecutadas.
+
+## Cierre de referencias históricas y animaciones — 8 diciembre 2026, noche
+
+Esta sección actualiza el recuento anterior de 85/90.
+
+- **90 de 90 fichas**: ahora tienen referencia histórica de apariencia de su etapa de jugador y URL asociada. Se identificó un error en el nombre de Platense: **Guido Mainero**, no Nicolás Mainero; la documentación oficial del club de 2024 lo confirma.
+- Los cinco que faltaban: Pedro Troglio (Gimnasia), Norberto Scoponi (Newell's), Carlos Barisio y Miguel Ángel Juárez (Ferro), y Guido Mainero (Platense). Las fotografías difieren en calidad y época; una fuente histórica no equivale a una cara aprobada.
+- **9 sprites base con retoques de cabeza**. No se redibujaron cuerpos ni mandíbula maestra. La lista no equivale a 90 retratos redibujados.
+- **Integración de animaciones**: `src/render/pose-head.ts` busca la cabeza original por orientación (0/90/180/270°, espejado y desplazamiento), comprueba coincidencia cromática y traslada únicamente píxeles revisados de la cabeza a `LAMINA_POSES` cuando existe reconocimiento fiable. La pose corporal original permanece intacta. Si falla la detección se conserva el sprite anterior sin deformaciones.
+- **Validación puntual**: comprobación programática con 27 cuadros reales (`walkA`, `runA`, `kick` de los nueve jugadores retocados): 26 detecciones fiables y una pose no reconocida (patada de Bianchi), que se conserva sin alterar. Esta comprobación no reemplaza `npm test` ni pruebas visuales.
+- Nuevos tests: `tests/render/pose-head.test.ts` y `tests/render/pose-head-real.test.ts`. Workflow de GitHub Actions: `.github/workflows/sprites-qa.yml` para `npm ci`, `npm test` y `npm run build`.
+- **No hay ejecución de GitHub Actions confirmada**: las consultas a GitHub muestran 0 runs. Requiere habilitar/ejecutar CI en el repositorio y revisar las poses dudosas con una lámina visual en el juego antes del merge.
+- El juego estable en `feat/8bit-v1` sigue sin modificarse. PR #1 en borrador.
