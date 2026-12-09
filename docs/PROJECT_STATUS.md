@@ -216,3 +216,10 @@ La versión 0.1 era un prototipo genérico. La 0.2 se rehízo desde cero con las
 5. Las jugadas de Goal 3 están todas (electrocutado en 0.9.0). Falta el dibujo propio de electrocutado (ahora es el parado girado).
 6. Clima hecho (0.9.0); falta el globo de Huracán y los efectos de hinchada de los clásicos.
 7. Medir lo que falta en la ROM: velocidades de pase y supertiros, reanudación al salir la pelota, IA del arquero.
+
+## Validación CI confirmada — 8 de diciembre de 2026, cierre
+
+- GitHub Actions completó con éxito el workflow Sprite QA: **14 archivos de tests aprobados, 87 pruebas aprobadas**; `npm run build` (TypeScript `tsc -b` y Vite) terminó correctamente.
+- Ejecución verificable: https://github.com/LucasWGonzalez/kung-football/actions/runs/48208955924 · commit `e3e7a053f98ed40fed65e60c851067db262aa957`.
+- Las fallas previas fueron solucionadas: cadenas con apóstrofes en notas históricas y expectativa equivocada sobre detección de cabeza de Bianchi. La detección real en la patada supera 0,94 de confianza.
+- **No confundir CI aprobado con validación visual de todos los movimientos en una partida real**. El PR continúa en borrador hasta revisar la estética y el humor de las poses importadas.
