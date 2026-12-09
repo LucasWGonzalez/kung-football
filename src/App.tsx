@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { SpriteLab } from './SpriteLab';
 import { newMatch, step } from './engine/match';
 import { TEAMS } from './engine/teams';
 import { drawMenu, newMenu, stepMenu, type MenuState } from './render/menu';
@@ -57,7 +58,7 @@ function Btn({ name, label, cls }: { name: string; label: string; cls: string })
   );
 }
 
-export function App() {
+function GameApp() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
@@ -142,4 +143,10 @@ export function App() {
       </div>
     </main>
   );
+}
+
+/** ?lab abre un modo de pruebas independiente sin intervenir en una partida. */
+export function App() {
+  const lab = new URLSearchParams(window.location.search).has('lab');
+  return lab ? <SpriteLab /> : <GameApp />;
 }
