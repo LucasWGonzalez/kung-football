@@ -209,6 +209,24 @@ function stacked(p:PixelArt,s:LaminaSprite,shirt:string,shorts:string,skin:strin
   }else lying(p,s,shirt,shorts,skin,gloves,false);
 }
 
+/** Aplica franjas, banda, V, mitades y diagonal del club SOLO a la ropa.
+ * No altera piel, pelo, mandíbula ni los huesos del electrocutado. */
+function paintUniform(p:PixelArt,kit:Kit,goalkeeper:boolean):void {
+  if(goalkeeper||kit.pattern==='plain'||kit.shirt===kit.trim)return;
+  for(let y=20;y<=28;y++)for(let x=11;x<=29;x++){
+    if(p.get(x,y)!==kit.shirt)continue;
+    let accent=false;
+    switch(kit.pattern){
+      case 'band':accent=y>=23&&y<=25;break;
+      case 'stripes':accent=x%5===0||x%5===1;break;
+      case 'halves':accent=x>=21;break;
+      case 'sash':accent=Math.abs((x-13)-(y-20)*1.5)<2;break;
+      case 'vee':accent=Math.abs(Math.abs(x-20)-(29-y)*0.8)<1.5;break;
+    }
+    if(accent)p.put(x,y,kit.trim);
+  }
+}
+
 const spriteCache=new Map<string,LaminaSprite>();
 export function masterSpecialSprite(s:LaminaSprite,key:string,pose:MasterSpecial,kit:Kit,goalkeeper:boolean,phase=0):LaminaSprite {
   const cacheKey=key+':'+pose+':'+(pose==='electro'?phase%3:pose==='fall'?phase%2:0);
@@ -224,6 +242,7 @@ export function masterSpecialSprite(s:LaminaSprite,key:string,pose:MasterSpecial
     case 'onmate':stacked(p,s,shirt,shorts,skin,goalkeeper,true);break;
     case 'under':stacked(p,s,shirt,shorts,skin,goalkeeper,false);break;
   }
+  paintUniform(p,kit,goalkeeper);
   // Solo se comparte la geometría, no la identidad. El centro de la cabeza
   // sigue viniendo del retrato de cada una de las 90 figuras.
   const result=p.toSprite();
