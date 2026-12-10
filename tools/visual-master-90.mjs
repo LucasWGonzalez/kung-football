@@ -106,6 +106,9 @@ try{
   });
   if(result.tested!==90||result.full!==630||result.distinct!==90)throw new Error('Cobertura incompleta '+JSON.stringify(result));
   if(errors.length)throw new Error('Errores JS '+errors.join('\n'));
+  // El runner puede capturar 900 píxeles y dejar el resto negro si el canvas
+  // excede la ventana. Extender viewport para renderizar TODAS las 18 filas.
+  await page.setViewportSize({width:1800,height:result.height+20});
   await page.locator('#master-90-sheet').screenshot({path:path.join(out,'golpe-electro-90.png'),timeout:60000});
   await writeFile(path.join(out,'reporte-maestro-90.json'),JSON.stringify({...result,javascriptErrors:errors},null,2));
   console.log('OK: '+result.tested+' futbolistas, '+result.full+' sprites especiales, tres cuadros eléctricos cada uno, sin errores JS.');
