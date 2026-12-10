@@ -111,12 +111,55 @@ function torsoBody(p:PixelArt,shirt:string,shorts:string,skin:string,gloves:bool
   p.line(15,21,7,25,5,shirt);p.line(29,22,36,20,5,shirt);
   p.disc(6,26,5,4,gloves?'#f6f3e9':skin);p.disc(38,19,5,4,gloves?'#f6f3e9':skin);
 }
+/** Variantes expresivas de las dos caídas y tres electrocuciones del maestro. */
+function reactionBody(p:PixelArt,shirt:string,shorts:string,skin:string,gloves:boolean,variant:'impact2'|'zapLean'|'zapCrouch'|'zapRigid'):void {
+  const fist=gloves?'#f6f3e9':skin;
+  if(variant==='impact2'){
+    // Golpe (2): puños contraídos, una rodilla levantada y espalda arqueada.
+    p.line(15,23,28,28,8,shirt);
+    p.box(17,23,28,30,shirt);p.box(19,30,28,33,shorts);
+    p.line(21,32,13,39,5,skin);p.line(28,32,37,34,5,skin);
+    p.box(8,39,16,42,'#34333b');p.box(35,33,43,37,'#34333b');
+    p.line(14,23,7,18,5,shirt);p.line(28,24,38,20,5,shirt);
+    p.disc(7,17,5,4,fist);p.disc(39,20,5,4,fist);
+  }else if(variant==='zapLean'){
+    // Electro (1): cuerpo retrasado y piernas disparadas al frente.
+    p.line(12,23,23,28,9,shirt);p.box(15,27,27,31,shorts);
+    p.line(19,29,10,36,5,skin);p.line(26,31,35,36,5,skin);
+    p.box(6,36,14,39,'#34333b');p.box(34,35,42,39,'#34333b');
+    p.line(13,24,5,20,4,shirt);p.disc(4,18,4,3,fist);
+    p.line(26,25,35,23,4,shirt);p.disc(36,23,4,3,fist);
+  }else if(variant==='zapCrouch'){
+    // Electro (2): se encoge y contrae como un resorte.
+    p.line(16,22,26,26,10,shirt);p.box(17,27,29,31,shorts);
+    p.line(22,31,17,36,5,skin);p.line(27,30,35,35,5,skin);
+    p.box(13,35,21,39,'#34333b');p.box(32,34,41,39,'#34333b');
+    p.line(17,24,10,27,5,shirt);p.disc(9,27,4,4,fist);
+    p.line(28,23,36,18,5,shirt);p.disc(37,18,4,4,fist);
+  }else{
+    // Electro (3): rigidez de cuerpo completo y esqueleto, brazos cuadrados.
+    p.box(16,20,31,32,shirt);p.box(16,31,31,34,shorts);
+    p.line(17,23,8,27,5,shirt);p.line(30,23,40,26,5,shirt);
+    p.disc(7,28,4,4,fist);p.disc(41,27,4,4,fist);
+    p.line(20,33,17,40,6,skin);p.line(27,33,31,40,6,skin);
+    p.box(12,39,22,42,'#34333b');p.box(28,39,38,42,'#34333b');
+  }
+}
 function startled(p:PixelArt,s:LaminaSprite,shirt:string,shorts:string,skin:string,gloves:boolean,electric:boolean,phase:number):void {
-  torsoBody(p,shirt,shorts,skin,gloves);
+  if(electric){
+    reactionBody(p,shirt,shorts,skin,gloves,
+      phase%3===0?'zapLean':phase%3===1?'zapCrouch':'zapRigid');
+  }else if(phase%2===1){
+    reactionBody(p,shirt,shorts,skin,gloves,'impact2');
+  }else{
+    torsoBody(p,shirt,shorts,skin,gloves);
+  }
   p.silhouette();
-  drawHead(p,s,10,2);
-  // Mantener peinado individual y expresar un grito exagerado sobre el mismo rostro.
-  shockEyes(p,26,11);
+  // Cada cuadro conserva pelo/rasgos propios; el cuerpo varía como en el dibujo.
+  const headX=electric?(phase%3===1?12:10):phase%2===1?11:10;
+  const headY=electric?(phase%3===1?4:phase%3===0?5:1):phase%2===1?3:2;
+  drawHead(p,s,headX,headY);
+  shockEyes(p,headX+16,headY+9);
   if(electric){
     // Esta versión ES un sprite de electrocutado, incluso sin efecto externo.
     // El contorno corporal rígido se conserva; los huesos aparecen directamente
@@ -128,7 +171,7 @@ function startled(p:PixelArt,s:LaminaSprite,shirt:string,shorts:string,skin:stri
     p.line(26,27,34,23,2,'#fdfbf5');
     p.line(19,33,13,37,2,'#fdfbf5');
     p.line(27,33,33,37,2,'#fdfbf5');
-    skullEyes(p,24,9);
+    skullEyes(p,headX+14,headY+7);
     // Tres CUADROS de electrocutado, como en la lámina maestra: cada uno
     // cambia la forma del fulgor sin convertir la reacción en simple overlay.
     const sparks=phase%3===0?[[7,7],[42,6],[1,29],[43,30]]:
@@ -193,13 +236,13 @@ function stacked(p:PixelArt,s:LaminaSprite,shirt:string,shorts:string,skin:strin
 
 const spriteCache=new Map<string,LaminaSprite>();
 export function masterSpecialSprite(s:LaminaSprite,key:string,pose:MasterSpecial,kit:Kit,goalkeeper:boolean,phase=0):LaminaSprite {
-  const cacheKey=key+':'+pose+':'+(pose==='electro'?phase%3:0);
+  const cacheKey=key+':'+pose+':'+(pose==='electro'?phase%3:pose==='fall'?phase%2:0);
   const cached=spriteCache.get(cacheKey);if(cached)return cached;
   const p=new PixelArt(48,46);
   const skin=skinColor(s), shirt=goalkeeper?'#f87502':kit.shirt,shorts=goalkeeper?'#171718':kit.shorts;
   switch(pose){
     case 'electro':startled(p,s,shirt,shorts,skin,goalkeeper,true,phase);break;
-    case 'fall':startled(p,s,shirt,shorts,skin,goalkeeper,false,0);break;
+    case 'fall':startled(p,s,shirt,shorts,skin,goalkeeper,false,phase);break;
     case 'dizzy':dizzy(p,s,shirt,shorts,skin,goalkeeper);break;
     case 'down':lying(p,s,shirt,shorts,skin,goalkeeper,false);break;
     case 'roll':lying(p,s,shirt,shorts,skin,goalkeeper,true);break;
