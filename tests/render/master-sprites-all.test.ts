@@ -37,7 +37,7 @@ describe('cuerpos maestros de los 90 futbolistas', () => {
         expect(s.w).toBe(48);
         expect(s.h).toBe(46);
         expect(s.px.length).toBe(s.w * s.h);
-        expect(s.px.replaceAll('0','').length).toBeGreaterThan(220);
+        expect(s.px.replace(/0/g,'').length).toBeGreaterThan(220);
         expect(s.pal.some(c => c.startsWith('#'))).toBe(true);
       }
       const [impact, electro] = variants;
