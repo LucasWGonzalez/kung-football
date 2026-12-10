@@ -42,7 +42,7 @@ function playerColors(m: Match, p: Player): (string | null)[] {
 function spriteFor(m: Match, p: Player, pose: PoseKey, flip: boolean): Img {
   const spin = pose === 'roll' ? Math.floor(m.frame / 5) % 4 : 0; // rodando: da vueltas
   // Tres dibujos electrocutados completos, como en el cuerpo maestro.
-  const phase = pose === 'electro' ? Math.floor(m.frame / 5) % 3 : 0;
+  const phase = pose === 'electro' ? Math.floor(m.frame / 5) % 3 : pose === 'fall' ? Math.floor(m.frame / 7) % 2 : 0;
   const key = `${m.teams[p.team].name}:${p.pos}:${p.role}:${pose}:${flip ? 1 : 0}:${spin}:${phase}`; // un cache por cuadro real
   let img = cache.get(key);
   if (!img) {
