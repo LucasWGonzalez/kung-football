@@ -85,13 +85,28 @@ function paintSprite(src: LaminaSprite, flip: boolean, spin: number): Img {
   return canvas;
 }
 
+/**
+ * Equivalencias visuales de último recurso, SIEMPRE del mismo futbolista.
+ * Es preferible una pose semejante con la cabeza CORRECTA a usar el cuerpo
+ * parado girado o el pelo de un compañero. En el laboratorio se identifican
+ * como "pose sustituta" y no se marcan como arte maestro definitivo.
+ */
+export const SAME_PLAYER_POSE_ALIASES: Partial<Record<PoseKey, PoseKey>> = {
+  crouch: 'dribble', flip: 'tornadoB', tornadoA: 'tornadoB',
+  slide: 'tackle', throwin: 'header', hold: 'onball',
+  throw: 'kick', dive: 'diveHeader', gkjump: 'jump',
+  punch: 'header', celebrate2: 'celebrate',
+};
+
 /** Dibuja el jugador en una pose, mirando a la derecha (o espejado). `spin` agrega cuartos de vuelta (rodar). */
 export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, teamId = '', gk = false, key = '', spin = 0): Img {
   // Las reacciones son dibujos autónomos del cuerpo maestro, NO caídas
   // inventadas girando el sprite parado. La silueta electrocutada incluye
   // desde el atlas los huesos, ojos caricaturescos y relámpagos.
   const special = MASTER_SPECIALS.includes(pose as MasterSpecial);
-  const own = special ? undefined : (key ? LAMINA_POSES[`${key}:${pose}`] ?? (pose.startsWith('cry') ? LAMINA_POSES[`${key}:sad`] : undefined) : undefined);
+  const original = key ? LAMINA_POSES[`${key}:${pose}`] : undefined;
+  const substitute = !original && key ? SAME_PLAYER_POSE_ALIASES[pose] : undefined;
+  const own = special ? undefined : (original ?? (substitute ? LAMINA_POSES[`${key}:${substitute}`] : undefined));
   if (special) {
     const kit = KITS_V09[teamId] ?? KITS_V09.ribera;
     const art = masterSpecialSprite(s, key || teamId + ':unknown', pose as MasterSpecial, kit, gk);
@@ -129,7 +144,10 @@ export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, team
   // Los cuadros ya dibujados mantienen su humor y postura originales; solo
   // sus píxeles de cabello/cara revisados se trasladan a la cabeza detectada.
   const src = own && key ? reviewedAnimatedPose(key, own) : own ?? s;
-  const fb = own ? {} : FALLBACK[pose] ?? {};
+  const fb = original ? {} : own && substitute ? (
+    pose === 'flip' ? { turn: 2 } :
+    pose === 'tornadoA' ? { mirror: true } : {}
+  ) : (FALLBACK[pose] ?? {});
   const turn = ((fb.turn ?? 0) + spin) % 4;
   const mir = flip !== !!fb.mirror;
   const bob = fb.bob ?? 0;
