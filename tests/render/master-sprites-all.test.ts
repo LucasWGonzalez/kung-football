@@ -41,6 +41,13 @@ describe('cuerpos maestros de los 90 futbolistas', () => {
         expect(s.pal.some(c => c.startsWith('#'))).toBe(true);
       }
       const [impact, electro] = variants;
+      const hitSecond = masterSpecialSprite(head, key, 'fall', kit, pos === 'ARQ', 1);
+      expect(hitSecond.px).not.toEqual(impact.px);
+      const electroSecond = masterSpecialSprite(head, key, 'electro', kit, pos === 'ARQ', 1);
+      const electroThird = masterSpecialSprite(head, key, 'electro', kit, pos === 'ARQ', 2);
+      expect(electroSecond.px).not.toEqual(electro.px);
+      expect(electroThird.px).not.toEqual(electroSecond.px);
+      expect(electroThird.px).not.toEqual(electro.px);
       expect(impact.px).not.toEqual(electro.px);
       expect(electro.pal).toContain('#fff52a');
       expect(electro.pal).toContain('#fdfbf5');
