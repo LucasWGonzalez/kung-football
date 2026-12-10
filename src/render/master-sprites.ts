@@ -90,8 +90,11 @@ function shockEyes(p:PixelArt,x:number,y:number):void {
   p.box(x,y,x+2,y+2,'#fcfcf3');p.put(x+1,y+1,'#151117');
   p.box(x+7,y,x+9,y+2,'#fcfcf3');p.put(x+8,y+1,'#151117');
   p.line(x-1,y-3,x+2,y-4,1,'#151117');p.line(x+7,y-4,x+10,y-3,1,'#151117');
-  p.box(x+3,y+5,x+7,y+9,'#151117');
-  p.box(x+4,y+9,x+6,y+9,'#ff8174');
+  // Grito realmente legible en la escala NES: boca desproporcionada,
+  // dientes blancos y lengua rosa como en «Golpe (2)» del maestro.
+  p.box(x+1,y+4,x+8,y+11,'#151117');
+  p.box(x+2,y+5,x+7,y+5,'#fcfcf3');
+  p.box(x+3,y+10,x+6,y+11,'#ff8174');
 }
 function skullEyes(p:PixelArt,x:number,y:number):void {
   p.box(x,y,x+4,y+3,'#0c0b11');p.box(x+8,y,x+12,y+3,'#0c0b11');
@@ -178,8 +181,14 @@ function startled(p:PixelArt,s:LaminaSprite,shirt:string,shorts:string,skin:stri
       p.box(30,17,34,18,'#fdfbf5');
     }
   }else{
-    for(const [x,y] of [[2,8],[36,7]]){p.put(x,y,'#ffbc24');p.put(x+1,y-2,'#ffbc24');p.put(x-1,y+2,'#ffbc24');}
-    p.line(4,14,0,12,1,'#17131a');p.line(33,11,37,9,1,'#17131a');
+    // Dos estallidos con forma de estrella, no dos simples puntos naranjas.
+    for(const [x,y] of [[3,8],[36,7]]){
+      p.disc(x,y,2,2,'#ffb322');
+      p.line(x,y-4,x,y+4,1,'#ffb322');
+      p.line(x-4,y,x+4,y,1,'#ffb322');
+      p.put(x+3,y-3,'#ffb322');p.put(x-3,y+3,'#ffb322');
+    }
+    p.line(4,15,0,12,1,'#17131a');p.line(33,11,37,9,1,'#17131a');
   }
 }
 function dizzy(p:PixelArt,s:LaminaSprite,shirt:string,shorts:string,skin:string,gloves:boolean):void {
