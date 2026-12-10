@@ -4,6 +4,7 @@ import { POSES_DATA } from './render/lamina-poses-data';
 import { laminaCanvas, laminaFor } from './render/lamina';
 import { FACE_IDENTITIES } from './render/rostros';
 import { POSE_KEYS, type PoseKey } from './render/sprites';
+import { MASTER_SPECIALS, type MasterSpecial } from './render/master-sprites';
 import './sprite-lab.css';
 
 type Phase = { title: string; frames: readonly PoseKey[] };
@@ -24,7 +25,7 @@ export const LAB_PHASES: Phase[] = [
   { title: 'Golpeado', frames: ['fall', 'down'] },
   { title: 'Rodar', frames: ['roll'] },
   { title: 'Mareado', frames: ['dizzy'] },
-  { title: 'Electrocutado', frames: ['electro'] },
+  { title: 'Electrocutado', frames: ['electro', 'electro', 'electro'] },
   { title: 'Lateral', frames: ['throwin'] },
   { title: 'Arquero', frames: ['hold', 'throw', 'dive', 'gkjump', 'punch'] },
   { title: 'Festejar', frames: ['celebrate', 'celebrate2'] },
@@ -121,6 +122,7 @@ export function SpriteLab() {
   const group = LAB_PHASES[phase];
   const pose = group.frames[index % group.frames.length];
   const hasImported = !!POSES_DATA[`${key}:${pose}`];
+  const hasMaster = MASTER_SPECIALS.includes(pose as MasterSpecial);
   const before = LAMINA[key];
   const corrected = laminaFor(team, pos) ?? before;
 
@@ -135,11 +137,11 @@ export function SpriteLab() {
     if (!before || !corrected || !oldRef.current || !newRef.current) return;
     // Anterior: sprite importado real; actual: ruta exacta de render del partido.
     const original = gamePadding(pose === 'stand' ? rawCanvas(before) : rawCanvas(POSES_DATA[`${key}:${pose}`] ?? before));
-    const updated = pose === 'stand' ? gamePadding(rawCanvas(corrected)) : laminaCanvas(corrected, pose, false, team, pos === 'ARQ', key);
+    const updated = pose === 'stand' ? gamePadding(rawCanvas(corrected)) : laminaCanvas(corrected, pose, false, team, pos === 'ARQ', key, 0, index);
     showSprite(oldRef.current, original, grid, mirror);
     showSprite(newRef.current, updated, grid, mirror);
     setChangeCount(imageDifference(original, updated));
-  }, [key, pose, grid, mirror, before, corrected, team, pos]);
+  }, [key, pose, index, grid, mirror, before, corrected, team, pos]);
 
   const save = () => {
     const out = document.createElement('canvas');
@@ -200,10 +202,10 @@ export function SpriteLab() {
       </div>
       <div className="lab-diagnostics" data-testid="diagnostics">
         <strong>{TEAM_NAMES[team]} · {FACE_IDENTITIES[key]?.reference}</strong>
-        <span>Pose {pose} · {hasImported ? 'lámina importada' : 'respaldo del motor'} · píxeles distintos: <b>{changeCount}</b></span>
+        <span>Pose {pose} · {hasMaster ? 'CUERPO MAESTRO · sprite completo' : hasImported ? 'lámina importada' : 'pose alternativa del mismo jugador'} · píxeles distintos: <b>{changeCount}</b></span>
         <span>{group.frames.length} cuadro(s) · {POSE_KEYS.length} poses del catálogo · {VELEZ.length} jugadores Vélez para primera revisión</span>
       </div>
-      <p className="lab-note">La comparación original/actual usa el atlas del juego. Una pose de respaldo puede variar en el cuerpo: revisar el indicador de origen antes de aprobarla. El electrocutado comparte silueta de golpeado; el efecto de rayos X se aplica durante el partido.</p>
+      <p className="lab-note">La comparación original/actual usa el atlas del juego. Una pose de respaldo puede variar en el cuerpo: revisar el indicador de origen antes de aprobarla. Electrocutado tiene tres cuadros completos con esqueleto y rayos integrados al dibujo; el partido agrega solo destellos secundarios.</p>
     </main>
   );
 }
