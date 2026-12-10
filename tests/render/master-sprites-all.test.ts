@@ -34,8 +34,8 @@ describe('cuerpos maestros de los 90 futbolistas', () => {
       const kit = KITS_V09[team];
       const variants = MASTER_SPECIALS.map(p => masterSpecialSprite(head, key, p, kit, pos === 'ARQ'));
       for (const s of variants) {
-        expect(s.w).toBe(48);
-        expect(s.h).toBe(46);
+        expect(s.w).toBe(40);
+        expect(s.h).toBe(38);
         expect(s.px.length).toBe(s.w * s.h);
         expect(s.px.replace(/0/g,'').length).toBeGreaterThan(220);
         expect(s.pal.some(c => c.startsWith('#'))).toBe(true);
