@@ -111,7 +111,7 @@ function torsoBody(p:PixelArt,shirt:string,shorts:string,skin:string,gloves:bool
   p.line(15,21,7,25,5,shirt);p.line(29,22,36,20,5,shirt);
   p.disc(6,26,5,4,gloves?'#f6f3e9':skin);p.disc(38,19,5,4,gloves?'#f6f3e9':skin);
 }
-function startled(p:PixelArt,s:LaminaSprite,shirt:string,shorts:string,skin:string,gloves:boolean,electric:boolean):void {
+function startled(p:PixelArt,s:LaminaSprite,shirt:string,shorts:string,skin:string,gloves:boolean,electric:boolean,phase:number):void {
   torsoBody(p,shirt,shorts,skin,gloves);
   p.silhouette();
   drawHead(p,s,10,2);
@@ -129,9 +129,25 @@ function startled(p:PixelArt,s:LaminaSprite,shirt:string,shorts:string,skin:stri
     p.line(19,33,13,37,2,'#fdfbf5');
     p.line(27,33,33,37,2,'#fdfbf5');
     skullEyes(p,24,9);
-    for(const [x,y] of [[7,7],[42,6],[1,29],[43,30]])bolt(p,x,y);
+    // Tres CUADROS de electrocutado, como en la lámina maestra: cada uno
+    // cambia la forma del fulgor sin convertir la reacción en simple overlay.
+    const sparks=phase%3===0?[[7,7],[42,6],[1,29],[43,30]]:
+      phase%3===1?[[4,2],[39,1],[0,23],[44,34]]:
+      [[8,1],[43,13],[2,34],[39,31]];
+    for(const [x,y] of sparks)bolt(p,x,y);
     p.box(13,1,16,1,'#fff52a');p.put(17,0,'#fff52a');
     p.box(25,1,29,1,'#fff52a');
+    if(phase%3===1){
+      p.line(3,16,8,10,2,'#ffffff');
+      p.line(37,7,43,11,2,'#ffffff');
+      p.box(26,11,29,13,'#ffffff');
+    }
+    if(phase%3===2){
+      p.box(9,0,12,1,'#fff52a');
+      p.line(40,21,44,18,2,'#fff52a');
+      p.line(9,23,5,21,2,'#fff52a');
+      p.box(26,12,29,13,'#ffffff');
+    }
   }else{
     for(const [x,y] of [[3,8],[42,8]]){p.put(x,y,'#ffbc24');p.put(x+2,y+2,'#ffbc24');p.put(x-1,y+2,'#ffbc24');}
     p.line(5,15,1,13,1,'#101014');
@@ -176,14 +192,14 @@ function stacked(p:PixelArt,s:LaminaSprite,shirt:string,shorts:string,skin:strin
 }
 
 const spriteCache=new Map<string,LaminaSprite>();
-export function masterSpecialSprite(s:LaminaSprite,key:string,pose:MasterSpecial,kit:Kit,goalkeeper:boolean):LaminaSprite {
-  const cacheKey=key+':'+pose;
+export function masterSpecialSprite(s:LaminaSprite,key:string,pose:MasterSpecial,kit:Kit,goalkeeper:boolean,phase=0):LaminaSprite {
+  const cacheKey=key+':'+pose+':'+(pose==='electro'?phase%3:0);
   const cached=spriteCache.get(cacheKey);if(cached)return cached;
   const p=new PixelArt(48,46);
   const skin=skinColor(s), shirt=goalkeeper?'#f87502':kit.shirt,shorts=goalkeeper?'#171718':kit.shorts;
   switch(pose){
-    case 'electro':startled(p,s,shirt,shorts,skin,goalkeeper,true);break;
-    case 'fall':startled(p,s,shirt,shorts,skin,goalkeeper,false);break;
+    case 'electro':startled(p,s,shirt,shorts,skin,goalkeeper,true,phase);break;
+    case 'fall':startled(p,s,shirt,shorts,skin,goalkeeper,false,0);break;
     case 'dizzy':dizzy(p,s,shirt,shorts,skin,goalkeeper);break;
     case 'down':lying(p,s,shirt,shorts,skin,goalkeeper,false);break;
     case 'roll':lying(p,s,shirt,shorts,skin,goalkeeper,true);break;
