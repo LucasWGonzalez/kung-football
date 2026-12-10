@@ -4,6 +4,7 @@ on:
     branches:
       - feat/personajes-cuerpo-maestro-v1
       - feat/sprite-visual-lab
+      - feat/master-sprites-all-90
   workflow_dispatch:
 concurrency:
   group: kung-football-sprite-qa-${{ github.ref }}
