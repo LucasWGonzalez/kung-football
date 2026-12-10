@@ -99,7 +99,7 @@ export const SAME_PLAYER_POSE_ALIASES: Partial<Record<PoseKey, PoseKey>> = {
 };
 
 /** Dibuja el jugador en una pose, mirando a la derecha (o espejado). `spin` agrega cuartos de vuelta (rodar). */
-export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, teamId = '', gk = false, key = '', spin = 0): Img {
+export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, teamId = '', gk = false, key = '', spin = 0, frame = 0): Img {
   // Las reacciones son dibujos autónomos del cuerpo maestro, NO caídas
   // inventadas girando el sprite parado. La silueta electrocutada incluye
   // desde el atlas los huesos, ojos caricaturescos y relámpagos.
@@ -109,7 +109,7 @@ export function laminaCanvas(s: LaminaSprite, pose: PoseKey, flip: boolean, team
   const own = special ? undefined : (original ?? (substitute ? LAMINA_POSES[`${key}:${substitute}`] : undefined));
   if (special) {
     const kit = KITS_V09[teamId] ?? KITS_V09.ribera;
-    const art = masterSpecialSprite(s, key || teamId + ':unknown', pose as MasterSpecial, kit, gk);
+    const art = masterSpecialSprite(s, key || teamId + ':unknown', pose as MasterSpecial, kit, gk, frame);
     return paintSprite(art, flip, spin);
   }
   // No usar el personaje parado, girado, si existe una pose corporal común auténtica.
