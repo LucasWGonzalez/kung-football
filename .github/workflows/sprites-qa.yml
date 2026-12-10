@@ -4,6 +4,7 @@ on:
     branches:
       - feat/personajes-cuerpo-maestro-v1
       - feat/sprite-visual-lab
+      - feat/master-sprites-all-90
   workflow_dispatch:
 concurrency:
   group: kung-football-sprite-qa-${{ github.ref }}
@@ -43,10 +44,14 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test the five Vélez players in the visual lab
         run: node tools/visual-sprite-lab.mjs
+      - name: Generate full 90-player master sprite audit
+        run: node tools/visual-master-90.mjs
       - name: Save screenshots and test report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kung-football-velez-visual-qa
-          path: artifacts/sprite-lab/
+          path: |
+            artifacts/sprite-lab/
+            artifacts/master-90/
           if-no-files-found: warn

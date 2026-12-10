@@ -41,11 +41,13 @@ function playerColors(m: Match, p: Player): (string | null)[] {
 
 function spriteFor(m: Match, p: Player, pose: PoseKey, flip: boolean): Img {
   const spin = pose === 'roll' ? Math.floor(m.frame / 5) % 4 : 0; // rodando: da vueltas
-  const key = `${m.teams[p.team].name}:${p.pos}:${p.role}:${pose}:${flip ? 1 : 0}:${spin}`; // por equipo y puesto: no se mezcla entre partidos
+  // Tres dibujos electrocutados completos, como en el cuerpo maestro.
+  const phase = pose === 'electro' ? Math.floor(m.frame / 5) % 3 : pose === 'fall' ? Math.floor(m.frame / 7) % 2 : 0;
+  const key = `${m.teams[p.team].name}:${p.pos}:${p.role}:${pose}:${flip ? 1 : 0}:${spin}:${phase}`; // un cache por cuadro real
   let img = cache.get(key);
   if (!img) {
     const drawn = laminaFor(m.teams[p.team].id, p.pos);
-    if (drawn) img = laminaCanvas(drawn, pose, flip, m.teams[p.team].id, p.pos === 'ARQ', `${m.teams[p.team].id}:${p.pos}`, spin);
+    if (drawn) img = laminaCanvas(drawn, pose, flip, m.teams[p.team].id, p.pos === 'ARQ', `${m.teams[p.team].id}:${p.pos}`, spin, phase);
     else {
       const pattern: Pattern = p.role === 'GK' ? 'plain' : (m.teams[p.team].pattern ?? 'plain');
       img = toCanvas(playerSprite(p.look, pose, pattern), playerColors(m, p), flip);
