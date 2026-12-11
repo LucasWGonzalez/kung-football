@@ -39,6 +39,10 @@ export function pilotAvailable(pose: PoseKey): boolean {
  * Las cabezas individuales del atlas original se superponen para preservar
  * los rasgos de los cinco jugadores (salvo el DEL, que usa la cabeza piloto).
  */
+export function pilotPixelData(pose: PoseKey): Uint8Array | null {
+  return pilotAvailable(pose) ? pixels(pose as PilotPose) : null;
+}
+
 export function pilotCanvas(pose: PoseKey, river: boolean, flip: boolean, original: LaminaSprite | null, preserveFace: boolean): HTMLCanvasElement | null {
   if (!pilotAvailable(pose)) return null;
   const c = document.createElement('canvas');
@@ -52,8 +56,11 @@ export function pilotCanvas(pose: PoseKey, river: boolean, flip: boolean, origin
     let col = COLORS[v];
     if (river) {
       if (v === 4) col = '#f4f4f4';
-      if (v === 5) col = '#e21c24';
+      if (v === 5) col = '#f4f4f4';
       if (v === 7) col = '#1c1c24';
+      // La banda de River es diagonal, no la franja horizontal de Boca.
+      // Respetar la máscara del torso: no pintar sobre piel ni transparencias.
+      if ((v === 4 || v === 5) && y >= 15 && y <= 24 && Math.abs(x - (18 - (y - 15))) <= 1.7) col = '#e21c24';
     }
     ctx.fillStyle = col;
     ctx.fillRect(flip ? 23 - x : x, y, 1, 1);
