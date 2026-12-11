@@ -50,7 +50,7 @@ function spriteFor(m: Match, p: Player, pose: PoseKey, flip: boolean): Img {
       const teamId = m.teams[p.team].id;
       // Piloto visual: un cuerpo maestro compartido para La Ribera y Núñez.
       // ?legacy=1 permite comparar con los sprites anteriores sin afectar a otros equipos.
-      const pilot = (teamId === 'ribera' || teamId === 'nunez') && !new URLSearchParams(location.search).has('legacy');
+      const pilot = (teamId === 'ribera' || teamId === 'nunez') && p.pos !== 'ARQ' && !new URLSearchParams(location.search).has('legacy');
       img = (pilot ? pilotCanvas(pose, teamId === 'nunez', flip, drawn, p.pos !== 'DEL') : null)
         ?? laminaCanvas(drawn, pose, flip, teamId, p.pos === 'ARQ', `${teamId}:${p.pos}`, spin);
     }
