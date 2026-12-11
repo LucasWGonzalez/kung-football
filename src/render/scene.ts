@@ -7,6 +7,7 @@ import { boldWidth, drawBold, drawText, textWidth } from './font';
 import { HAIRS, HUD_BG, HUD_LINE, KITS, SKINS } from './palette';
 import { type Camera, SCREEN_H, VIEW_H, VIEW_W, scaleAt, toScreen } from './project';
 import { hasOwnPose, laminaCanvas, laminaFace, laminaFor, POSES_WITH_BALL } from './lamina';
+import { pilotCanvas } from './pilot-sprites';
 import { type Grid, type Pattern, type PoseKey, ballSprite, formSprite, HEAD_Y, head, playerSprite, poseFor, cryFor } from './sprites';
 import { PLAY_SPECIALS, STADIUMS, type Stadium } from '../engine/specials';
 import { ballSquashed, drawBallAura, drawBallFx, drawBallTrail, drawGroundWeather, drawSkyWeather, drawTwister, drawWindSock, noteEvents, weatherShake } from './weather';
@@ -45,7 +46,14 @@ function spriteFor(m: Match, p: Player, pose: PoseKey, flip: boolean): Img {
   let img = cache.get(key);
   if (!img) {
     const drawn = laminaFor(m.teams[p.team].id, p.pos);
-    if (drawn) img = laminaCanvas(drawn, pose, flip, m.teams[p.team].id, p.pos === 'ARQ', `${m.teams[p.team].id}:${p.pos}`, spin);
+    if (drawn) {
+      const teamId = m.teams[p.team].id;
+      // Piloto visual: un cuerpo maestro compartido para La Ribera y Núñez.
+      // ?legacy=1 permite comparar con los sprites anteriores sin afectar a otros equipos.
+      const pilot = (teamId === 'ribera' || teamId === 'nunez') && !new URLSearchParams(location.search).has('legacy');
+      img = (pilot ? pilotCanvas(pose, teamId === 'nunez', flip, drawn, p.pos !== 'DEL') : null)
+        ?? laminaCanvas(drawn, pose, flip, teamId, p.pos === 'ARQ', `${teamId}:${p.pos}`, spin);
+    }
     else {
       const pattern: Pattern = p.role === 'GK' ? 'plain' : (m.teams[p.team].pattern ?? 'plain');
       img = toCanvas(playerSprite(p.look, pose, pattern), playerColors(m, p), flip);
