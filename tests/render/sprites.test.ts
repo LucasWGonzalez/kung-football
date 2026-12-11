@@ -42,3 +42,21 @@ test('la cámara nunca muestra la cancha completa', () => {
   expect(fieldW).toBeGreaterThan(VIEW_W * 2);
   expect(CAM_MAX_X).toBeGreaterThan(CAM_MIN_X);
 });
+
+test('electrocutado utiliza exactamente la misma pose de golpeado en todos los cuadros', () => {
+  for (let frame = 0; frame < 120; frame++) {
+    expect(poseFor('electro', false, frame, false)).toBe('fall');
+  }
+});
+
+test('dos ciclos de llanto diferentes conservan cada uno sus dos cuadros', async () => {
+  const { cryFor } = await import('../../src/render/sprites');
+  const a = new Set<string>();
+  const b = new Set<string>();
+  for (let frame = 0; frame < 64; frame++) {
+    a.add(cryFor(0, frame));
+    b.add(cryFor(1, frame));
+  }
+  expect([...a].sort()).toEqual(['cryA', 'cryA2']);
+  expect([...b].sort()).toEqual(['cryB', 'cryB2']);
+});
