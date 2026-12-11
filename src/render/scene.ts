@@ -234,7 +234,14 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
         const img = spriteFor(m, p, pose, flip);
         const sob = 0;
         const top = sy - p.z - img.height + sob;
-        ctx.drawImage(img, Math.round(sx - img.width / 2), Math.round(top));
+        // Electrocución: un único cuerpo por cuadro. Dibujar el sprite normal y
+        // superponer rayos X generaba siluetas dobles desplazadas (artefacto visual).
+        // poseFor('electro') devuelve 'fall': ambas fases comparten exactamente
+        // geometría, anclaje y contorno; solo cambian colores y temblor.
+        const electro = p.state === 'electro';
+        const jit = electro ? (((m.frame >> 1) & 1) ? 1 : -1) : 0;
+        const visible = electro && ((m.frame >> 2) % 2 === 0) ? xray(img) : img;
+        ctx.drawImage(visible, Math.round(sx - img.width / 2 + jit), Math.round(top));
         if (p.captain && m.teams[p.team].human) drawText(ctx, '1', Math.round(sx - 2), Math.round(top + HEAD_Y - 9), '#f8f8f8', 1, '#000000');
         // Ayuda para el supertiro: saltando con la pelota, en el punto justo para apretar B
         // aparece un destello amarillo sobre el jugador.
@@ -252,8 +259,6 @@ export function renderFrame(ctx: CanvasRenderingContext2D, m: Match, cam: Camera
         if (p.state === 'electro') {
           // Electrocutado, como en Goal 3: parpadea entre su dibujo y sus colores "rayos X"
           // (lo oscuro se vuelve blanco y lo claro oscuro), tiembla y lo rodean rayitos.
-          const jit = (m.frame >> 1) & 1 ? 1 : -1;
-          if ((m.frame >> 2) % 2 === 0) ctx.drawImage(xray(img), Math.round(sx - img.width / 2 + jit), Math.round(top));
           for (let k = 0; k < 5; k++) {
             const a = ((m.frame >> 1) * 1.9 + k * 1.26) % (Math.PI * 2);
             const r = img.width / 2 + 2;
