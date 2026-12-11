@@ -44,3 +44,25 @@ Cómo se dibujan (desde la v0.7.0): como en Goal 3, hay un solo juego de cuerpos
 Otros de la guía que no necesitan pose nueva: sprint (correr más rápido), pase y tiro ordenados a un compañero, el arquero no se cae mientras ataja y no recibe golpes directos.
 
 Clima de la guía, para más adelante: viento (cambia la velocidad), rayo (desmaya, voltea y electrifica la pelota), tornado (arrastra jugadores y pelota) y piso mojado (frena y pone la pelota azul y lenta).
+
+## Auditoría de compatibilidad de sprites — 2026-12-10 (en revisión)
+
+**Estado:** documentación auditada; **NO** hay reemplazos gráficos definitivos ni equivalencia cuadro a cuadro certificada contra la ROM.
+
+### Hallazgos comprobados
+
+- `docs/ANALISIS_ROM.md` documenta que el sprite original medido en la ROM es **16 × 32 px** y la versión anterior del motor tenía tests con esa medida. Las celdas artísticas de esta plantilla (24 × 32 de pie, 32 × 24 acostado, 16 × 16 rodando) no deben presentarse como medidas originales de la ROM. Revisar diferencia entre lienzo de importación, sprite visible y tamaño lógico del render antes de cambiar medidas.
+- Las láminas ilustradas recientemente en el chat (jugador rojo y Boca) **no** constituyen un atlas importable: no tienen verificados los mismos IDs, cuadros de cada movimiento, duraciones, anclajes, transparencias ni dimensiones que exige el juego. No sustituir los activos existentes con esas imágenes.
+- El estado v0.9.10 deja explícito que **electrocutado comparte la pose base de golpeado (`fall`)** y alterna la representación normal con un aspecto de rayos X. La última lámina muestra un esqueleto autónomo de pie: **incorrecto para este proyecto**. La deformación debe partir del mismo golpeado y conservar silueta, pivote y trayectoria.
+- El estado v0.9.8 documenta **dos tipos distintos de llanto**, cada uno animado con dos cuadros: de pie a gritos y de rodillas golpeando el piso. La lámina reciente los sustituyó por dos personajes llorando de pie: **no reproduce el comportamiento definido**.
+- El proceso actual ya dispone de `tools/cuerpos_comunes.py`, `tools/llanto_import.py`, plantillas Boca y un atlas de poses para 90 jugadores. **Corregir una base existente**, no rehacer las 90 variantes desde cero.
+
+### Orden de reparación sin romper la versión jugable
+
+1. Inventariar `POSE_KEYS`, archivos y cuadros efectivos en el código, distinguiendo estado funcional y visual.
+2. Contrastar las secuencias con capturas o análisis medido de Goal 3; **el número exacto de cuadros originales sigue sin certificar**.
+3. Prioridad 1: `fall` y su variante rayos X con idéntica pose; prioridad 2: ambos llantos en sus dos cuadros; prioridad 3: fallback de poses donde aparece el personaje parado girado.
+4. Alinear pivotes y boxes, mantener la cabeza y uniformes de cada personaje, exportar sprites separados sin interpolación y validar en render y prueba jugable.
+5. Nunca reemplazar activos de producción solo porque una lámina se parece al original. Guardar las comparaciones visuales como evidencia.
+
+**Nota de alcance:** esta actualización es documental; no modifica el motor ni certifica pruebas nuevas.
